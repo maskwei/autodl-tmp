@@ -1,0 +1,68 @@
+# Explicit, fully resolved real-run settings. No work starts until a runner command is invoked.
+model: bert
+dataset: sst2
+checkpoint: textattack/bert-base-uncased-SST-2
+revision: main
+class_to_dataset_label: null
+backend: hf
+device: cuda
+seed: 42
+mode: pilot
+num_samples: 20
+method: all
+sae_type: relu_l1
+sae_expansion: 64
+sae_layers:
+- 0
+sae_hook: attention_output_ln
+sae_steps: 10000
+sae_lr: 0.0001
+sae_l1: 0.1
+sae_batch_size: 1024
+buffer_tokens: 32768
+model_batch_size: 8
+max_length: 200
+length_policy: skip
+warmup_steps: 500
+sparsity_warmup_steps: 1000
+resample_steps: 5000
+validation_interval: 500
+sae_validation_samples: 128
+train_samples: 2000
+discovery_samples: 32
+causal_samples: 32
+candidate_universe_size: 128
+selected_features_per_layer: 16
+ablation_batch_size: 16
+ablation_reference: zero
+activation_floor: 1.0e-08
+causal_min_abs_effect: 0.0
+effect_weighting: absolute
+gated_mix: 0.5
+bootstrap_repetitions: 1000
+ratios:
+- 0.01
+- 0.05
+- 0.1
+- 0.2
+- 0.5
+aggregation: official_legacy_bins
+quality_min_ve: 0.7
+quality_min_agreement: 0.95
+quality_max_ce_increase: 0.1
+require_sae_quality: true
+allow_large_run: true
+general_corpus:
+  path: wikitext
+  name: wikitext-2-raw-v1
+  split: train
+  limit: 5000
+general_corpus_path: null
+dataset_files: null
+run_training: false
+run_feature_selection: false
+run_attribution: false
+run_evaluation: false
+alti_root: /root/autodl-tmp/transformer-contributions
+sfc_root: /root/autodl-tmp/feature-circuits
+experiment_id: null

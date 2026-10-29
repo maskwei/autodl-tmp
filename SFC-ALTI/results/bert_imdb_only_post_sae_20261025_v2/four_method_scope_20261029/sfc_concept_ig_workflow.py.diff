@@ -1,0 +1,66 @@
+--- scripts/sfc_concept_ig_workflow.py.before
++++ scripts/sfc_concept_ig_workflow.py.after
+@@ -463,12 +463,14 @@
+ 
+ def collect_comparison(ctx):
+     from scipy.stats import spearmanr
++    legacy=tuple(getattr(ctx,"baseline_methods",LEGACY))
++    references=[name for name in ("original_alti","feature_conditioned_alti") if name in legacy]
+     records=[];positions={r["sample_id"]:i for i,r in enumerate(ctx.old_alignment["included"])}
+     old_root=Path(getattr(ctx,"baseline_dir",OLD))
+     prefix="bert_"+getattr(ctx,"evaluation_dataset","sst2")
+     oldmetrics=read_json(old_root/"per_sample_metrics.json")
+     oldcurves={kind:read_json(old_root/"data/AUPC"/f"{prefix}_{kind}_bins.json") for kind in ["comp","suff"]}
+-    values={m:{"comp":[],"suff":[]} for m in LEGACY+METHODS};curves={m:{"comp":[],"suff":[]} for m in values}
++    values={m:{"comp":[],"suff":[]} for m in legacy+METHODS};curves={m:{"comp":[],"suff":[]} for m in values}
+     rank_rows=[];costs={m:[] for m in values};memories={m:[] for m in METHODS};ig_rows=[];sample_ids=[]
+     for row in ctx.test:
+         case=ctx.out/"formal"/f"sample_{row['original_index']:05d}";p=case/"official_metrics.json"
+@@ -476,7 +478,7 @@
+         saved=read_json(p);evaluation=saved["evaluation"]
+         if saved["checksum"]!=canonical_hash(evaluation):raise ValueError("Formal evaluation checksum mismatch")
+         old=read_json(old_root/"attributions"/f"sample_{row['original_index']:05d}.json");j=positions[row["sample_id"]]
+-        samples={name:old["methods"][name] for name in LEGACY}
++        samples={name:old["methods"][name] for name in legacy}
+         for name in METHODS:
+             data=read_json(case/(name+".json"))
+             if data["checksum"]!=canonical_hash(data["result"]):raise ValueError("Formal attribution checksum mismatch")
+@@ -487,10 +489,10 @@
+         for name in values:
+             key="ours" if name=="original_alti" else name
+             for kind in ["comp","suff"]:
+-                values[name][kind].append(oldmetrics[key][kind]["per_sample"][j] if name in LEGACY else evaluation["metrics"][name][kind])
+-                curves[name][kind].append(oldcurves[kind][key][j] if name in LEGACY else evaluation["curves"][name][kind])
++                values[name][kind].append(oldmetrics[key][kind]["per_sample"][j] if name in legacy else evaluation["metrics"][name][kind])
++                curves[name][kind].append(oldcurves[kind][key][j] if name in legacy else evaluation["curves"][name][kind])
+             costs[name].append(samples[name].get("runtime_seconds",float("nan")))
+-            for reference in ["original_alti","feature_conditioned_alti"]:
++            for reference in references:
+                 a=np.asarray(samples[name]["scores"])[1:-1];b=np.asarray(samples[reference]["scores"])[1:-1]
+                 constant=len(a)<2 or np.ptp(a)==0 or np.ptp(b)==0
+                 rho=None if constant else float(spearmanr(a,b).statistic)
+@@ -509,6 +511,7 @@
+             own=bootstrap_ci(v[kind],42,1000)
+             row.update({kind:own["mean"],kind+"_ci_low":own["ci_low"],kind+"_ci_high":own["ci_high"]})
+             for reference,tag in [("original_alti","vs_alti"),("feature_conditioned_alti","vs_d2")]:
++                if reference not in values:continue
+                 ci=bootstrap_ci(np.asarray(v[kind])-np.asarray(values[reference][kind]),42,1000)
+                 row.update({f"delta_{kind}_{tag}":ci["mean"],f"delta_{kind}_{tag}_ci_low":ci["ci_low"],f"delta_{kind}_{tag}_ci_high":ci["ci_high"]})
+         row.update(mean_attribution_seconds=float(np.mean(costs[name])),peak_gpu_memory_bytes=max(memories[name]) if name in METHODS else None,
+@@ -518,6 +521,7 @@
+     for a,b,label in [("sfc_concept_ig","sfc_concept_ig_unweighted","causal_weighting"),
+         ("sfc_concept_ig_unweighted","matched_feature_concept_ig","feature_selection_unweighted"),
+         ("sfc_concept_ig","feature_conditioned_alti","vs_existing_D2")]:
++        if a not in values or b not in values:continue
+         for kind in ["comp","suff"]:
+             ci=bootstrap_ci(np.asarray(values[a][kind])-np.asarray(values[b][kind]),42,1000)
+             pairwise.append(dict(comparison=label,method=a,reference=b,metric=kind,**ci))
+@@ -526,7 +530,7 @@
+     summary=dict(complete=len(sample_ids)==len(ctx.test),N=len(sample_ids),expected_N=len(ctx.test),sample_ids=sample_ids,
+         methods=output,contrasts=pairwise,mean_curves={m:{k:np.mean(v,axis=0).tolist() for k,v in kinds.items()} for m,kinds in curves.items()},
+         rank_summary=[dict(method=m,reference=ref,mean_spearman=float(np.mean([r["spearman"] for r in rank_rows if r["method"]==m and r["reference"]==ref and r["spearman"] is not None])) if any(r["method"]==m and r["reference"]==ref and r["spearman"] is not None for r in rank_rows) else None,
+-            mean_top5_overlap=float(np.mean([r["top5_overlap"] for r in rank_rows if r["method"]==m and r["reference"]==ref]))) for m in values for ref in ["original_alti","feature_conditioned_alti"]],
++            mean_top5_overlap=float(np.mean([r["top5_overlap"] for r in rank_rows if r["method"]==m and r["reference"]==ref]))) for m in values for ref in references],
+         ig_max_abs_delta=max(r["completeness_abs_error"] for r in ig_rows),ig_all_zero_count=sum(r["all_zero_attribution"] for r in ig_rows),
+         formal_previously_inspected=True,aggregation="five nonzero-bin drops / 6; exact existing upstream evaluator")
+     write_json(ctx.out/"formal_summary.json",summary)

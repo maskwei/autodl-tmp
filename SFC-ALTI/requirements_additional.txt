@@ -1,0 +1,3 @@
+# No new packages are required in the inspected feature-circuits environment.
+# See logs/environment_before.txt for the exact existing versions.
+# Tests use Python unittest; do not pip-install old upstream requirements.

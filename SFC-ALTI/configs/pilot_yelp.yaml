@@ -1,0 +1,26 @@
+model: bert
+dataset: yelp
+checkpoint: null
+backend: hf
+mode: pilot
+device: cuda
+sae_layers:
+- 0
+sae_expansion: 64
+sae_steps: 10000
+sae_lr: 0.0001
+sae_l1: 0.1
+train_samples: 2000
+num_samples: 20
+discovery_samples: 32
+causal_samples: 32
+candidate_universe_size: 128
+selected_features_per_layer: 16
+max_length: 200
+length_policy: skip
+run_training: false
+run_feature_selection: false
+run_attribution: false
+run_evaluation: false
+allow_large_run: false
+require_sae_quality: true

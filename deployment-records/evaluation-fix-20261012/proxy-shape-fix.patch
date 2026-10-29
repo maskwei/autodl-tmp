@@ -1,0 +1,11 @@
+--- /root/autodl-tmp/deployment-records/evaluation-fix-20261012/ablation.before.py	2026-10-12 19:21:08.451232266 +0800
++++ ablation.py	2026-10-12 20:25:17.288896564 +0800
+@@ -46,7 +46,7 @@
+             if complement:
+                 submod_nodes = ~submod_nodes
+             submod_nodes.resc = submod_nodes.resc.expand(
+-                *submod_nodes.resc.shape[:-1], res.shape[-1]
++                *submod_nodes.resc.shape[:-1], patch_states[submodule].res.shape[-1]
+             )
+             if handle_errors == "remove":
+                 submod_nodes.resc = t.zeros_like(submod_nodes.resc).to(t.bool)

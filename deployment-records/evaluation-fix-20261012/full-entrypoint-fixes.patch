@@ -1,0 +1,208 @@
+diff --git a/ablation.py b/ablation.py
+index 2b7a3a4..63b7518 100644
+--- a/ablation.py
++++ b/ablation.py
+@@ -1,8 +1,9 @@
+ from nnsight import LanguageModel
+ import torch as t
+ from argparse import ArgumentParser
++from pathlib import Path
+ from activation_utils import SparseAct
+-from loading_utils import load_examples
++from data_loading_utils import load_examples
+ from dictionary_loading_utils import load_saes_and_submodules
+ 
+ 
+@@ -45,7 +46,7 @@ def run_with_ablations(
+             if complement:
+                 submod_nodes = ~submod_nodes
+             submod_nodes.resc = submod_nodes.resc.expand(
+-                *submod_nodes.resc.shape[:-1], res.shape[-1]
++                *submod_nodes.resc.shape[:-1], patch_states[submodule].res.shape[-1]
+             )
+             if handle_errors == "remove":
+                 submod_nodes.resc = t.zeros_like(submod_nodes.resc).to(t.bool)
+@@ -88,8 +89,8 @@ if __name__ == "__main__":
+     parser.add_argument(
+         "--data",
+         type=str,
+-        default="rc_test.json",
+-        help="Data on which to evaluate the circuit.",
++        default="rc_test",
++        help="Dataset name (with or without .json), data/ path, or absolute JSON path.",
+     )
+     parser.add_argument(
+         "--examples",
+@@ -110,7 +111,15 @@ if __name__ == "__main__":
+         help="Layer to evaluate the circuit from. Layers below --start_layer are given to the model for free.",
+     )
+     parser.add_argument("--device", default="cuda:0")
++    parser.add_argument("--seed", type=int, default=12)
++    parser.add_argument(
++        "--complement",
++        action="store_true",
++        help="Evaluate circuit-complement faithfulness (the paper's completeness metric).",
++    )
+     args = parser.parse_args()
++    if args.examples < 1:
++        parser.error("--examples must be positive")
+ 
+     dtype = {
+         "EleutherAI/pythia-70m-deduped": t.float32,
+@@ -140,9 +149,21 @@ if __name__ == "__main__":
+     }
+ 
+     # Load examples
++    data_path = Path(args.data)
++    if data_path.suffix != ".json":
++        data_path = Path(f"{data_path}.json")
++    if not data_path.is_absolute():
++        project_dir = Path(__file__).resolve().parent
++        if data_path.parts[0] == "data":
++            data_path = project_dir / data_path
++        else:
++            data_path = project_dir / "data" / data_path
+     examples = load_examples(
+-        f"data/{args.data}.json", args.examples, model, use_min_length_only=True
++        str(data_path), args.examples, model,
++        use_min_length_only=True, seed=args.seed,
+     )
++    if not examples:
++        raise ValueError(f"No valid examples found in {data_path}")
+ 
+     # Define ablation function
+     if args.ablation == "resample":
+@@ -198,6 +219,7 @@ if __name__ == "__main__":
+                 metric_fn,
+                 ablation_fn=ablation_fn,
+                 handle_errors=args.handle_errors,
++                complement=args.complement,
+             )
+             .mean()
+             .item()
+@@ -229,7 +251,11 @@ if __name__ == "__main__":
+     # Calculate faithfulness
+     faithfulness = (fc - fempty) / (fm - fempty)
+ 
+-    print(f"Faithfulness: {faithfulness:.4f}")
++    if args.complement:
++        print(f"Completeness (complement faithfulness): {faithfulness:.4f}")
++    else:
++        print(f"Faithfulness: {faithfulness:.4f}")
+     print(f"F(M): {fm:.4f}")
+-    print(f"F(C): {fc:.4f}")
++    circuit_label = "M \\ C" if args.complement else "C"
++    print(f"F({circuit_label}): {fc:.4f}")
+     print(f"F(∅): {fempty:.4f}")
+diff --git a/data_loading_utils.py b/data_loading_utils.py
+index c664ff5..db036cc 100644
+--- a/data_loading_utils.py
++++ b/data_loading_utils.py
+@@ -66,6 +66,8 @@ def load_examples(
+         if len(examples) >= n_examples:
+             return examples
+ 
++    return examples
++
+ def load_examples_nopair(dataset, num_examples, model):
+     examples = []
+     if isinstance(dataset, str):
+@@ -126,4 +128,4 @@ def get_annotation(dataset, model, data):
+         curr_token += num_tokens
+         annotations[template_word] = span
+     
+-    return annotations
+\ No newline at end of file
++    return annotations
+diff --git a/scripts/evaluate_circuit.sh b/scripts/evaluate_circuit.sh
+index 760e50b..e6edcfd 100755
+--- a/scripts/evaluate_circuit.sh
++++ b/scripts/evaluate_circuit.sh
+@@ -1,22 +1,32 @@
+ #!/bin/bash
++set -euo pipefail
++
++if (( $# < 5 )); then
++    echo "Usage: $0 MODEL CIRCUIT DATA NODE_THRESHOLD START_LAYER [ablation.py options...]" >&2
++    exit 2
++fi
++
++cd "$(dirname "${BASH_SOURCE[0]}")/.."
+ 
+ MODEL=$1
+ CIRCUIT=$2
+ EVAL_DATA=$3
+ THRESHOLD=$4
+ START_LAYER=$5
++shift 5
+ 
+ 
+-# Run the ablation.py script with the specified arguments
+-python ablation.py \
+---model $MODEL \
+---circuit $CIRCUIT \
+---data ${EVAL_DATA}.json \
+---num_examples 40 \
+---dict_id $DICTID \
+---threshold $THRESHOLD \
+---ablation mean \
+---handle_errors 'default' \
+---start_layer $START_LAYER \
+---batch_size 20 \
+---device cuda:0
+\ No newline at end of file
++# Match the current ablation.py argument parser. SAE selection is handled
++# by dictionary_loading_utils.py, and evaluation processes the selected batch.
++"${SFC_PYTHON:-python}" ablation.py \
++    --model "$MODEL" \
++    --circuit "$CIRCUIT" \
++    --data "$EVAL_DATA" \
++    --examples 40 \
++    --threshold "$THRESHOLD" \
++    --ablation mean \
++    --handle_errors default \
++    --start_layer "$START_LAYER" \
++    --seed 12 \
++    --device "${SFC_DEVICE:-cuda:0}" \
++    "$@"
+diff --git a/scripts/get_circuit.sh b/scripts/get_circuit.sh
+index 88edc44..df13416 100755
+--- a/scripts/get_circuit.sh
++++ b/scripts/get_circuit.sh
+@@ -1,16 +1,29 @@
+ #!/bin/bash
++set -euo pipefail
++
++if (( $# < 5 )); then
++    echo "Usage: $0 MODEL DATA NODE_THRESHOLD EDGE_THRESHOLD AGGREGATION [circuit.py options...]" >&2
++    exit 2
++fi
++
++cd "$(dirname "${BASH_SOURCE[0]}")/.."
+ 
+ MODEL=$1
+ DATA=$2
+ NODE=$3
+ EDGE=$4
+ AGG=$5
++shift 5
+ 
+-python circuit.py \
+-    --model $MODEL \
++mkdir -p circuits circuits/figures
++"${SFC_PYTHON:-python}" circuit.py \
++    --model "$MODEL" \
+     --num_examples 100 \
+     --batch_size 10 \
+-    --dataset $DATA \
+-	--node_threshold $NODE \
+-	--edge_threshold $EDGE \
+-	--aggregation $AGG
+\ No newline at end of file
++    --dataset "$DATA" \
++    --node_threshold "$NODE" \
++    --edge_threshold "$EDGE" \
++    --aggregation "$AGG" \
++    --seed 12 \
++    --device "${SFC_DEVICE:-cuda:0}" \
++    "$@"

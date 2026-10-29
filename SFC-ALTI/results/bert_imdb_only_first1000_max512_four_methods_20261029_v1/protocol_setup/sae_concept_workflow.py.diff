@@ -1,0 +1,163 @@
+--- sae_concept_workflow.py.before
+
++++ sae_concept_workflow.py.after
+
+@@ -1695,6 +1695,15 @@
+
+         if not methods or len(set(methods))!=len(methods) or 'original_alti' not in methods or any(m not in allowed for m in methods):
+             raise ValueError('Require distinct known baseline methods including original_alti')
+     c['decision_path'] = str(Path(c.get('decision_path') or out / 'layer_choice.reviewed.json').resolve())
++    if c.get('evaluation_from'):
++        c['evaluation_from']=str(Path(c['evaluation_from']).resolve())
++        c['evaluation_test_path']=str(Path(c['evaluation_test_path']).resolve())
++        if Path(c['evaluation_from'])==out or Path(c['evaluation_test_path']).parent!=out:
++            raise ValueError('Frozen evaluation requires separate output and local test manifest')
++        if c.get('baseline_methods')!=['original_alti'] or c.get('evaluation_length_policy')!='truncate':
++            raise ValueError('Frozen evaluation uses original ALTI plus three IG methods and explicit truncation')
++        if not 3<=c['evaluation_max_length']<=512 or c['evaluation_prefix']<1:
++            raise ValueError('Invalid BERT evaluation length or prefix')
+     return c
+ 
+ def _post_update(c, state, stage, **kw):
+@@ -1780,7 +1789,7 @@
+
+         self.completions = {l: _post_read(self.source / 'checkpoints' / f'layer_{l:02d}_attention_output_ln/complete.json') for l in range(12)}
+         if not all((v and v['quality']['quality_gate_passed'] for v in self.completions.values())):
+             raise ValueError('All SAE quality gates required')
+-        self.saes = {l: load_sae(v, self.metadata, self.cfg['device']) for (l, v) in self.completions.items()}
++        self.saes = {l: load_sae(v, self.metadata, self.cfg['device']) for (l, v) in self.completions.items() if not c.get('evaluation_from') or l==11}
+         self.diagnostic = self.parts['layer_diagnostic'][:16]
+         self.confirmation = self.parts['layer_confirmation']
+         if len(self.diagnostic) != 16 or len(self.confirmation) != 256:
+@@ -1793,6 +1802,9 @@
+
+         files += [Path(self.cfg['sfc_root']) / n for n in ('ablation.py', 'activation_utils.py')]
+         files += list((Path(c['project']) / 'sfc_alti').glob('*.py'))
+         self.identity = dict(model=self.metadata['model_fingerprint'], config=self.cfg, profile=self.profile, sae_hashes={str(l): v['checkpoint_sha256'] for (l, v) in self.completions.items()}, source_partitions_sha256=_post_digest(self.source / 'data_partitions.json'), sources={str(p): _post_digest(p) for p in files})
++        if c.get('evaluation_from'):
++            prior=Path(c['evaluation_from'])
++            self.identity['evaluation']=dict(prefix=c['evaluation_prefix'],max_length=c['evaluation_max_length'],length_policy=c['evaluation_length_policy'],test_sha256=_post_digest(c['evaluation_test_path']),frozen_source=str(prior),frozen_inputs={name:_post_digest(prior/name) for name in ('identity.json','frozen_layer_decision.json','causal_selection.json','confirmation/frozen_causal_weights.json','confirmation/preflight_gate.json')})
+         p = self.out / 'identity.json'
+         if p.exists() and _post_read(p) != self.identity:
+             raise ValueError('Input/code identity changed; use fresh output')
+@@ -1928,7 +1940,8 @@
+
+         wf.figures(ctx, summary)
+         import pandas as pd
+         table = pd.read_csv(ctx.out / 'comparison.csv')
+-        lines = ['# BERT-' + self.cfg['dataset'].upper() + ' SFC + Concept IG experiment report', '', f'Complete {method_count}-method official evaluation; no test-driven layer/feature/weight tuning.', 'Selected scope: ' + decision['scope'], 'Decision: ' + decision['reason'], 'Effective test N: ' + str(summary['N']), 'Fixed official prefix: 1000; original length filter; no refill.', 'Comp higher is better; Suff lower is better. CIs crossing zero do not establish improvement.', '', table.to_csv(index=False), '', 'Evidence: paired_method_contrasts.csv, token_ranking_diagnostics.csv, ig_completeness_and_cost.csv.', 'Node Completeness differs from ALTI Comprehensiveness.', 'A single-layer result is not a complete cross-layer causal circuit.']
++        protocol_note=(f"Fixed official prefix: {self.c['evaluation_prefix']}; retain every row; truncate only beyond {self.c['evaluation_max_length']} tokens including CLS/SEP; identical inputs for all methods." if self.c.get('evaluation_from') else 'Fixed official prefix: 1000; original length filter; no refill.')
++        lines = ['# BERT-' + self.cfg['dataset'].upper() + ' SFC + Concept IG experiment report', '', f'Complete {method_count}-method official evaluation; no test-driven layer/feature/weight tuning.', 'Selected scope: ' + decision['scope'], 'Decision: ' + decision['reason'], 'Effective test N: ' + str(summary['N']), protocol_note, 'Comp higher is better; Suff lower is better. CIs crossing zero do not establish improvement.', '', table.to_csv(index=False), '', 'Evidence: paired_method_contrasts.csv, token_ranking_diagnostics.csv, ig_completeness_and_cost.csv.', 'Node Completeness differs from ALTI Comprehensiveness.', 'A single-layer result is not a complete cross-layer causal circuit.']
+         (self.out / 'BERT_IMDB_SFC_CONCEPT_IG_EXPERIMENT_REPORT.md').write_text('\n'.join(lines) + '\n')
+         _post_update(self.c, 'complete', 'nine_method_report' if method_count==9 else 'configured_method_report', sample_count=summary['N'], methods=method_count)
+ 
+@@ -1949,7 +1962,7 @@
+
+             _post_update(self.c, 'running', 'original_alti_baseline' if original_only else 'six_alti_baselines', completed_samples=index, expected_samples=len(ctx.test))
+             p = legacy / 'attributions' / f"sample_{row['original_index']:05d}.json"
+             if not p.exists():
+-                record = compute_sample(ctx.model, ctx.tokenizer, row, {} if original_only else self.saes, selection, discovery, dict(self.cfg, method='original_alti' if original_only else 'all'), self.metadata)
++                record = compute_sample(ctx.model, ctx.tokenizer, row, {} if original_only else self.saes, selection, discovery, dict(ctx.cfg, method='original_alti' if original_only else 'all'), self.metadata)
+                 compact_write(p, record)
+             record = _post_read(p)
+             ids = ctx.tokenizer(row['text'])['input_ids']
+@@ -1974,6 +1987,87 @@
+
+         ctx.old_alignment = dict(included=included)
+         _post_write(legacy / 'sample_alignment.json', ctx.old_alignment)
+ 
++    def evaluate_frozen(self):
++        """Reuse passed node/IG gates; evaluate a new explicitly frozen test protocol."""
++        import shutil
++        import sfc_concept_ig_workflow as wf
++        from sfc_alti.model_loader import LengthLimitedTokenizer
++        from sfc_alti.io_utils import canonical_hash
++        prior=Path(self.c['evaluation_from'])
++        original=_post_read(prior/'identity.json')
++        for key in ('model','config','profile','sae_hashes','source_partitions_sha256'):
++            if original[key]!=self.identity[key]:raise ValueError('Frozen scientific input differs: '+key)
++        decision=_post_read(prior/'frozen_layer_decision.json')
++        if decision['layers']!=[11]:raise ValueError('Only previously confirmed native Layer11 IG is supported')
++        for name in ('stage_a_gate.json','stage_b_gate.json','preflight_gate.json'):
++            if not _post_read(prior/'confirmation'/name)['passed']:raise ValueError('Frozen source gate did not pass: '+name)
++        data=_post_read(self.c['evaluation_test_path']);rows=data['rows']
++        if len(rows)!=self.c['evaluation_prefix'] or [row['original_index'] for row in rows]!=list(range(len(rows))):
++            raise ValueError('Require every row of the ordered official prefix')
++        if self.c['evaluation_max_length']>self.model.config.max_position_embeddings:
++            raise ValueError('Evaluation exceeds native model position capacity')
++        self.tokenizer=LengthLimitedTokenizer(self.tokenizer,self.c['evaluation_max_length'])
++        for row in rows:
++            if self.tokenizer(row['text'])['input_ids']!=row['evaluation_input_ids']:
++                raise ValueError('Evaluation token IDs differ: '+row['sample_id'])
++        def retain(source,target):
++            target.parent.mkdir(parents=True,exist_ok=True)
++            if target.exists():
++                if _post_digest(source)!=_post_digest(target):raise ValueError('Reused artifact changed: '+str(target))
++            else:
++                try:os.link(source,target)
++                except OSError:shutil.copy2(source,target)
++        for name in ('reference.pt','causal_selection.json','frozen_layer_decision.json'):
++            retain(prior/name,self.out/name)
++        frozen_files={'stage_a_gate.json','stage_a_records.json','stage_b_gate.json','preflight_gate.json',
++                      'frozen_causal_weights.json','cls_architecture_checks.json','cls_development_interventions.csv',
++                      'cls_feature_effects_and_weights.csv','layer11_validation.csv','layer11_paired_controls.csv','layer11_fixed_folds.csv'}
++        for source in (prior/'confirmation').iterdir():
++            if source.is_file() and source.name in frozen_files:
++                retain(source,self.out/'confirmation'/source.name)
++        selection=_post_read(prior/'causal_selection.json');self.sets=selection['feature_sets']
++        ctx=self.context([11],self.confirmation,self.out/'confirmation')
++        ctx.cfg=copy.deepcopy(self.cfg);ctx.cfg.update(max_length=self.c['evaluation_max_length'],length_policy='truncate')
++        ctx.evaluation_max_length=self.c['evaluation_max_length'];ctx.test=rows
++        ctx.parts=dict(self.parts,test=rows)
++        ctx.selection_path=prior/'sfc/layer_11/causal_selection.json'
++        # formal() assigns selection_path again; retain the original source file.
++        retain(ctx.selection_path,self.out/'sfc/layer_11/causal_selection.json')
++        frozen=_post_read(prior/'confirmation/method_frozen.json')
++        frozen=dict(frozen,input_identity=ctx.identity,evaluation_protocol=data['protocol'],source_method_frozen_sha256=_post_digest(prior/'confirmation/method_frozen.json'))
++        target=self.out/'confirmation/method_frozen.json'
++        if target.exists() and _post_read(target)!=frozen:raise ValueError('Frozen evaluation method changed')
++        _post_write(target,frozen)
++        reused_baselines=0;reused_ig=0
++        for row in rows:
++            filename=f"sample_{row['original_index']:05d}.json"
++            source=prior/'baselines/attributions'/filename
++            if not source.exists():continue
++            record=_post_read(source)
++            if record['sample_id']!=row['sample_id'] or record['text_hash']!=row['text_hash'] or record['input_ids']!=row['evaluation_input_ids'] or record['model_fingerprint']!=self.metadata['model_fingerprint']:
++                continue
++            retain(source,self.out/'baselines/attributions'/filename);reused_baselines+=1
++            source_case=prior/'baselines/cases'/filename
++            if source_case.exists():retain(source_case,self.out/'baselines/cases'/filename)
++            # Only identical token inputs and frozen scientific inputs qualify.
++            oldcase=prior/'confirmation/formal'/filename[:-5];newcase=self.out/'confirmation/formal'/filename[:-5]
++            copied=[]
++            for method in wf.METHODS:
++                source_attr=oldcase/(method+'.json')
++                if not source_attr.exists():continue
++                saved=_post_read(source_attr);inp=saved['input']
++                if saved['checksum']!=canonical_hash(saved['result']):raise ValueError('Source IG checksum failure')
++                if any(inp[k]!=v for k,v in dict(sample_id=row['sample_id'],text_hash=row['text_hash'],input_ids=row['evaluation_input_ids'],target_class=record['target_class'],method=method).items()):continue
++                target_attr=newcase/(method+'.json')
++                if not target_attr.exists():
++                    _post_write(target_attr,dict(saved,input=dict(inp,run_key=canonical_hash(ctx.identity)),reuse_provenance=dict(source=str(source_attr),source_input=inp,unchanged_result_checksum=saved['checksum'])))
++                copied.append(method);reused_ig+=1
++            source_metrics=oldcase/'official_metrics.json'
++            if len(copied)==len(wf.METHODS) and source_metrics.exists():retain(source_metrics,newcase/'official_metrics.json')
++        _post_write(self.out/'evaluation_reuse.json',dict(source=str(prior),reused_original_alti=reused_baselines,reused_ig_records=reused_ig,all_reused_token_inputs_verified=True,scientific_inputs_unchanged=True))
++        self.formal(ctx,decision)
++
++
+ def _post_run(raw):
+     c = _post_configure(raw)
+     out = _post_freeze(c)
+@@ -1990,6 +2084,9 @@
+
+             if not _post_ensure_training(c):
+                 return _post_inspect(c)
+             runtime = _post_Runtime(c)
++            if c.get('evaluation_from'):
++                runtime.evaluate_frozen()
++                return
+             runtime.discovery()
+             if c['stage'] == 'discover':
+                 _post_update(c, 'stage_complete', 'discovery')

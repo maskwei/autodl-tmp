@@ -1,0 +1,128 @@
+{
+  "dataset": "sst2",
+  "n": 1000,
+  "methods": [
+    {
+      "dataset": "sst2",
+      "method": "original_alti",
+      "n": 1000,
+      "comp": 0.2825992595378144,
+      "comp_ci_low": 0.2676171630571483,
+      "comp_ci_high": 0.29916728507991874,
+      "delta_comp_vs_alti": 0.0,
+      "suff": 0.04985735452671845,
+      "suff_ci_low": 0.041419120668371515,
+      "suff_ci_high": 0.05831322215236723,
+      "delta_suff_vs_alti": 0.0
+    },
+    {
+      "dataset": "sst2",
+      "method": "original_sae_concept_ig",
+      "n": 1000,
+      "comp": 0.34224085394284826,
+      "comp_ci_low": 0.3266180854946969,
+      "comp_ci_high": 0.3595895321440284,
+      "delta_comp_vs_alti": 0.05964159440503378,
+      "suff": 0.02962252778559923,
+      "suff_ci_low": 0.022157378425324958,
+      "suff_ci_high": 0.03751653604879975,
+      "delta_suff_vs_alti": -0.02023482674111923
+    },
+    {
+      "dataset": "sst2",
+      "method": "mixed_sae_concept_ig",
+      "n": 1000,
+      "comp": 0.3461936429369428,
+      "comp_ci_low": 0.3301087320090069,
+      "comp_ci_high": 0.3628681910484944,
+      "delta_comp_vs_alti": 0.06359438339912837,
+      "suff": 0.029655997606615227,
+      "suff_ci_low": 0.02208260320064922,
+      "suff_ci_high": 0.03737187234548231,
+      "delta_suff_vs_alti": -0.020201356920103233
+    }
+  ],
+  "paired_differences": [
+    {
+      "dataset": "sst2",
+      "comparison": "mixed_sae_concept_ig minus original_sae_concept_ig",
+      "metric": "comp",
+      "mean": 0.003952788994094591,
+      "ci_low": -2.110719423289903e-05,
+      "ci_high": 0.007758913207641915,
+      "n": 1000,
+      "ci_contains_zero": true,
+      "better_direction": "positive",
+      "significant_improvement": false
+    },
+    {
+      "dataset": "sst2",
+      "comparison": "mixed_sae_concept_ig minus original_sae_concept_ig",
+      "metric": "suff",
+      "mean": 3.346982101599412e-05,
+      "ci_low": -0.0026808107922474543,
+      "ci_high": 0.002940576972812413,
+      "n": 1000,
+      "ci_contains_zero": true,
+      "better_direction": "negative",
+      "significant_improvement": false
+    },
+    {
+      "dataset": "sst2",
+      "comparison": "mixed_sae_concept_ig minus original_alti",
+      "metric": "comp",
+      "mean": 0.06359438339912837,
+      "ci_low": 0.052991096830651084,
+      "ci_high": 0.07479939024031082,
+      "n": 1000,
+      "ci_contains_zero": false,
+      "better_direction": "positive",
+      "significant_improvement": true
+    },
+    {
+      "dataset": "sst2",
+      "comparison": "mixed_sae_concept_ig minus original_alti",
+      "metric": "suff",
+      "mean": -0.020201356920103233,
+      "ci_low": -0.02733186465644588,
+      "ci_high": -0.013014089719702799,
+      "n": 1000,
+      "ci_contains_zero": false,
+      "better_direction": "negative",
+      "significant_improvement": true
+    },
+    {
+      "dataset": "sst2",
+      "comparison": "original_sae_concept_ig minus original_alti",
+      "metric": "comp",
+      "mean": 0.05964159440503378,
+      "ci_low": 0.04854037488775671,
+      "ci_high": 0.07116840839957174,
+      "n": 1000,
+      "ci_contains_zero": false,
+      "better_direction": "positive",
+      "significant_improvement": true
+    },
+    {
+      "dataset": "sst2",
+      "comparison": "original_sae_concept_ig minus original_alti",
+      "metric": "suff",
+      "mean": -0.02023482674111923,
+      "ci_low": -0.027228068124192456,
+      "ci_high": -0.013133272554973763,
+      "n": 1000,
+      "ci_contains_zero": false,
+      "better_direction": "negative",
+      "significant_improvement": true
+    }
+  ],
+  "source": "Existing 2026-10-24 formal results; original SAE uses historical_clean_sst2, mixed SAE uses sfc/sst2",
+  "source_files_sha256": {
+    "F:\\Code\\feature-circuits\\formal_eval_deployment\\regression_inputs\\fair_historical_vs_mixed_paired.csv": "8d9486ef03cc659edc5930a316e437908879f41ba0771c421a15cbf2126b2af7",
+    "F:\\Code\\feature-circuits\\formal_eval_deployment\\regression_inputs\\formal_summary_sst2.json": "4344ae2343eb5d53f96d2362e76790ce9d3d7fd5768827675b3becebfe490bd3",
+    "F:\\Code\\feature-circuits\\formal_eval_deployment\\regression_inputs\\historical_clean_formal_summary_sst2.json": "e36572f22fd0b33a5100684ba5342b0f0d3aa09038da48d963f520e7ed7621aa",
+    "F:\\Code\\feature-circuits\\formal_eval_deployment\\regression_inputs\\historical_clean_per_sample_metrics_sst2.csv": "41e9dd34b06396861595f281dd596e714d09a8bd3c58a870d0f0b956173759ab",
+    "F:\\Code\\feature-circuits\\formal_eval_deployment\\regression_inputs\\per_sample_metrics_sst2.csv": "7e5a9c4af00dc65b6183778fb83bb22e4caea8767c6dd6b2e8edfc9f088f1c37"
+  },
+  "new_experiment": false
+}

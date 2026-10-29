@@ -1,0 +1,12 @@
+nnsight==0.3.7
+numpy==1.26.4
+torch==2.4.1+cu121
+torchvision==0.19.1+cu121
+transformers==4.45.2
+tokenizers==0.20.3
+accelerate==0.34.2
+diffusers==0.30.3
+datasets==2.21.0
+huggingface-hub==0.25.2
+pydantic==2.9.2
+dictionary-learning==0.1.0

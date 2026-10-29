@@ -1,0 +1,18 @@
+model: bert
+dataset: sst2
+checkpoint: null
+backend: fixture
+mode: smoke
+device: cpu
+sae_layers:
+- 0
+sae_expansion: 2
+sae_steps: 40
+num_samples: 20
+method: all
+run_training: true
+run_feature_selection: true
+run_attribution: true
+run_evaluation: true
+require_sae_quality: false
+allow_large_run: false
