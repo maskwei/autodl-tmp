@@ -1,0 +1,148 @@
+{
+  "deployment_id": "all_circuit_sync_20261029_181225",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "backup": "/root/autodl-tmp/SFC-ALTI/exports/all_circuit_sync_20261029_181225",
+  "files": [
+    {
+      "path": "sfc_alti/bert_module_graph.py",
+      "sha256": "c9b57f22cf071b0e86e6519c70cbcb758faa4bb782c37bcc0d2ca6b94b1b4f94",
+      "size": 13573,
+      "previous_sha256": "c9b57f22cf071b0e86e6519c70cbcb758faa4bb782c37bcc0d2ca6b94b1b4f94",
+      "verified": true,
+      "action": "unchanged"
+    },
+    {
+      "path": "sfc_alti/bert_module_attribution.py",
+      "sha256": "60c0eeb5982975965b80b83d6cd5233ec6413cf3bb8d89ecb4578e8d4dd42ee7",
+      "size": 16952,
+      "previous_sha256": "193bea174e37266da30e873dfbbd1c8f382c2e2e8eb1c6cfa3daabbbc9a976cc",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "sfc_alti/module_circuit_validation.py",
+      "sha256": "fc32e29e745d56d55fddf8493e7d501e98c60271c76664fbc5fd09987346091d",
+      "size": 34571,
+      "previous_sha256": "58d8edc9729ebe7f74a3306070e5b56aa932aa0de55b709c289b26aac8db98bb",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "sfc_alti/module_circuit_plotting.py",
+      "sha256": "2af35546743e471b8d022cbb72584f49bfce3c920abf5ebe64da11eb46fead63",
+      "size": 10470,
+      "previous_sha256": "2af35546743e471b8d022cbb72584f49bfce3c920abf5ebe64da11eb46fead63",
+      "verified": true,
+      "action": "unchanged"
+    },
+    {
+      "path": "scripts/run_module_circuit.py",
+      "sha256": "b316e46a0f42fbb63d87b25d8139c1cbbc8714193d1118cc9d6a01ec090d5ca9",
+      "size": 23025,
+      "previous_sha256": "b316e46a0f42fbb63d87b25d8139c1cbbc8714193d1118cc9d6a01ec090d5ca9",
+      "verified": true,
+      "action": "unchanged"
+    },
+    {
+      "path": "sfc_alti/module_circuit_report.py",
+      "sha256": "ee28f3098ab3f49227682b4e866cbb308464d93024091b7bb64c94d47a9ded8d",
+      "size": 7674,
+      "previous_sha256": "ee28f3098ab3f49227682b4e866cbb308464d93024091b7bb64c94d47a9ded8d",
+      "verified": true,
+      "action": "unchanged"
+    },
+    {
+      "path": "sfc_alti/edge_calibration.py",
+      "sha256": "771fc072152a4cc4b4d7df2bd113dfa09d431a0f9a09b8990172d05e2e5ee1bb",
+      "size": 4253,
+      "previous_sha256": "771fc072152a4cc4b4d7df2bd113dfa09d431a0f9a09b8990172d05e2e5ee1bb",
+      "verified": true,
+      "action": "unchanged"
+    },
+    {
+      "path": "tests/test_module_circuit.py",
+      "sha256": "027edccbbaf260c32a28c16654757682f2019ad05e9c92f7916be158718e4787",
+      "size": 7266,
+      "previous_sha256": "027edccbbaf260c32a28c16654757682f2019ad05e9c92f7916be158718e4787",
+      "verified": true,
+      "action": "unchanged"
+    },
+    {
+      "path": "docs/MODULE_AWARE_CIRCUIT_REPORT.md",
+      "sha256": "7dbd8a1fc0f90441d73b4c132c6b45b7f07b1bc78c627b5d466ce8414ee1da1b",
+      "size": 14209,
+      "previous_sha256": "7dbd8a1fc0f90441d73b4c132c6b45b7f07b1bc78c627b5d466ce8414ee1da1b",
+      "verified": true,
+      "action": "unchanged"
+    },
+    {
+      "path": "notebooks/bert_sst2_circuit/17_BERT_Module_Aware_Circuit.ipynb",
+      "sha256": "4cf8852630655a0d7c56e5df711d56ad7069f3b4dd7698e3fd0b8a6c58041f87",
+      "size": 13211,
+      "previous_sha256": "6a453388c7b536d81ae2712ef9fefa16930d0837ac48f19bb5d4819789149898",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "sfc_alti/concept_circuit.py",
+      "sha256": "6cf82da648d2fb3ad15f5dc095bcc39e145e6a5ff30853f1cb66916b0b152778",
+      "size": 18979,
+      "previous_sha256": null,
+      "verified": true,
+      "action": "created"
+    },
+    {
+      "path": "sfc_alti/concept_circuit_report.py",
+      "sha256": "2832322b4fd5195453cf9284962b219aa00c2634ff2bd060f1a7d48adaf2c2dc",
+      "size": 13158,
+      "previous_sha256": null,
+      "verified": true,
+      "action": "created"
+    },
+    {
+      "path": "scripts/run_concept_circuit.py",
+      "sha256": "8f2e7974e75ddd6e203cd400be3880cbd64dd87543da0e7d60ebfd981a506a4c",
+      "size": 21219,
+      "previous_sha256": null,
+      "verified": true,
+      "action": "created"
+    },
+    {
+      "path": "tests/test_concept_circuit.py",
+      "sha256": "08412c13c3eba2a8d0aa45c33b9db2a5a50a43a13e74de46706f854957f343d4",
+      "size": 6182,
+      "previous_sha256": null,
+      "verified": true,
+      "action": "created"
+    },
+    {
+      "path": "tests/helpers.py",
+      "sha256": "1886bc6f4ebeeea613b085a27e24ba5ae5c9bfe9d1c52ca9d92ce088c416eae8",
+      "size": 727,
+      "previous_sha256": "1886bc6f4ebeeea613b085a27e24ba5ae5c9bfe9d1c52ca9d92ce088c416eae8",
+      "verified": true,
+      "action": "unchanged"
+    },
+    {
+      "path": "docs/CONCEPT_CIRCUIT_REPORT.md",
+      "sha256": "4a693d400fbbd48460323cc8b40b7fdda7eaabba1f059472b6cbc9e2a3519888",
+      "size": 9579,
+      "previous_sha256": null,
+      "verified": true,
+      "action": "created"
+    },
+    {
+      "path": "notebooks/bert_sst2_circuit/18_BERT_Concept_Specific_Circuit.ipynb",
+      "sha256": "c62e96fc9d45517dbe60a7e53741b8aa0976a7a7df19f281b1f7d13f7957b7af",
+      "size": 10882,
+      "previous_sha256": null,
+      "verified": true,
+      "action": "created"
+    }
+  ],
+  "all_hashes_match": true,
+  "python_ast": "passed",
+  "notebook_code_ast": "passed",
+  "unit_tests": "not_run",
+  "experiments": "not_run"
+}

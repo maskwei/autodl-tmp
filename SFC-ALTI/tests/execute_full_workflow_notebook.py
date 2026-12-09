@@ -1,4 +1,15 @@
 """Execute the full Notebook against existing artifacts without starting duplicate jobs."""
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 from pathlib import Path
 import ast,asyncio,json,sys,time,hashlib
 import nbformat
@@ -6,14 +17,14 @@ from IPython.core.interactiveshell import InteractiveShell
 from IPython.utils.capture import capture_output
 ROOT=Path("/root/autodl-tmp/SFC-ALTI");sys.path.insert(0,str(ROOT))
 NOTEBOOK=ROOT/"notebooks/04_BERT_SST2_Full_Workflow.ipynb"
-OUTPUT=ROOT/"results/bert_sst2/official_protocol/first_1000_test/all"
+OUTPUT=ROOT/"results/bert/bert_sst2/official_protocol/first_1000_test/all"
 report_dir=ROOT/"logs/full_workflow_verification"
 report_dir.mkdir(parents=True,exist_ok=True)
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 protected=[ROOT/"scripts/official_comp_suff.py",ROOT/"scripts/official_compare_all.py",
-           ROOT/"results/bert_sst2/manifest.json",ROOT/"results/bert_sst2/causal_selection.json"]
+           ROOT/"results/bert/bert_sst2/manifest.json",ROOT/"results/bert/bert_sst2/causal_selection.json"]
 before={str(p):sha(p) for p in protected}
-job_before=json.loads((OUTPUT/"notebook_job.json").read_text())
+job_before=_bert_paths().loads_result_json((OUTPUT/"notebook_job.json").read_text())
 core_jobs_before=list((ROOT/"logs/full_workflow").glob("*/jobs/*/session_*"))
 nb=nbformat.read(NOTEBOOK,as_version=4)
 nbformat.validate(nb)
@@ -59,7 +70,7 @@ for field,value in [("dataset","imdb"),("dataset","yelp"),("checkpoint","bert-ba
     try:FullWorkflow(bad)
     except ValueError as exc:rejected.append({"field":field,"value":value,"reason":str(exc)})
     else:raise AssertionError("Incompatible model/dataset was accepted")
-job_after=json.loads((OUTPUT/"notebook_job.json").read_text())
+job_after=_bert_paths().loads_result_json((OUTPUT/"notebook_job.json").read_text())
 assert job_before==job_after,"Existing official job metadata changed"
 core_jobs_after=list((ROOT/"logs/full_workflow").glob("*/jobs/*/session_*"))
 assert core_jobs_before==core_jobs_after,"Cached Notebook unexpectedly started a core worker"

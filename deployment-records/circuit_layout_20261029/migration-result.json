@@ -1,0 +1,21 @@
+{
+  "target_root": "/root/autodl-tmp/SFC-ALTI/results/circuit/bert_sst2",
+  "moves": [
+    {
+      "source": "/root/autodl-tmp/SFC-ALTI/results/bert_sst2/module_aware_circuit",
+      "destination": "/root/autodl-tmp/SFC-ALTI/results/circuit/bert_sst2/module_aware_circuit",
+      "files": 1289,
+      "bytes": 1920111949,
+      "verified_same_inodes_sizes_mtimes": true
+    },
+    {
+      "source": "/root/autodl-tmp/SFC-ALTI/results/bert_sst2/concept_specific_circuit",
+      "destination": "/root/autodl-tmp/SFC-ALTI/results/circuit/bert_sst2/concept_specific_circuit",
+      "files": 20935,
+      "bytes": 1831033357,
+      "verified_same_inodes_sizes_mtimes": true
+    }
+  ],
+  "original_inputs_unchanged": true,
+  "experiments_started": false
+}

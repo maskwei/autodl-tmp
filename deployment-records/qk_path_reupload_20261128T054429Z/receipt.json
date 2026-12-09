@@ -1,0 +1,10 @@
+{
+  "server": "autodl-cqa1-079",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "verified_at_utc": "2026-11-28T05:45:03.9559187Z",
+  "backup_created": false,
+  "files": [
+    "scripts/run_qk_path.py",
+    "tests/test_qk_path.py"
+  ]
+}

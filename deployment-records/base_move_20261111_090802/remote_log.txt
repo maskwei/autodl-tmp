@@ -1,0 +1,23 @@
+== new root
+.prepare.lock
+_notebook_logs
+data_partitions.json
+data_protocol.json
+dev_pool.json
+eval_rows_balanced.json
+eval_rows_official.json
+manifest.json
+topk_k64_x16
+== old exists?
+ls: cannot access 'results/bert/bert_imdb': No such file or directory
+f92c32dbe6cd983b937648f3e1a81d5ca9267e40759322e16b559d35b1f357b2  sfc_alti/dataset_profile.py
+4d576ffd5efe5c6bffef877c172446373948fa96e8bb891818593000aaf778a8  scripts/dataset_adapter.py
+522bac4b492db2e2e385fcb9cc83c400633fe160eb38b1c691465ab5cfed488b  scripts/prepare_dataset_base.py
+948d15cc9aeae6883c06b9d01f92dc20dd7812cee2f8a33705569363d03effca  scripts/official_alti_dataset.py
+c4fee12795116758bd7df3e8c9388179f4488812663bcd15059a6842df4cf9cd  tests/test_dataset_profile.py
+3bc9669758a6a6d1a5a39188616a8fa954d35cec306304a9953cecebfe29bee0  notebooks/bert_imdb_circuit/24_BERT_IMDB_Full_Pipeline.ipynb
+Ran 26 tests in 2.187s
+
+OK
+base_dir: /root/autodl-tmp/SFC-ALTI/results/bert_topk/bert_imdb
+alti_dir: /root/autodl-tmp/SFC-ALTI/results/bert_topk/bert_imdb/official_protocol/first_1000_test/original_alti

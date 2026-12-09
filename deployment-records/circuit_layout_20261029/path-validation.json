@@ -1,0 +1,19 @@
+{
+  "runner_paths": "passed",
+  "input_files": "passed",
+  "source_and_frozen_config": "passed",
+  "old_circuit_directories_absent": true,
+  "notebooks": [
+    {
+      "notebook": "17_BERT_Module_Aware_Circuit.ipynb",
+      "results": "/root/autodl-tmp/SFC-ALTI/results/circuit/bert_sst2/module_aware_circuit",
+      "path_check": "passed"
+    },
+    {
+      "notebook": "18_BERT_Concept_Specific_Circuit.ipynb",
+      "results": "/root/autodl-tmp/SFC-ALTI/results/circuit/bert_sst2/concept_specific_circuit",
+      "path_check": "passed"
+    }
+  ],
+  "validation_scope": "configuration cells and file existence only; no tests or experiments run"
+}

@@ -10,7 +10,7 @@ setup_environment()
 from sfc_alti.io_utils import read_json,model_hash
 from sfc_alti.model_loader import load_model
 from sfc_alti.alti_baseline import compute_alti
-run=root/"results/bert_sst2";manifest=read_json(run/"manifest.json")
+run=root/"results/bert/bert_sst2";manifest=read_json(run/"manifest.json")
 model,tok,metadata=load_model(manifest["config"])
 errors=[]
 for i in (0,1):

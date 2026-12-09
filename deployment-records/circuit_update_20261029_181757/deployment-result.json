@@ -1,0 +1,20 @@
+{
+  "deployment_id": "circuit_update_20261029_181757",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "backup": "/root/autodl-tmp/SFC-ALTI/exports/circuit_update_20261029_181757",
+  "files": [
+    {
+      "path": "tests/test_concept_circuit.py",
+      "sha256": "e73cf7e61e77c90c763daec869c845b07e908f08e685d67640d4f7ee0bd2c6d0",
+      "size": 6302,
+      "previous_sha256": "08412c13c3eba2a8d0aa45c33b9db2a5a50a43a13e74de46706f854957f343d4",
+      "verified": true,
+      "action": "updated"
+    }
+  ],
+  "all_hashes_match": true,
+  "python_ast": "passed",
+  "notebook_code_ast": "passed",
+  "unit_tests": "not_run",
+  "experiments": "not_run"
+}

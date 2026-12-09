@@ -1,0 +1,37 @@
+{
+  "deployment_id": "circuit_refresh_20261029_2207",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "files": [
+    {
+      "path": "scripts/run_concept_circuit.py",
+      "sha256": "02426b1c1531381ab85667b1fdbb0ec4c3bf2e7ea227c2b0753b303a04dd9379",
+      "size": 23778
+    },
+    {
+      "path": "sfc_alti/concept_circuit_report.py",
+      "sha256": "701758f5b6080c49c2764955eac1b73cd030aaa23f22361395f7fb607aa072e7",
+      "size": 16686
+    },
+    {
+      "path": "sfc_alti/module_circuit_validation.py",
+      "sha256": "c50cd60a295c4c6e8c56a4eabce34f34ee45d29d22827b25e84d66c1af47ea1c",
+      "size": 36186
+    },
+    {
+      "path": "tests/test_concept_circuit.py",
+      "sha256": "4d2558f23009b66f340c68190816cab315e4b184c923a0781bd6f51a84bc7a33",
+      "size": 7448
+    },
+    {
+      "path": "docs/CONCEPT_CIRCUIT_REPORT.md",
+      "sha256": "29f51a4faf58854343d7d755cdb02943f720b6130f47de5fdd053a7481c5e028",
+      "size": 11973
+    },
+    {
+      "path": "notebooks/bert_sst2_circuit/18_BERT_Concept_Specific_Circuit.ipynb",
+      "sha256": "59b740d102e0a731a9591000a4c53bc66efb1c340bddfffee7f43c1a0e3351c1",
+      "size": 592694,
+      "expected_remote_sha256": "8f1d1d23c055ed6c141c1edf46e09153a4a3f68642c3e2f08d86e1eddf94ace8"
+    }
+  ]
+}

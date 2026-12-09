@@ -1,0 +1,27 @@
+[
+  {
+    "path": "sfc_alti/attention_edge.py",
+    "sha256": "e72cc0c60e873c06a3c9705a7db92fa90a69f69bacce3d7dd78ce7ba571fe8e3",
+    "size": 7519
+  },
+  {
+    "path": "scripts/run_attention_edge.py",
+    "sha256": "53f1c7b137c7c1c072ccffb95b80ba0a02b580e4ad56a64862bc6b2889cfb6e2",
+    "size": 16216
+  },
+  {
+    "path": "tests/test_attention_edge.py",
+    "sha256": "a1f62dde4d3facc4f4a02a1f75d7e28ee11bbd41bf6c8e45bc054c01c0e7e3e4",
+    "size": 6036
+  },
+  {
+    "path": "notebooks/bert_sst2_circuit/29_BERT_Attention_Edge.ipynb",
+    "sha256": "e93d85becc6bffc8b99f61ab83156f3fed12ded3efc7e168c50e49bf936ec270",
+    "size": 18690
+  },
+  {
+    "path": "scripts/run_deletion_split.py",
+    "sha256": "1bbf39f2ba6a21fa4c2adf6a3aa77a7c5c2591a786d4702be5575e4b6725c138",
+    "size": 22918
+  }
+]

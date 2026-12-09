@@ -11,6 +11,17 @@ Run from the workspace root (the folder holding SFC-ALTI/ and feature-circuits/)
 
 All paths are resolved once from --workspace-root (default '.').
 """
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import argparse
 import json
 import os
@@ -27,7 +38,7 @@ os.environ.setdefault('TRANSFORMERS_OFFLINE','1')
 PHASES=[(10,'two_layer'),(9,'three_layer')]
 
 
-def read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
+def read(p):return _bert_paths().loads_result_json(Path(p).read_text(encoding='utf-8'))
 
 
 class Workspace:
@@ -37,7 +48,9 @@ class Workspace:
         self.project=self.root/'SFC-ALTI'
         self.sfc_repo=self.root/'feature-circuits'
         self.alti_repo=self.root/'transformer-contributions'
-        self.base=self.project/'results'/'bert_sst2'
+        self.base=self.project/'results' / 'bert' / 'bert_sst2'
+        # Original SST-2 inputs stay in base; all circuit runs share this namespace.
+        self.circuit_base=self.project/'results'/'circuit'/'bert_sst2'
         self.resolved=[]
         if not (self.project/'sfc_alti').is_dir():
             raise SystemExit(f'SFC-ALTI/sfc_alti not found under workspace root {self.root}; pass --workspace-root')
@@ -96,7 +109,7 @@ def run(args):
     from sfc_alti.module_circuit_plotting import export_views,stats
     from sfc_alti.module_circuit_report import write_report
     disable_tf32()
-    out=ws.base/'module_aware_circuit'/args.run_id
+    out=ws.circuit_base/'module_aware_circuit'/args.run_id
     log_lines=[]
     def log(x):
         line=time.strftime('%H:%M:%S ')+str(x);print(line,flush=True);log_lines.append(line)
@@ -119,7 +132,7 @@ def run(args):
     deps=[official/n for n in ['activation_utils.py','attribution.py','circuit.py','loading_utils.py']]+[Path(bert_source.__file__)]
     quality=read(ws.base/'sae_quality.json');completions={}
     for l in [9,10,11]:
-        checkpoint=ws.project/next(q['best_checkpoint'] for q in quality if q['layer']==l)
+        checkpoint=_bert_paths().result_path(ws.project/next(q['best_checkpoint'] for q in quality if q['layer']==l))
         m=read(checkpoint.parent/'complete.json')
         assert m['layer']==l and digest(checkpoint)==m['checkpoint_sha256'],f'SAE layer {l} checkpoint hash mismatch'
         completions[l]=m
@@ -284,7 +297,7 @@ def run(args):
                 log(f'{phase}/{tag} PASSED: {len(nodes)} nodes, {len(edges)} structural direct edges')
         status('M5')
         assert {ws.rel(p):digest(p) for p in code}==identity['code_sha256'],'code changed during run'
-        for m in completions.values():assert digest(ws.project/m['best_checkpoint'])==m['checkpoint_sha256']
+        for m in completions.values():assert digest(_bert_paths().result_path(ws.project/m['best_checkpoint']))==m['checkpoint_sha256']
         write_json(out/'protected_integrity.json',{'passed':True,'original_sae_hashes_unchanged':True,'code_unchanged_during_run':True})
         write_json(out/'statistics.json',summaries)
         write_report(out,ws.rel(out))
@@ -302,7 +315,7 @@ def run(args):
 def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--workspace-root',default='.',help='folder containing SFC-ALTI/ and feature-circuits/')
-    p.add_argument('--run-id',required=True,help='independent output folder under SFC-ALTI/results/bert_sst2/module_aware_circuit/')
+    p.add_argument('--run-id',required=True,help='independent output folder under SFC-ALTI/results/circuit/bert_sst2/module_aware_circuit/')
     p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto')
     p.add_argument('--threads',type=int,default=4)
     p.add_argument('--samples',type=int,default=4)

@@ -1,0 +1,14 @@
+{
+  "server": "autodl-cqa1-079",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "verified_at_utc": "2026-11-28T09:23:17.6734893Z",
+  "backup_created": false,
+  "files": [
+    "sfc_alti/gate_restoration.py",
+    "sfc_alti/path_error_routing.py",
+    "scripts/run_qk_diagnostic.py",
+    "tests/test_gate_restoration.py",
+    "tests/test_path_error_routing.py",
+    "notebooks/bert_sst2_circuit/27_BERT_QK_Diagnostic.ipynb"
+  ]
+}

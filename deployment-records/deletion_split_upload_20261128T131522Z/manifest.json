@@ -1,0 +1,22 @@
+[
+  {
+    "path": "sfc_alti/deletion_split.py",
+    "sha256": "79fac0f513457c10d37a62b4d100ea67f9261961042f663169191f818fe89076",
+    "size": 13180
+  },
+  {
+    "path": "scripts/run_deletion_split.py",
+    "sha256": "7c81bfbf38697e5f7107df957d555e20f73bb339a036967945bfa33b871629ef",
+    "size": 22352
+  },
+  {
+    "path": "tests/test_deletion_split.py",
+    "sha256": "ccfcbce1a26df960d9ea3166e81b9022af47fcd3a66d38d1f794a6db1fe11a8c",
+    "size": 7553
+  },
+  {
+    "path": "notebooks/bert_sst2_circuit/28_BERT_Deletion_Split.ipynb",
+    "sha256": "b7d39a7422a284964a93d0b4d8cdda7d40e430d6d2f31aa56989931bac267ef3",
+    "size": 18411
+  }
+]

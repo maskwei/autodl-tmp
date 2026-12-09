@@ -1,0 +1,46 @@
+{
+  "deployment_id": "adaptive_trace_upload_20261103_200524",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "files": [
+    {
+      "path": "sfc_alti/adaptive_tracing.py",
+      "sha256": "d1c22618abab9ef6bb888c7fe0fcf5c0d12923f6538dcbebf79df563371f887f",
+      "size": 37281,
+      "expected_remote_sha256": null
+    },
+    {
+      "path": "scripts/run_trace.py",
+      "sha256": "70b4fcffdc4453688287adcc5cfbf348fcba5698f6f7174c66af624c1b24b59c",
+      "size": 22687,
+      "expected_remote_sha256": null
+    },
+    {
+      "path": "scripts/evaluate_sae_stack.py",
+      "sha256": "a5d6739eddd384d7979845ef28b62968f4fceb36b3a80e791d87f15f78226870",
+      "size": 15511,
+      "expected_remote_sha256": null
+    },
+    {
+      "path": "scripts/analyze_intervention_strata.py",
+      "sha256": "3eab4ec36045b41374d5d2938d7e2b02ab301944f459210c21bee0e6ef396faf",
+      "size": 3814,
+      "expected_remote_sha256": null
+    },
+    {
+      "path": "tests/test_adaptive_tracing.py",
+      "sha256": "7331d536db4f29a17ad4379196077249c87d42ad4f9706fa2674c42b282400c7",
+      "size": 9360,
+      "expected_remote_sha256": null
+    },
+    {
+      "path": "notebooks/bert_sst2_circuit/19_BERT_Adaptive_Trace.ipynb",
+      "sha256": "959be1b5831fc4bfdbc413fb88b78ec586811290b7eef4cf2fb6dc553646762a",
+      "size": 12858,
+      "expected_remote_sha256": null
+    }
+  ],
+  "python_ast": "passed",
+  "notebook_schema_and_code_ast": "passed",
+  "tests": "not_run",
+  "experiments": "not_run"
+}

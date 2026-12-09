@@ -1,0 +1,18 @@
+# Idea 4 (and the other frozen methods): BLIND confirmatory set.  Written 2026-11-17; NOT run.
+# Used ONCE, for the single final confirmatory run of all frozen methods (other ideas included).
+# The row filter and max_length are identical to the ALTI protocol set (GLUE SST-2 test first 1000):
+#   keep row i if len(tokenizer(sentence)["input_ids"]) <= max_length   (run_token_test1000.test_rows)
+# Labels are never read (the official evaluator uses the predicted class; GLUE test labels are -1 anyway).
+dataset: glue/sst2
+split: test
+start: 1000            # inclusive
+stop: 1821             # exclusive; GLUE SST-2 test has 1821 rows -> rows 1000-1820
+max_length: 200        # must equal manifest config max_length (checked by --stage blind_check)
+evaluator_max_len: 200 # official aupc max_len, as official_evaluate
+length_policy: skip
+frozen_choice: results/bert_topk/bert_sst2/topk_k64_x16/token_sources/idea4_ifp_v1/frozen_choice.json
+run_id: idea4_ifp_v1
+# Check only (writes token_sources/idea4_ifp_v1/blind_check.json, attributes nothing):
+#   python SFC-ALTI/scripts/run_idea4_ifp.py --stage blind_check
+# The single blind run (refuses without the flag; once started it can only be resumed, never restarted):
+command: python SFC-ALTI/scripts/run_idea4_ifp.py --stage blind --confirm-single-blind-run && python SFC-ALTI/scripts/run_idea4_ifp.py --stage report

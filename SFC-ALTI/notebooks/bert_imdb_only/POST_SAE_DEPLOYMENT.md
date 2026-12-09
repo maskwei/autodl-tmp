@@ -33,5 +33,5 @@
 安全接续需要在已验证的完整断点处交接调度器，再由原训练器恢复 optimizer、scheduler、buffer、RNG。不会从零重训或覆盖旧输出。
 在交接前，原训练保持运行，新16号只做inspect。
 
-后续新结果目录：`/root/autodl-tmp/SFC-ALTI/results/bert_imdb_only_post_sae_20261025_v2/`。
-原SAE目录保持：`results/bert_imdb_only_sst2_protocol_20261025_v1/`。
+后续新结果目录：`/root/autodl-tmp/SFC-ALTI/results/bert/bert_imdb_only_post_sae_20261025_v2/`。
+原SAE目录保持：`results/bert/bert_imdb_only_sst2_protocol_20261025_v1/`。

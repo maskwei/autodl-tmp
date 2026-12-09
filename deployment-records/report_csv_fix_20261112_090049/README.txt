@@ -1,0 +1,1 @@
+report_csv_fix_20261112_090049: write_csv header = union of row fields (step-6 report crashed 05:25 on main_table.csv). Report and appendix_report dry-run OK on the server. Server backup: /root/autodl-tmp/SFC-ALTI/exports/report_csv_fix_20261112_090049/before

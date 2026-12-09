@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
 """Detached bridge to the existing formal BERT-SST2 runner."""
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import argparse
 import json
 import os
@@ -20,7 +31,7 @@ def main():
     job_file = args.job.resolve()
     if not job_file.is_relative_to(ROOT / "logs/notebook_training"):
         raise ValueError("Job file must be under independent notebook logs")
-    job = json.loads(job_file.read_text())
+    job = _bert_paths().loads_result_json(job_file.read_text())
     if job["action"] not in ("prepare", "validate", "test"):
         raise ValueError("Invalid stage")
     from scripts.notebook_progress import ProgressWriter, install_progress_hooks

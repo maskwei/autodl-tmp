@@ -1,4 +1,15 @@
 """Notebook controls and views; experiment algorithms remain in sfc_alti."""
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import asyncio
 from collections import deque
 from datetime import datetime
@@ -23,7 +34,7 @@ STAGE_NAMES = {"prepare": "模型与数据 / 原始 ALTI 检查", "train": "SAE 
 
 def read_json(path, default=None):
     try:
-        return json.loads(Path(path).read_text())
+        return _bert_paths().loads_result_json(Path(path).read_text())
     except (OSError, ValueError):
         return default
 
@@ -245,7 +256,7 @@ class TrainingNotebook:
         for layer, location in self._location_cache[cache_key].items():
             complete = read_json(location / "complete.json", {})
             if complete:
-                log = ROOT / complete["best_checkpoint"]
+                log = _bert_paths().result_path(ROOT / complete["best_checkpoint"])
                 path = log.parent / "training_log.json"
             else:
                 attempts = ([location/"training_log.json"] if (location/"training_log.json").exists() else sorted(location.glob("attempt-*/training_log.json"), key=lambda p: p.stat().st_mtime))

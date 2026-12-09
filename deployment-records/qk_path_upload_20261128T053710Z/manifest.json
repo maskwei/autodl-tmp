@@ -1,0 +1,22 @@
+[
+  {
+    "path": "sfc_alti/qk_path_attribution.py",
+    "sha256": "a79c34547e56411c81eea0c6ebe5ac9b616a88772cc3b3b7b3baf0aeff9baf85",
+    "size": 19292
+  },
+  {
+    "path": "scripts/run_qk_path.py",
+    "sha256": "06fe670745fd8cf56a3122bd060b41c8658ecc5e69318f48bb8f98ce4f42572a",
+    "size": 57937
+  },
+  {
+    "path": "tests/test_qk_path.py",
+    "sha256": "a1975da5f407532d9184caa951307033b1f29fd5807760eb10d5e43a2548df53",
+    "size": 8458
+  },
+  {
+    "path": "notebooks/bert_sst2_circuit/26_BERT_QK_Path.ipynb",
+    "sha256": "f5fa765343cb47cb5100caae16a80e8420c8dc10cca1d33999502c5be7bcdbec",
+    "size": 17535
+  }
+]

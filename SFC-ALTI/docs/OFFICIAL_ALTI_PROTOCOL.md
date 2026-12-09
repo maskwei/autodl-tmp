@@ -9,7 +9,7 @@
 
 此前五个比例、ceil、特殊Token保留、概率包络、五个drop求和除以6，
 经源码核对与官方一致。数据不同意味着不能把旧结果称作官方实验复现。
-旧结果全部保留；新版独立保存在 results/bert_sst2/official_protocol/。
+旧结果全部保留；新版独立保存在 results/bert/bert_sst2/official_protocol/。
 
 ## 现在如何计算
 scripts/official_comp_suff.py 直接编译执行原 aupc.py 的 main。
@@ -55,8 +55,8 @@ PY=/root/autodl-tmp/envs/feature-circuits/bin/python
 ```
 
 结果：
-results/bert_sst2/official_protocol/first_1000_test/original_alti/summary.json
-results/bert_sst2/official_protocol/first_1000_test/all/summary.json
+results/bert/bert_sst2/official_protocol/first_1000_test/original_alti/summary.json
+results/bert/bert_sst2/official_protocol/first_1000_test/all/summary.json
 
 每个输出目录保存数据指纹、样本索引、Token长度、模型与源代码哈希；
 配置冲突拒绝覆盖。--stage attribute/evaluate 可分开运行；

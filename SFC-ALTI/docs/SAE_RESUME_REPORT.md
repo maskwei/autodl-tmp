@@ -25,7 +25,7 @@
 旧PID3841不能热更新此策略，旧文件未动。清理后完成层仍可推理/跳过，不能再恢复其终态optimizer。
 
 ## 完整断点与命名
-固定目录 results/bert_sst2/checkpoints/layer_XX_attention_output_ln/。
+固定目录 results/bert/bert_sst2/checkpoints/layer_XX_attention_output_ln/。
 SST2训练侧与WikiText辅助语料身份完整记录；未改成三数据集混合训练。
 保存latest.pt、previous.pt及SHA256、best.pt、identity.json、resume_status.json、
 training_log.json、complete.json。临时写入、fsync、反序列化验证和原子替换。
@@ -85,8 +85,8 @@ notebook_training.py、notebook_worker.py、notebook_progress.py；两份Noteboo
 logs/sae_speed_benchmark/report.json
 logs/checkpoint_io_profile/report.json
 logs/resume_regression/extended_report.json
-results/bert_sst2/completed_sae_migration.json
+results/bert/bert_sst2/completed_sae_migration.json
 
 清理回归证据：logs/resume_regression/retention_report.json。保留原始续训测试报告；这些测试在清理策略加入前完成。
 
-切换更新：用户选择新版训练后，旧PID3841已正常停止，旧权重/日志保留。第0层复用；旧第1层87193步因缺完整状态，显式从0重训。许可绑定模型/配置/旧权重哈希；验证报告logs/resume_regression/legacy_restart_report.json。新版prepare/session_000001已成功，固定目录results/bert_sst2，验证准确率0.975(n=200)，ALTI重复分数最大误差0。尚未由Agent启动长训练。
+切换更新：用户选择新版训练后，旧PID3841已正常停止，旧权重/日志保留。第0层复用；旧第1层87193步因缺完整状态，显式从0重训。许可绑定模型/配置/旧权重哈希；验证报告logs/resume_regression/legacy_restart_report.json。新版prepare/session_000001已成功，固定目录results/bert/bert_sst2，验证准确率0.975(n=200)，ALTI重复分数最大误差0。尚未由Agent启动长训练。

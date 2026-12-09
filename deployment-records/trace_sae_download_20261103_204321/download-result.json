@@ -1,0 +1,13 @@
+{
+  "downloaded": 4,
+  "all_sha256_verified": true,
+  "missing": [
+    "results/circuit/bert_sst2/sae_effective_sparsity/eff_sparsity_v1/summary.md"
+  ],
+  "files": [
+    "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\circuit\\bert_sst2\\_notebook_logs\\unittest_adaptive_tracing.log",
+    "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\circuit\\bert_sst2\\_notebook_logs\\trace_smoke_v1.log",
+    "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\circuit\\bert_sst2\\adaptive_trace\\trace_smoke_v1\\summary.md",
+    "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\circuit\\bert_sst2\\sae_stack_quality\\sae_stack_v2\\summary.md"
+  ]
+}

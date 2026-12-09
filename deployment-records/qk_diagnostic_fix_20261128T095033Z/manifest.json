@@ -1,0 +1,32 @@
+[
+  {
+    "path": "sfc_alti/gate_restoration.py",
+    "sha256": "11e9a31e3bd4eea8341f6e7d0d111d6969a01ebe76c123e101f2304e5b29dc7c",
+    "size": 17942
+  },
+  {
+    "path": "sfc_alti/path_error_routing.py",
+    "sha256": "cbef173d86c9599484f218cc01404bf3fc040e60c15534ad3015c410344d7ffe",
+    "size": 5845
+  },
+  {
+    "path": "scripts/run_qk_diagnostic.py",
+    "sha256": "e45d2fe0f221bf40724adb79c089ccff46166b167303439aa668023f09b4d000",
+    "size": 93584
+  },
+  {
+    "path": "tests/test_gate_restoration.py",
+    "sha256": "6756402abd97d9910fed7dfe188df62f0deb8f94cee2d4641f28b36e8dcf0faa",
+    "size": 10285
+  },
+  {
+    "path": "tests/test_path_error_routing.py",
+    "sha256": "ba76f06d23ebdfb999a47c3c05f9d10a1bcda87819492858b79afd35713689f7",
+    "size": 6017
+  },
+  {
+    "path": "notebooks/bert_sst2_circuit/27_BERT_QK_Diagnostic.ipynb",
+    "sha256": "e49489e573e10b2e5cc0421cae78024a3205a17a78af85544bafad1b06ded2dd",
+    "size": 18302
+  }
+]

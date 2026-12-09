@@ -1,0 +1,61 @@
+
+===== 2026-11-04 00:46:07
+python=/root/uv-envs/feature-circuits/bin/python
+cwd=/root/autodl-tmp
+command=['/root/uv-envs/feature-circuits/bin/python', '-u', 'SFC-ALTI/scripts/evaluate_sae_stack.py', '--workspace-root', '.', '--run-id', 'stack_topk_k32_x16', '--sae-set', 'topk_k32_x16']
+00:46:12 loading 12 SAEs (read-only, hash checked) on cuda
+Token indices sequence length is longer than the specified maximum sequence length for this model (647 > 512). Running this sequence through the model will result in indexing errors
+/root/uv-envs/feature-circuits/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:2847: UserWarning: `max_length` is ignored when `padding`=`True` and there is no truncation strategy. To pad to max length, use `padding='max_length'`.
+  warnings.warn(
+00:46:19 mean reference: 512 train rows, 7014 tokens
+00:46:20 role test: 200 rows (200 labelled), noop max |dlogit|=2.38e-06
+00:46:20   test      L0: agree 0.990  KL 0.0081  dCE +0.0138  CE-rec 0.988  (mean-abl agree 0.485)
+00:46:20   test      L1: agree 0.995  KL 0.0112  dCE +0.0315  CE-rec 0.975  (mean-abl agree 0.515)
+00:46:20   test      L2: agree 0.995  KL 0.0132  dCE +0.0274  CE-rec 0.95  (mean-abl agree 0.515)
+00:46:21   test      L3: agree 0.985  KL 0.0179  dCE +0.0246  CE-rec 0.955  (mean-abl agree 0.485)
+00:46:21   test      L4: agree 0.980  KL 0.0232  dCE +0.0027  CE-rec 0.995  (mean-abl agree 0.515)
+00:46:21   test      L5: agree 0.985  KL 0.0142  dCE +0.0259  CE-rec 0.976  (mean-abl agree 0.515)
+00:46:22   test      L6: agree 0.985  KL 0.0271  dCE +0.0434  CE-rec 0.98  (mean-abl agree 0.485)
+00:46:22   test      L7: agree 0.995  KL 0.0178  dCE +0.0500  CE-rec 0.924  (mean-abl agree 0.515)
+00:46:22   test      L8: agree 0.975  KL 0.0230  dCE +0.0212  CE-rec 0.962  (mean-abl agree 0.485)
+00:46:23   test      L9: agree 0.990  KL 0.0045  dCE +0.0024  CE-rec 0.996  (mean-abl agree 0.485)
+00:46:23   test     L10: agree 1.000  KL 0.0017  dCE -0.0010  CE-rec 1.001  (mean-abl agree 0.485)
+00:46:23   test     L11: agree 0.995  KL 0.0009  dCE +0.0068  CE-rec 0.988  (mean-abl agree 0.485)
+00:46:24   test  L10-11: agree 1.000  KL 0.0027  dCE +0.0017  CE-rec 0.997  (mean-abl agree 0.485)
+00:46:24   test   L9-11: agree 0.995  KL 0.0074  dCE +0.0234  CE-rec 0.959  (mean-abl agree 0.485)
+00:46:24   test   L8-11: agree 0.975  KL 0.0300  dCE +0.0447  CE-rec 0.923  (mean-abl agree 0.485)
+00:46:24   test   L7-11: agree 0.975  KL 0.0521  dCE +0.0917  CE-rec 0.841  (mean-abl agree 0.485)
+00:46:25   test   L6-11: agree 0.950  KL 0.0952  dCE +0.1329  CE-rec 0.77  (mean-abl agree 0.485)
+00:46:25   test   L5-11: agree 0.945  KL 0.1782  dCE +0.2033  CE-rec 0.648  (mean-abl agree 0.485)
+00:46:26   test   L4-11: agree 0.940  KL 0.2530  dCE +0.2095  CE-rec 0.637  (mean-abl agree 0.485)
+00:46:26   test   L3-11: agree 0.920  KL 0.2921  dCE +0.2166  CE-rec 0.625  (mean-abl agree 0.485)
+00:46:26   test   L2-11: agree 0.910  KL 0.2870  dCE +0.2290  CE-rec 0.603  (mean-abl agree 0.485)
+00:46:27   test   L1-11: agree 0.895  KL 0.3654  dCE +0.3190  CE-rec 0.447  (mean-abl agree 0.485)
+00:46:27   test   L0-11: agree 0.870  KL 0.3901  dCE +0.3557  CE-rec 0.384  (mean-abl agree 0.485)
+00:46:27 role validation: 200 rows (200 labelled), noop max |dlogit|=1.67e-06
+00:46:28   validation      L0: agree 1.000  KL 0.0016  dCE +0.0173  CE-rec 0.985  (mean-abl agree 0.525)
+00:46:28   validation      L1: agree 1.000  KL 0.0056  dCE +0.0307  CE-rec 0.978  (mean-abl agree 0.475)
+00:46:28   validation      L2: agree 1.000  KL 0.0095  dCE +0.0419  CE-rec 0.932  (mean-abl agree 0.475)
+00:46:29   validation      L3: agree 0.995  KL 0.0144  dCE +0.0423  CE-rec 0.931  (mean-abl agree 0.525)
+00:46:29   validation      L4: agree 0.995  KL 0.0177  dCE +0.0377  CE-rec 0.944  (mean-abl agree 0.475)
+00:46:29   validation      L5: agree 0.995  KL 0.0062  dCE +0.0119  CE-rec 0.99  (mean-abl agree 0.475)
+00:46:29   validation      L6: agree 0.995  KL 0.0112  dCE +0.0318  CE-rec 0.985  (mean-abl agree 0.525)
+00:46:30   validation      L7: agree 1.000  KL 0.0055  dCE +0.0155  CE-rec 0.979  (mean-abl agree 0.475)
+00:46:30   validation      L8: agree 1.000  KL 0.0061  dCE +0.0101  CE-rec 0.984  (mean-abl agree 0.525)
+00:46:31   validation      L9: agree 1.000  KL 0.0011  dCE +0.0122  CE-rec 0.98  (mean-abl agree 0.525)
+00:46:31   validation     L10: agree 1.000  KL 0.0007  dCE +0.0115  CE-rec 0.984  (mean-abl agree 0.525)
+00:46:31   validation     L11: agree 1.000  KL 0.0004  dCE +0.0082  CE-rec 0.987  (mean-abl agree 0.525)
+00:46:32   validation  L10-11: agree 1.000  KL 0.0010  dCE +0.0132  CE-rec 0.979  (mean-abl agree 0.525)
+00:46:32   validation   L9-11: agree 1.000  KL 0.0027  dCE +0.0174  CE-rec 0.972  (mean-abl agree 0.525)
+00:46:32   validation   L8-11: agree 0.995  KL 0.0108  dCE +0.0223  CE-rec 0.965  (mean-abl agree 0.525)
+00:46:33   validation   L7-11: agree 1.000  KL 0.0086  dCE +0.0139  CE-rec 0.978  (mean-abl agree 0.525)
+00:46:33   validation   L6-11: agree 0.990  KL 0.0242  dCE +0.0516  CE-rec 0.918  (mean-abl agree 0.525)
+00:46:33   validation   L5-11: agree 0.975  KL 0.0528  dCE +0.0727  CE-rec 0.885  (mean-abl agree 0.525)
+00:46:34   validation   L4-11: agree 0.965  KL 0.1065  dCE +0.1354  CE-rec 0.785  (mean-abl agree 0.525)
+00:46:34   validation   L3-11: agree 0.955  KL 0.1325  dCE +0.1539  CE-rec 0.756  (mean-abl agree 0.525)
+00:46:34   validation   L2-11: agree 0.930  KL 0.1891  dCE +0.2156  CE-rec 0.658  (mean-abl agree 0.525)
+00:46:35   validation   L1-11: agree 0.940  KL 0.1835  dCE +0.2257  CE-rec 0.642  (mean-abl agree 0.525)
+00:46:35   validation   L0-11: agree 0.950  KL 0.1629  dCE +0.1710  CE-rec 0.729  (mean-abl agree 0.525)
+00:46:35 COMPLETE -> SFC-ALTI/results/bert_topk/bert_sst2/topk_k32_x16/sae_stack_quality/stack_topk_k32_x16
+
+[exit 0] 28.4s

@@ -223,7 +223,9 @@ def reference_diagnostics(graph,values,grads,reference,nodes,edges):
         'residual_branch_cancellation_median':med(cancel),'residual_branch_cancellation_max':max(cancel) if cancel else None,
         'residual_additivity_max_error':max(additivity) if additivity else None,
         'layernorm_nondegenerate':bool(cf) and max(cf)>1e-4,
-        'residual_branches_not_cancelling':bool(cancel) and med(cancel)<.9,
+        # This ratio is the retained fraction: 0 means full cancellation and
+        # 1 means none. Require more than 10% retained (less than 90% cancelled).
+        'residual_branches_not_cancelling':bool(cancel) and med(cancel)>.1,
         'residual_additive':bool(additivity) and max(additivity)<1e-4,
         'meaning':'LayerNorm is scale invariant: J_LN x = gamma*(x-mu)/sigma*eps/(var+eps) ~ 0, so a zero reference '
                   '(Delta = -x) is invisible to LN and forces e_main = -e_skip. A position-matched mean reference is not radial.'}
@@ -344,3 +346,202 @@ def sparse_node_cut_validation(graph,values,grads,reference,nodes,thresholds):
             deletions.append({'module_family':fam,'replacement':ref_name,'replaced_output_sites':sites,'margin':float(changed['margin']),
                 'patch_minus_clean':float(changed['margin'])-clean,'intervention':'replace entire indicated outputs; parameters unchanged'})
     return {'node_cut_recovery':records,'module_type_deletions':deletions,'edge_level_faithfulness':False}
+
+
+# ============================================================================
+# Edge-faithfulness diagnosis and the selectable-mechanism evaluation (v2).
+# The original edge_circuit_faithfulness above is kept unchanged for comparison.
+# ============================================================================
+OUTPUT_CHAIN=('CLS','pooler_dense','pooler_tanh','classifier_input','logits','margin')
+
+SELECTABLE={('feature','reconstruction'):'sae_feature',('feature_group','reconstruction'):'sae_feature_group',
+    ('error','reconstruction'):'sae_error',('attention_projection','residual_add'):'residual_main_attention',
+    ('mlp_output','residual_add'):'residual_main_mlp',('residual_skip','residual_add'):'residual_skip',
+    ('attention_head','attention_output'):'attention_head',('attention_query','attention_scores'):'attention_qk_query',
+    ('attention_key','attention_scores'):'attention_qk_key',('attention_value','attention_head'):'attention_ov_value'}
+
+
+def edge_class(e):
+    """Selectable mechanism class, or None for a structural backbone edge.
+
+    Selectable = a contribution entering an additive aggregation or an attention
+    route, whose removal (source slice -> reference, at that destination only) is
+    a well-defined intervention:  SAE coordinate -> reconstruction (D(z)+e is
+    additive), residual main / skip branch -> add, head context -> merged heads
+    (linear concat + projection), query/key -> scores (QK route, includes every
+    cross-position key), value -> head context (OV route).
+    Backbone = everything else: clones/identity, LayerNorm input/output, MLP
+    internals (dense->GELU->dense), masks, softmax, the CLS/pooler/classifier
+    chain.  Backbone edges are always kept and never enter a budget."""
+    c=SELECTABLE.get((e['source_type'],e['target_type']))
+    if c=='residual_skip':c+='_attention' if e['target_site'].endswith('attention_add') else '_mlp'
+    return c
+
+
+def _cross(e):
+    return e['source_position'] is not None and e['target_position'] is not None and e['source_position']!=e['target_position']
+
+
+def diagnose_legacy_faithfulness(graph,values,nodes,edges,reference,legacy=None,fractions=(.01,.05,.1,.25,.5),random_repeats=3,seed=0):
+    """Re-draw EXACTLY the legacy circuits (same ranking, same RNG sequence) and log
+    why Random / Complement can be identically 0: blocking any single edge of the
+    CLS->pooler->classifier->margin chain makes the margin read reference inputs,
+    i.e. M = M(empty) bit for bit."""
+    clean=float(values['margin'])
+    run=lambda es:float(replay_edges(graph,reference,es,nodes)['margin'])
+    empty=run(edges)
+    chain=[e for e in edges if e['target_site'] in OUTPUT_CHAIN];chain_ids={e['edge_id'] for e in chain}
+    margin_edge=[e for e in edges if e['target_site']=='margin'];margin_ids={e['edge_id'] for e in margin_edge}
+    block_margin_only=run(margin_edge)
+    ranked=sorted([e for e in edges if e['metric_sensitive_target'] and e['edge_ie_abs']>0],key=lambda e:-e['edge_ie_abs'])
+    rng=random.Random(seed);rows=[]
+    for i,frac in enumerate(fractions):
+        k=max(1,int(round(frac*len(ranked))));top=ranked[:k];tid={e['edge_id'] for e in top}
+        keep=run([e for e in edges if e['edge_id'] not in tid]);comp=run(top)
+        rand=[]
+        for r in range(random_repeats):
+            ids={e['edge_id'] for e in rng.sample(ranked,k)}
+            kept=run([e for e in edges if e['edge_id'] not in ids])
+            rec={'kept_margin':kept,'equals_empty_exactly':kept==empty,'contains_all_output_chain_edges':chain_ids<=ids,
+                 'contains_logits_to_margin_edge':bool(margin_ids&ids),
+                 'output_chain_edges_contained':len(chain_ids&ids),'backbone_edges':sum(edge_class(e) is None for e in ranked if e['edge_id'] in ids)}
+            if legacy:
+                old=legacy['budgets'][i]['random_equal_budget'][r]
+                rec['legacy_kept_margin']=old.get('kept_margin');rec['reproduces_legacy']=abs(old.get('kept_margin',math.nan)-kept)<1e-5
+            rand.append(rec)
+        row={'fraction':frac,'k':k,'top_kept_margin':keep,'top_complement_margin':comp,
+             'complement_equals_empty_exactly':comp==empty,'top_contains_all_output_chain_edges':chain_ids<=tid,
+             'top_contains_logits_to_margin_edge':bool(margin_ids&tid),
+             'top_backbone_edges':sum(edge_class(e) is None for e in top),'top_selectable_edges':sum(edge_class(e) is not None for e in top),
+             'random':rand}
+        if legacy:
+            old=legacy['budgets'][i]['top'];row['legacy_top_faithfulness']=old.get('faithfulness')
+            row['reproduces_legacy_top']=abs(old.get('kept_margin',math.nan)-keep)<1e-5
+        rows.append(row)
+    return {'clean_margin':clean,'empty_margin':empty,'block_only_logits_to_margin_margin':block_margin_only,
+        'blocking_one_output_edge_equals_empty':block_margin_only==empty,'output_chain_edges':sorted(chain_ids),
+        'universe_edges':len(edges),'ranked_edges':len(ranked),
+        'ranked_backbone_fraction':sum(edge_class(e) is None for e in ranked)/max(1,len(ranked)),'budgets':rows,
+        'explanation':'legacy universe mixes structural backbone with selectable mechanisms. Any circuit lacking the '
+                      'logits->margin edge returns M(empty) bit for bit (F=0); lacking any other CLS/pooler/classifier '
+                      'edge makes M a constant independent of every upstream mechanism. Equal-budget random sets rarely '
+                      'contain these few top-ranked edges, and the complement of a top set removes them, so both score '
+                      '0 by construction rather than by causal evidence.'}
+
+
+def faithfulness_invariants(graph,values,nodes,edges,reference,concepts=()):
+    """Full / No-op / Empty / complement-partition checks for the v2 universe."""
+    sel=[e for e in edges if edge_class(e)];clean=float(values['margin'])
+    clean_values={k:v.detach() for k,v in values.items()}
+    full=float(replay_edges(graph,reference,[],nodes)['margin'])
+    noop=float(replay_edges(graph,clean_values,sel,nodes)['margin'])
+    empty_v=replay_edges(graph,reference,sel,nodes);empty=float(empty_v['margin'])
+    trivial=sum(bool(torch.equal(select(values[e['source_site']],_n(nodes,e['source_node_id'])),
+                                 select(reference[e['source_site']],_n(nodes,e['source_node_id'])))) for e in sel)
+    res={'clean_margin':clean,'full_margin':full,'noop_margin':noop,'empty_margin':empty,
+        'full_equals_clean':abs(full-clean)<=1e-5,'noop_equals_clean':abs(noop-clean)<=1e-5,
+        'empty_finite':math.isfinite(empty),'denominator':clean-empty,'normalizable':abs(clean-empty)>=1e-3,
+        'selectable_edges':len(sel),'backbone_edges':len(edges)-len(sel),
+        'selectable_edges_with_reference_equal_clean':trivial,
+        'empty_definition':'every selectable mechanism replayed at its reference at its destination; backbone kept',
+        'full_definition':'no edge replayed (clean forward through the explicit graph)'}
+    res['passed']=res['full_equals_clean'] and res['noop_equals_clean'] and res['empty_finite']
+    return res
+
+
+_NODE_CACHE={}
+def _n(nodes,nid):
+    key=id(nodes)
+    if _NODE_CACHE.get('key')!=key:_NODE_CACHE.clear();_NODE_CACHE['key']=key;_NODE_CACHE['map']={n['node_id']:n for n in nodes}
+    return _NODE_CACHE['map'][nid]
+
+
+def readout_edges(edges,graph,position=0):
+    """Selectable inputs of the last layer's MLP residual add at the readout (CLS)
+    position.  Everything downstream of that add is backbone, so a circuit that
+    replays ALL of them returns M(empty) bit for bit (a single-point cut)."""
+    site=f'L{graph.last}.mlp_add'
+    return [e for e in edges if edge_class(e) and e['target_site']==site and e['target_position']==position]
+
+
+def edge_circuit_faithfulness_v2(graph,values,nodes,edges,reference,rankings,fractions=(.01,.05,.1,.25,.5,1.),
+                                 random_repeats=5,seed=0,concepts=(),paths=(),norm_rel=.1,norm_abs=.1,readout_position=0):
+    """Selectable-mechanism edge faithfulness with stratified random controls.
+
+    Universe U = selectable edges (``edge_class``); budgets are fractions of the
+    metric-sensitive selectable pool P.  Circuit C (subset of P): replay U \\ C at
+    reference; complement: replay C; empty: replay U; full: replay nothing.
+    F(C) = (M(C)-M(empty)) / (M(full)-M(empty)).  Random controls match C's
+    composition over strata (class, target layer, cross-position) and are drawn
+    uniformly inside each stratum of P.  Concept retention uses z_c in place of M.
+
+    Normalization is declared valid only when |M(full)-M(empty)| >=
+    max(norm_rel*|M(full)|, norm_abs); otherwise F is None (never a default).
+    ``*_cuts_readout`` marks circuits whose replayed set contains every selectable
+    input of the final CLS residual add: their margin equals M(empty) by
+    construction, which is reported, not read as causal evidence."""
+    lookup={n['node_id']:n for n in nodes}
+    U=[e for e in edges if edge_class(e)];P=[e for e in U if e['metric_sensitive_target']];pid={e['edge_id'] for e in P}
+    byid={e['edge_id']:e for e in U}
+    stratum=lambda e:(edge_class(e),e['target_layer'],_cross(e))
+    strata={}
+    for e in P:strata.setdefault(stratum(e),[]).append(e['edge_id'])
+    mass={e['edge_id']:e['edge_ie_abs'] for e in P};total_mass=sum(mass.values())
+    concept_edges={c['node_id']:[e['edge_id'] for e in P if e['source_node_id']==c['node_id']] for c in concepts}
+    def measure(blocked_ids):
+        v=replay_edges(graph,reference,[byid[i] for i in blocked_ids],nodes)
+        return {'margin':float(v['margin']),'concepts':{c['node_id']:float(select(v[c['site']],c)) for c in concepts}}
+    allU=[e['edge_id'] for e in U]
+    clean={'margin':float(values['margin']),'concepts':{c['node_id']:float(select(values[c['site']],c)) for c in concepts}}
+    empty=measure(allU)
+    min_den=max(norm_rel*abs(clean['margin']),norm_abs)
+    readout={e['edge_id'] for e in readout_edges(U,graph,readout_position)}
+    def score(kept,comp,C):
+        out=faithfulness_metrics(clean['margin'],empty['margin'],kept['margin'],comp['margin'],minimum_denominator=min_den)
+        out.update(kept_equals_empty_exactly=kept['margin']==empty['margin'],complement_equals_empty_exactly=comp['margin']==empty['margin'],
+            kept_cuts_readout=bool(readout) and not (readout&C),complement_cuts_readout=bool(readout) and readout<=C,
+            kept_raw_recovery=kept['margin']-empty['margin'],complement_raw_recovery=comp['margin']-empty['margin'])
+        ret={}
+        for c in concepts:
+            cid=c['node_id'];den=clean['concepts'][cid]-empty['concepts'][cid]
+            ret[cid]=(kept['concepts'][cid]-empty['concepts'][cid])/den if abs(den)>=1e-4 else None
+        valid=[v for v in ret.values() if v is not None]
+        out.update(kept_concepts=kept['concepts'],complement_concepts=comp['concepts'],concept_retention=ret,
+            mean_concept_retention=sum(valid)/len(valid) if valid else None,
+            concepts_with_kept_output_edge=sum(any(i in C for i in ids) for ids in concept_edges.values()),
+            attribution_mass_retained=sum(mass[i] for i in C)/total_mass if total_mass else None,
+            effective_paths=sum(1 for p in paths if (s:=[i for i in p['path_edge_ids'] if i in pid]) and set(s)<=C),
+            composition={str(k):v for k,v in _composition(C,byid,stratum).items()})
+        return out
+    rng=random.Random(seed);results={}
+    for name,order in rankings.items():
+        order=[i for i in order if i in pid];rows=[]
+        for frac in fractions:
+            k=max(1,int(round(frac*len(P))));C=set(order[:k])
+            kept=measure([i for i in allU if i not in C]);comp=measure(sorted(C))
+            comp_counts={}
+            for i in C:comp_counts[stratum(byid[i])]=comp_counts.get(stratum(byid[i]),0)+1
+            rand=[]
+            for _ in range(random_repeats):
+                R=set()
+                for s,cnt in comp_counts.items():R|=set(rng.sample(strata[s],min(cnt,len(strata[s]))))
+                rand.append(score(measure([i for i in allU if i not in R]),measure(sorted(R)),R)|{'size':len(R)})
+            vals=[r['faithfulness'] for r in rand if r['faithfulness'] is not None]
+            rows.append({'fraction':frac,'selected':len(C),'top':score(kept,comp,C),'random':rand,
+                'random_mean_faithfulness':sum(vals)/len(vals) if vals else None,
+                'random_exact_stratum_match':all(r['size']==len(C) for r in rand)})
+        results[name]=rows
+    return {'clean':clean,'empty':empty,'universe_selectable':len(U),'pool_sensitive_selectable':len(P),
+        'normalization_minimum_denominator':min_den,'normalization_rule':f'|M(full)-M(empty)| >= max({norm_rel}*|M(full)|, {norm_abs})',
+        'raw_denominator':clean['margin']-empty['margin'],'readout_edges':sorted(readout),
+        'backbone_edges':len(edges)-len(U),'strata':{str(k):len(v) for k,v in strata.items()},'rankings':results,
+        'definitions':{'full':'no replay','empty':'all selectable edges at reference; backbone always kept',
+            'complement':'replay exactly the selected edges (same universe, same reference)',
+            'random':'stratified by (class, target layer, cross-position) matching the selected set',
+            'normalization':f'None when |M(full)-M(empty)| < max({norm_rel}*|M(full)|, {norm_abs}) (margin) or |z(full)-z(empty)| < 1e-4 (concept)'}}
+
+
+def _composition(C,byid,stratum):
+    out={}
+    for i in C:k=stratum(byid[i])[0];out[k]=out.get(k,0)+1
+    return out

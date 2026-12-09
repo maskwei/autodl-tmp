@@ -1,0 +1,92 @@
+{
+  "deployment_id": "code_sync_20261106_112616",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "backup": "/root/autodl-tmp/SFC-ALTI/exports/code_sync_20261106_112616",
+  "files": [
+    {
+      "path": "scripts/run_adaptive_circuit.py",
+      "sha256": "c01754668bdde97207b301ace8f0fe656ff6fd474d79438c1ba5ea5d1b901fb0",
+      "size": 50022,
+      "expected_remote_sha256": "66647add1f180e066202a92634750624d520930f732180a4d191f9d2e0841089",
+      "local_source_sha256": "c01754668bdde97207b301ace8f0fe656ff6fd474d79438c1ba5ea5d1b901fb0",
+      "previous_sha256": "66647add1f180e066202a92634750624d520930f732180a4d191f9d2e0841089",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "scripts/run_circuit_graph.py",
+      "sha256": "49e2d3748735aaf6ef9f13a61c2261e3a6358983581c3f1fb279e2f05477b7b0",
+      "size": 46065,
+      "expected_remote_sha256": "63b6e1067058e7fec3bb7dfef00734aae738f36c5080f82217d5ed4e3617bc85",
+      "local_source_sha256": "49e2d3748735aaf6ef9f13a61c2261e3a6358983581c3f1fb279e2f05477b7b0",
+      "previous_sha256": "63b6e1067058e7fec3bb7dfef00734aae738f36c5080f82217d5ed4e3617bc85",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "sfc_alti/adaptive_circuit.py",
+      "sha256": "12501d1be34e97ee86d112bb1d9e4bb6c927970cff14fd4f9142ee4135fafc8e",
+      "size": 61803,
+      "expected_remote_sha256": "9d5d7bb782c24a47f47b947adc191e151ef6b9b1634ec807b37ae17cf6d70322",
+      "local_source_sha256": "12501d1be34e97ee86d112bb1d9e4bb6c927970cff14fd4f9142ee4135fafc8e",
+      "previous_sha256": "9d5d7bb782c24a47f47b947adc191e151ef6b9b1634ec807b37ae17cf6d70322",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "sfc_alti/attribution_graph.py",
+      "sha256": "643ad5585cc408d0305409d9e9cfb00d76f42880cd55c8c2760007edfa10bc9b",
+      "size": 54002,
+      "expected_remote_sha256": "dd1b9754ca354aeb1aba327012536f691bf85920a0d926361b71c95638d7c1ac",
+      "local_source_sha256": "643ad5585cc408d0305409d9e9cfb00d76f42880cd55c8c2760007edfa10bc9b",
+      "previous_sha256": "dd1b9754ca354aeb1aba327012536f691bf85920a0d926361b71c95638d7c1ac",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "tests/test_adaptive_circuit.py",
+      "sha256": "737f6fde20f101da7e883e6f946390d34619088cfc2cbc6609a72f122d206804",
+      "size": 21017,
+      "expected_remote_sha256": "24d550c70830d23d01852d8dd3e0c9c5359e935e6a6ec8134a355816a2ea26ef",
+      "local_source_sha256": "737f6fde20f101da7e883e6f946390d34619088cfc2cbc6609a72f122d206804",
+      "previous_sha256": "24d550c70830d23d01852d8dd3e0c9c5359e935e6a6ec8134a355816a2ea26ef",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "tests/test_attribution_graph.py",
+      "sha256": "dff3d64489a3c31c726145266c471c64003781a576ae6139b015e0ac83263421",
+      "size": 10040,
+      "expected_remote_sha256": "97f8aea3e9cf156e9f7cbf394f9025cb604661f8c80f3ff4b848bda6900774ba",
+      "local_source_sha256": "dff3d64489a3c31c726145266c471c64003781a576ae6139b015e0ac83263421",
+      "previous_sha256": "97f8aea3e9cf156e9f7cbf394f9025cb604661f8c80f3ff4b848bda6900774ba",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "notebooks/bert_sst2_circuit/21_BERT_Concept_Attribution_Graph.ipynb",
+      "sha256": "8ba816bc8339b9a3549fb83cc61e736671348b8e8cb1e11b1565042839918354",
+      "size": 521636,
+      "expected_remote_sha256": "e64ca8ca1a241c2d4323a0c05eb96a3ca3aa7483f156dcd8d7ba84289777fcbf",
+      "local_source_sha256": "e8c68465f7d1768c13ff1ab546f190bdcc725ce299aa8d5ea2d0e4f280e00870",
+      "previous_sha256": "e64ca8ca1a241c2d4323a0c05eb96a3ca3aa7483f156dcd8d7ba84289777fcbf",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "notebooks/bert_sst2_circuit/22_BERT_Module_Adaptive_Circuit.ipynb",
+      "sha256": "b2a0b102b558ae40bbfc15301a85be5d24f7c4aa8ed694c1b16647d93f53075c",
+      "size": 26411,
+      "expected_remote_sha256": "73f4982855a9f819b66de4cf151718d41b1d2b624c7459c1b5800b7f54f76b99",
+      "local_source_sha256": "b2a0b102b558ae40bbfc15301a85be5d24f7c4aa8ed694c1b16647d93f53075c",
+      "previous_sha256": "73f4982855a9f819b66de4cf151718d41b1d2b624c7459c1b5800b7f54f76b99",
+      "verified": true,
+      "action": "updated"
+    }
+  ],
+  "all_hashes_match": true,
+  "python_ast": "passed",
+  "notebook_code_ast": "passed",
+  "unit_tests": "not_run",
+  "experiments": "not_run"
+}

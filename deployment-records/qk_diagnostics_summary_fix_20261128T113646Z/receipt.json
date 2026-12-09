@@ -1,0 +1,15 @@
+{
+  "primary": null,
+  "verified_at_utc": "2026-11-28T11:39:16.1610630Z",
+  "diagnostics_rows": 128,
+  "live_pin_targets_kept_distinct": true,
+  "reused_model_caches": true,
+  "tests_passed": 29,
+  "stage2_exit": 0,
+  "files": [
+    "scripts/run_qk_diagnostic.py",
+    "tests/test_qk_diagnostic.py"
+  ],
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "server": "autodl-cqa1-079"
+}

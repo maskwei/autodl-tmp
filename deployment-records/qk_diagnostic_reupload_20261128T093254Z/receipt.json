@@ -1,0 +1,9 @@
+{
+  "server": "autodl-cqa1-079",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "verified_at_utc": "2026-11-28T09:33:04.1964484Z",
+  "backup_created": false,
+  "files": [
+    "tests/test_gate_restoration.py"
+  ]
+}

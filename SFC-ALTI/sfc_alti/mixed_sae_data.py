@@ -75,7 +75,7 @@ def prepare_partitions(root, output, tokenizer, cfg, historical):
             dataset[domain] = load_dataset('parquet', data_files=files, cache_dir=str(root/'cache/datasets'))
     all_test_hashes = {text_hash(r['sentence' if d=='sst2' else 'text'])
                        for d in DOMAINS for r in dataset[d]['test']}
-    old = read_json(root/'results/bert_sst2/data_partitions.json')
+    old = read_json(root/'results/bert/bert_sst2/data_partitions.json')
     old_fixed = read_json(historical/'fixed_samples.json')
     parts = {}; training_candidates = {}; audit = {}
 
@@ -224,5 +224,5 @@ if __name__=='__main__':
     os.environ.setdefault('HF_ENDPOINT','https://hf-mirror.com')
     os.environ['HF_HUB_DISABLE_XET']='1'
     from sfc_alti.io_utils import ROOT
-    out=ROOT/'results'/NAME;out.mkdir(parents=True,exist_ok=True)
+    out=ROOT/'results'/('bert' if str(NAME).startswith('bert_') else '.') / NAME;out.mkdir(parents=True,exist_ok=True)
     download_sources(ROOT,out)

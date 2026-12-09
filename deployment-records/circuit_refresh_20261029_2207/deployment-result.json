@@ -1,0 +1,61 @@
+{
+  "deployment_id": "circuit_refresh_20261029_2207",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "backup": "/root/autodl-tmp/SFC-ALTI/exports/circuit_refresh_20261029_2207",
+  "files": [
+    {
+      "path": "scripts/run_concept_circuit.py",
+      "sha256": "02426b1c1531381ab85667b1fdbb0ec4c3bf2e7ea227c2b0753b303a04dd9379",
+      "size": 23778,
+      "previous_sha256": "cd166aaa9a779d3f0d22d671f6558e10dddd9ebda587a539b85c5006bf41b6ba",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "sfc_alti/concept_circuit_report.py",
+      "sha256": "701758f5b6080c49c2764955eac1b73cd030aaa23f22361395f7fb607aa072e7",
+      "size": 16686,
+      "previous_sha256": "2832322b4fd5195453cf9284962b219aa00c2634ff2bd060f1a7d48adaf2c2dc",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "sfc_alti/module_circuit_validation.py",
+      "sha256": "c50cd60a295c4c6e8c56a4eabce34f34ee45d29d22827b25e84d66c1af47ea1c",
+      "size": 36186,
+      "previous_sha256": "fc32e29e745d56d55fddf8493e7d501e98c60271c76664fbc5fd09987346091d",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "tests/test_concept_circuit.py",
+      "sha256": "4d2558f23009b66f340c68190816cab315e4b184c923a0781bd6f51a84bc7a33",
+      "size": 7448,
+      "previous_sha256": "e73cf7e61e77c90c763daec869c845b07e908f08e685d67640d4f7ee0bd2c6d0",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "docs/CONCEPT_CIRCUIT_REPORT.md",
+      "sha256": "29f51a4faf58854343d7d755cdb02943f720b6130f47de5fdd053a7481c5e028",
+      "size": 11973,
+      "previous_sha256": "92410c1e8e007e627cbbf9bad8272f48f6fd8faed7e3ecdfc2643539f35a45cd",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "notebooks/bert_sst2_circuit/18_BERT_Concept_Specific_Circuit.ipynb",
+      "sha256": "59b740d102e0a731a9591000a4c53bc66efb1c340bddfffee7f43c1a0e3351c1",
+      "size": 592694,
+      "expected_remote_sha256": "8f1d1d23c055ed6c141c1edf46e09153a4a3f68642c3e2f08d86e1eddf94ace8",
+      "previous_sha256": "8f1d1d23c055ed6c141c1edf46e09153a4a3f68642c3e2f08d86e1eddf94ace8",
+      "verified": true,
+      "action": "updated"
+    }
+  ],
+  "all_hashes_match": true,
+  "python_ast": "passed",
+  "notebook_code_ast": "passed",
+  "unit_tests": "not_run",
+  "experiments": "not_run"
+}

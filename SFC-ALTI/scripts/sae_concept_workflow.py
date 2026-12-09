@@ -4,6 +4,17 @@
 All numerical methods come from the existing evaluation, selection and IG modules.
 This entrypoint has no classifier/SAE training operation.
 """
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import argparse
 import copy
 import csv
@@ -33,7 +44,7 @@ DEFAULT_PARAMETERS = dict(top_k=32, candidate_features=256, sae_validation_sampl
 
 def read_json(path, default=None):
     try:
-        return json.loads(Path(path).read_text(encoding="utf-8"))
+        return _bert_paths().loads_result_json(Path(path).read_text(encoding="utf-8"))
     except FileNotFoundError:
         return default
 
@@ -76,8 +87,8 @@ def normalize_config(raw):
     for key in ("project", "output", "source", "profile_path", "notebook"):
         config[key] = str(Path(config[key]).resolve())
     project, output, source = [Path(config[k]) for k in ("project", "output", "source")]
-    if output.parent != project / "results" or output == source:
-        raise ValueError("Output must be a separate direct child of project/results")
+    if output.parent not in (project / "results", project / "results" / "bert") or output == source:
+        raise ValueError("Output must be a separate direct child of project/results or project/results/bert")
     if not config["dataset"].replace("_", "").isalnum() or "/" in config["dataset"]:
         raise ValueError("Dataset must be a simple label; use partitions_path for data locations")
     config["partitions_path"] = str(Path(config.get("partitions_path") or source / "data_partitions.json").resolve())
@@ -388,7 +399,7 @@ def verify_source_completion(completion, source_metadata, target_metadata, proje
         raise ValueError("SAE activation width differs from target BERT")
     if target_metadata["layers"] != 12 or target_metadata["vocabulary_sha256"] != source_metadata["vocabulary_sha256"]:
         raise ValueError("Target architecture/tokenizer differs from the frozen transfer design")
-    checkpoint = (Path(project or ROOT) / completion["best_checkpoint"]).resolve()
+    checkpoint = (_bert_paths().result_path(Path(project or ROOT) / completion["best_checkpoint"])).resolve()
     if not checkpoint.is_relative_to(Path(source or SOURCE).resolve()) or sha256(checkpoint) != completion["checkpoint_sha256"]:
         raise ValueError("Source checkpoint location or checksum mismatch")
 
@@ -417,9 +428,9 @@ def diagnose_node_counts(configuration, counts=(32, 64, 128, 256), include_all_f
     busy = subprocess.check_output(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"], text=True).strip()
     if busy:
         raise RuntimeError("GPU has existing compute work: " + busy)
-    output = Path(destination) if destination else project / "results" / (run.name + "_node_count_diagnostic_" + time.strftime("%Y%m%d_%H%M%S"))
-    if output.parent.resolve() != (project / "results").resolve() or output.resolve() in (run.resolve(), source.resolve()):
-        raise ValueError("Diagnostic output must be a fresh separate child of project/results")
+    output = Path(destination) if destination else project / "results" / "bert" / (run.name + "_node_count_diagnostic_" + time.strftime("%Y%m%d_%H%M%S"))
+    if output.parent.resolve() not in ((project / "results").resolve(), (project / "results" / "bert").resolve()) or output.resolve() in (run.resolve(), source.resolve()):
+        raise ValueError("Diagnostic output must be a fresh separate child of project/results or project/results/bert")
     output.mkdir(exist_ok=False)
     os.environ.update(HF_HUB_OFFLINE="1", HF_DATASETS_OFFLINE="1", HF_HUB_DISABLE_XET="1")
     sys.path[:0] = [str(project), str(project / "scripts")]
@@ -1321,7 +1332,7 @@ def prepare_confirmation(experiment, settings):
             for v in value: collect(v)
     # Exclude text from every pre-existing project partition, including SAE
     # training, feature fitting, previous development and formal evaluation.
-    for path in sorted((ROOT / "results").glob("*/data_partitions.json")):
+    for path in sorted((ROOT / "results").glob("**/data_partitions.json")):
         collect(read_json(path))
         partition_files[str(path)] = sha256(path)
     for text in data[text_column].iloc[:settings["formal_prefix"]]:
@@ -1660,7 +1671,7 @@ import argparse, copy, hashlib, json, os, subprocess, sys, time, traceback
 
 def _post_read(p, default=None):
     p = Path(p)
-    return json.loads(p.read_text()) if p.exists() else default
+    return _bert_paths().loads_result_json(p.read_text()) if p.exists() else default
 
 def _post_digest(p):
     h = hashlib.sha256()
@@ -1682,7 +1693,7 @@ def _post_configure(raw):
         c[k] = str(Path(c[k]).resolve())
     root = Path(c['project'])
     out = Path(c['output'])
-    if out.parent != root / 'results' or out == Path(c['source_run']):
+    if out.parent not in (root / 'results', root / 'results' / 'bert') or out == Path(c['source_run']):
         raise ValueError('Use a separate results output')
     if c['diagnostic_samples'] != 16 or c['confirmation_samples'] != 256:
         raise ValueError('Require n=16 diagnostic and n=256 confirmation')

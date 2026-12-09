@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
 """Render the requested Markdown diagnosis from completed, independent artifacts."""
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import csv
 import json
 import statistics
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-RUN=ROOT/"results/bert_sst2"
+RUN=ROOT/"results/bert/bert_sst2"
 OUT=RUN/"faithfulness_diagnosis/figure3_42267c56667ab3d7_dev16_v1"
 
 
@@ -14,7 +25,7 @@ def read_csv(name):
     with (OUT/name).open() as stream:return list(csv.DictReader(stream))
 
 
-def read_json(name):return json.loads((OUT/name).read_text())
+def read_json(name):return _bert_paths().loads_result_json((OUT/name).read_text())
 
 
 def table(rows,columns):

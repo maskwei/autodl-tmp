@@ -1,0 +1,12 @@
+{
+  "server": "autodl-cqa1-079",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "verified_at_utc": "2026-11-28T05:38:46.0458342Z",
+  "backup_created": false,
+  "files": [
+    "sfc_alti/qk_path_attribution.py",
+    "scripts/run_qk_path.py",
+    "tests/test_qk_path.py",
+    "notebooks/bert_sst2_circuit/26_BERT_QK_Path.ipynb"
+  ]
+}

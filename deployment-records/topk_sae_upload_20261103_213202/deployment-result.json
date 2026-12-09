@@ -1,0 +1,93 @@
+{
+  "deployment_id": "topk_sae_upload_20261103_213202",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "backup": "/root/autodl-tmp/SFC-ALTI/exports/topk_sae_upload_20261103_213202",
+  "files": [
+    {
+      "path": "notebooks/bert_sst2_circuit/20_BERT_TopK_SAE_Concept_IG.ipynb",
+      "sha256": "016ca038a97fe7608e3f01ce99954a62b7ef19d2a525386ddce497b68a2b5a91",
+      "size": 16026,
+      "expected_remote_sha256": null,
+      "previous_sha256": null,
+      "verified": true,
+      "action": "created"
+    },
+    {
+      "path": "scripts/evaluate_sae_effective_sparsity.py",
+      "sha256": "528d9da9d790b06068f2307c05746c1087424a82430de9d178315812f6bbc153",
+      "size": 14393,
+      "expected_remote_sha256": "5b38fd184ff9dd2657d5d6f3a68b14113c96f712ed54f9caa980c09e75a2da06",
+      "previous_sha256": "5b38fd184ff9dd2657d5d6f3a68b14113c96f712ed54f9caa980c09e75a2da06",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "scripts/evaluate_sae_stack.py",
+      "sha256": "d1eb8aa82f2fdd2213d21ba1f9ec6a40fde26cb6d8640684f8f51db5ea3ff64b",
+      "size": 16437,
+      "expected_remote_sha256": "5fc8a3fab21c3106fed4152da30ea07b435bd90ffd26d842ce5b193e09365d08",
+      "previous_sha256": "5fc8a3fab21c3106fed4152da30ea07b435bd90ffd26d842ce5b193e09365d08",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "scripts/topk_concept_pipeline.py",
+      "sha256": "2d13863a8cceec683b72b9bd80c59316a00ba28d680416c5dee234e275c3ff01",
+      "size": 31912,
+      "expected_remote_sha256": null,
+      "previous_sha256": null,
+      "verified": true,
+      "action": "created"
+    },
+    {
+      "path": "scripts/train_topk_sae.py",
+      "sha256": "bb5d5cc725655f08ee96f48f8c89f8845c4936b27d7b5fd9bf4f5d190f39dcba",
+      "size": 18996,
+      "expected_remote_sha256": null,
+      "previous_sha256": null,
+      "verified": true,
+      "action": "created"
+    },
+    {
+      "path": "tests/test_result_paths.py",
+      "sha256": "62689c7b3ba8eb2774fd03255f1d5b080e4cf73cb9edf94a01ea7c3e654ec449",
+      "size": 5711,
+      "expected_remote_sha256": "9b97d4aced7dac5b238b4268a0fcf9585e58516a9130e5c824595921b0317395",
+      "previous_sha256": "9b97d4aced7dac5b238b4268a0fcf9585e58516a9130e5c824595921b0317395",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "tests/test_topk_sae.py",
+      "sha256": "d70e2001078b8cf46e9dae419beef870f74e035f2f8fac38b06d2ce4bbbf1e5b",
+      "size": 3638,
+      "expected_remote_sha256": null,
+      "previous_sha256": null,
+      "verified": true,
+      "action": "created"
+    },
+    {
+      "path": "sfc_alti/result_paths.py",
+      "sha256": "3ee754d0f9dabb89b00d57082daee484b3547f683e7d831fb58658030ca560a9",
+      "size": 1430,
+      "expected_remote_sha256": "27e2103d837cf41bc36347adb79d4ebdd8dd06ccc3bd2c4ceab9b44822c29b0d",
+      "previous_sha256": "27e2103d837cf41bc36347adb79d4ebdd8dd06ccc3bd2c4ceab9b44822c29b0d",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "sfc_alti/topk_sae.py",
+      "sha256": "b01f81b6d55c49ca2262a78230e9fb5eeb64e3d905ff2b95322ee02c8da56bf1",
+      "size": 5479,
+      "expected_remote_sha256": null,
+      "previous_sha256": null,
+      "verified": true,
+      "action": "created"
+    }
+  ],
+  "all_hashes_match": true,
+  "python_ast": "passed",
+  "notebook_code_ast": "passed",
+  "unit_tests": "not_run",
+  "experiments": "not_run"
+}

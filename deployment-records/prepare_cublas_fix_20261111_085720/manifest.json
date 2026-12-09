@@ -1,0 +1,34 @@
+{
+  "deployment_id": "prepare_cublas_fix_20261111_085720",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "files": [
+    {
+      "path": "scripts/prepare_dataset_base.py",
+      "sha256": "67e73331286ba457564aff731abe8951069ffd98272c6f37cfeae7283b21739c",
+      "size": 13763,
+      "expected_remote_sha256": "b92bd532b6399d02705dca86f04a91d65dd5183c6860f775ca887ea4069a9188",
+      "local_source_sha256": "67e73331286ba457564aff731abe8951069ffd98272c6f37cfeae7283b21739c"
+    },
+    {
+      "path": "scripts/dataset_full_pipeline.py",
+      "sha256": "040c486ce8c82431dd622a7e8c19b57a0ab4610342032a7c8dfd5c605ee1a06c",
+      "size": 38232,
+      "expected_remote_sha256": "9242af36ab40c0f13be066366a5823ded7c0e640bc3854d13795bacbeaef3d2e",
+      "local_source_sha256": "040c486ce8c82431dd622a7e8c19b57a0ab4610342032a7c8dfd5c605ee1a06c"
+    },
+    {
+      "path": "tests/test_dataset_profile.py",
+      "sha256": "57b0f70d15c2cc63a086cc8c7a74cc3f421194a39f27ab78dadc2d5e290ec7c3",
+      "size": 13198,
+      "expected_remote_sha256": "d704f75c4f51f34f134aeeb60109d1c45d55a25b47e4bf3c55f0b6f7f686e564",
+      "local_source_sha256": "57b0f70d15c2cc63a086cc8c7a74cc3f421194a39f27ab78dadc2d5e290ec7c3"
+    },
+    {
+      "path": "notebooks/bert_imdb_circuit/24_BERT_IMDB_Full_Pipeline.ipynb",
+      "sha256": "ff0f7c1a90fca59c4ccdeec4b29c783164705fe42d8cd8c9a7388f7e36af3140",
+      "size": 45664,
+      "expected_remote_sha256": "cb9ea6657033e248a7953fb378cce888f17195ac310f5d19f4ee8f1264b4849f",
+      "local_source_sha256": "514ae53e30ae2e679eb6250a048bd526cca30d9bf4fd0525ae195237e5957ac3"
+    }
+  ]
+}

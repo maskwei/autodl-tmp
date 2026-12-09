@@ -3,6 +3,17 @@
 The historical train_sae.py is intentionally left byte-identical: running legacy
 workers compute its hash between layers. New processes install this adapter.
 """
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import hashlib, inspect, json, os, re, shutil, time
 from pathlib import Path
 import torch
@@ -39,7 +50,7 @@ def config_identity(config):
     return {k:v for k,v in config.items() if not k.startswith("run_") and k!="experiment_id"}
 
 def checkpoint_location(metadata,layer,rows,config,valid_rows=None):
-    return ROOT/"results"/experiment_name(config)/"checkpoints"/f"layer_{layer:02d}_{config['sae_hook']}"
+    return ROOT/"results" / ('bert' if experiment_name(config).startswith('bert_') else '.') / experiment_name(config)/"checkpoints"/f"layer_{layer:02d}_{config['sae_hook']}"
 
 def training_identity(metadata,layer,rows,valid_rows,config):
     from dictionary_learning.trainers.standard import StandardTrainer as Trainer
@@ -77,7 +88,7 @@ def bind_fixed_run(experiment,signature):
     from sfc_alti.data_loader import data_fingerprint
     reject_active_legacy()
     config=experiment.config
-    directory=ROOT/"results"/experiment_name(config)
+    directory=ROOT/"results" / ('bert' if experiment_name(config).startswith('bert_') else '.') / experiment_name(config)
     identity={"config":config_identity(config),"model":experiment.metadata["model_fingerprint"],
               "data":data_fingerprint(experiment.partitions)}
     directory.mkdir(parents=True,exist_ok=True)
@@ -118,7 +129,7 @@ def prepare_layer(location,metadata,layer,rows,valid_rows,config):
         completed=read_json(old/"complete.json")
         if completed["layer"]!=layer or completed["sae_key"]!=identity["legacy_sae_key"]:
             raise ValueError("Legacy layer identity conflict")
-        if sha256(ROOT/completed["best_checkpoint"])!=completed["checkpoint_sha256"]:
+        if sha256(_bert_paths().result_path(ROOT/completed["best_checkpoint"]))!=completed["checkpoint_sha256"]:
             raise ValueError("Corrupt completed legacy SAE")
         if completed["model_fingerprint"]!=metadata["model_fingerprint"]:raise ValueError("Legacy model mismatch")
         write_json(marker,completed)
@@ -151,7 +162,7 @@ def prune_completed_training_state(location,metadata):
     completed=read_json(marker)
     if completed["model_fingerprint"]!=metadata["model_fingerprint"]:
         raise ValueError("Cleanup model identity mismatch")
-    best=ROOT/completed["best_checkpoint"]
+    best=_bert_paths().result_path(ROOT/completed["best_checkpoint"])
     if not best.resolve().is_relative_to(ROOT.resolve()) or not best.is_file():
         raise ValueError("Completed best checkpoint is missing or outside project")
     if sha256(best)!=completed["checkpoint_sha256"]:

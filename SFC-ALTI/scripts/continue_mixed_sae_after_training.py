@@ -4,6 +4,17 @@
 Run with /root/miniconda3/bin/python; notebook computation uses feature-circuits-uv.
 This supervisor never imports the training module or starts incomplete SAE training.
 """
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import argparse
 import csv
 import hashlib
@@ -28,7 +39,7 @@ TERMINAL = {"complete", "completed_with_failed_gates", "failed"}
 
 def read_json(path, default=None):
     try:
-        return json.loads(Path(path).read_text(encoding="utf-8"))
+        return _bert_paths().loads_result_json(Path(path).read_text(encoding="utf-8"))
     except FileNotFoundError:
         return default
 
@@ -155,7 +166,7 @@ def verify_training(root, out):
                 or complete.get("trainer_config", {}).get("steps") != 100000
                 or resume.get("completed_steps") != 100000):
             raise RuntimeError(f"Layer {layer} is incomplete or belongs to a different model")
-        checkpoint = (root / complete["best_checkpoint"]).resolve()
+        checkpoint = (_bert_paths().result_path(root / complete["best_checkpoint"])).resolve()
         if not checkpoint.is_relative_to(root.resolve()) or not checkpoint.is_file():
             raise RuntimeError(f"Layer {layer} checkpoint missing or outside project")
         digest = sha256(checkpoint)
@@ -189,7 +200,7 @@ def verify_results(out):
 class Supervisor:
     def __init__(self, root, run_dir, poll):
         self.root, self.run_dir, self.poll = root, run_dir, poll
-        self.out = root / "results" / NAME
+        self.out = root / "results" / ('bert' if str(NAME).startswith('bert_') else '.') / NAME
         self.manifest = read_json(run_dir / "manifest.json")
         self.status = read_json(run_dir / "status.json", {})
 
@@ -290,7 +301,7 @@ class Supervisor:
 
 def install(root, training_pid, poll):
     import fcntl
-    out = root / "results" / NAME
+    out = root / "results" / ('bert' if str(NAME).startswith('bert_') else '.') / NAME
     with (out / "post_training_launch.lock").open("a+") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         previous = read_json(out / "post_training_job.json", {})
@@ -307,7 +318,7 @@ def install(root, training_pid, poll):
         run_dir = out / "post_training" / (stamp + "_" + str(os.getpid()))
         run_dir.mkdir(parents=True, exist_ok=False)
         sources = ["scripts/mixed_sae_workflow.py", "scripts/execute_mixed_sae_notebook.py",
-                   "notebooks/bert_sst2_mixdata/" + NB_NAME + ".ipynb", "results/" + NAME + "/identity.json"]
+                   "notebooks/bert_sst2_mixdata/" + NB_NAME + ".ipynb", "results/bert/" + NAME + "/identity.json"]
         manifest = {"training_process": identity, "project_root": str(root), "poll_seconds": poll,
                     "created_utc": datetime.now(timezone.utc).isoformat(),
                     "source_sha256": {relative: sha256(root / relative) for relative in sources},
@@ -355,7 +366,7 @@ def main():
             parser.error("--watch requires --run-dir")
         Supervisor(root, args.run_dir.resolve(), args.poll).run()
     else:
-        pointer = read_json(root / "results" / NAME / "post_training_job.json", {})
+        pointer = read_json(root / "results" / ('bert' if str(NAME).startswith('bert_') else '.') / NAME / "post_training_job.json", {})
         status = read_json(Path(pointer["status"]), {}) if pointer else {}
         print(json.dumps(dict(job=pointer, supervisor_alive=process_matches(pointer.get("supervisor_process")),
                               status=status), indent=2, ensure_ascii=False))

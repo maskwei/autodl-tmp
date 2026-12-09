@@ -1,4 +1,15 @@
 """Checks of cross-classifier reuse provenance, immutability and no-training scope."""
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import ast
 import copy
 import importlib.util
@@ -93,7 +104,7 @@ class NotebookConfigurationTests(unittest.TestCase):
         notebook = Path(__file__).with_name('09_BERT_IMDB_Reuse_Mixed_SAE.ipynb')
         if not notebook.exists():
             notebook = Path(__file__).resolve().parents[1] / 'notebooks/bert_imdb/09_BERT_IMDB_Reuse_Mixed_SAE.ipynb'
-        data = json.loads(notebook.read_text(encoding='utf-8'))
+        data = _bert_paths().loads_result_json(notebook.read_text(encoding='utf-8'))
         self.bootstrap = None
         for cell in data['cells']:
             if cell['cell_type'] == 'code':
@@ -126,7 +137,7 @@ class NotebookConfigurationTests(unittest.TestCase):
     def test_jupyter_variables_reach_background_worker(self):
         result = self.run_bootstrap()
         self.assertEqual(result.returncode, 0, result.stderr)
-        received = json.loads((Path(self.options['output']) / 'received.json').read_text())
+        received = _bert_paths().loads_result_json((Path(self.options['output']) / 'received.json').read_text())
         self.assertEqual(received, {k: v for k, v in self.options.items() if k != 'sae_training_enabled'})
 
     def test_notebook_cannot_enable_sae_training(self):

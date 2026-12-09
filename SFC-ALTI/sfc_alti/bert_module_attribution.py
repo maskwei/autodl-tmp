@@ -84,7 +84,7 @@ def edge_category(node):
     return 'module'
 
 
-def choose_features(graph,values,grads,reference,seeds=(),per_layer=24,per_position=1,upstream=12,targets_per_layer=16):
+def choose_features(graph,values,grads,reference,seeds=(),per_layer=24,per_position=1,upstream=12,targets_per_layer=16,force=()):
     """Gradient-candidate discovery plus top-down expansion from upper features.
 
     1. per layer: global top ``per_layer`` (position, feature) by |(r-z) g| and
@@ -93,6 +93,11 @@ def choose_features(graph,values,grads,reference,seeds=(),per_layer=24,per_posit
     3. top-down: for each layer below, the ``upstream`` coordinates with the
        largest |(r-z) * d z_t / d z_l| * |grad_t M| over chosen upper targets t
        (full-graph VJP through MLP, residual, LayerNorm and attention).
+    4. ``force``: (layer, position, feature) coordinates that are ALWAYS made
+       explicit nodes (e.g. the original Layer-11 causal Top-K at CLS), whether
+       or not they are active.  Only the node is forced: its attribution and all
+       its edges are still computed from the real model, and forced upper-layer
+       coordinates also serve as targets of the top-down expansion.
     Never builds a dense 49152 x 49152 matrix.
     """
     chosen={l:{} for l in graph.layers}
@@ -112,8 +117,14 @@ def choose_features(graph,values,grads,reference,seeds=(),per_layer=24,per_posit
     top=graph.last;z=values[f'L{top}.features'].detach()[0];r=reference[f'L{top}.features'][0]
     for f in seeds:
         if z[0,f]>0 or r[0,f]>0:put(top,0,int(f),'causal_selection_seed',0.)
+    forced={}
+    for l,p,f in force:
+        if l not in chosen:raise ValueError(f'forced layer {l} outside graph layers {graph.layers}')
+        if not 0<=p<values[f'L{l}.features'].shape[1]:raise ValueError(f'forced position {p} outside sequence')
+        put(l,p,int(f),'forced_target',0.);forced.setdefault(l,[]).append((p,int(f)))
     for l in reversed(graph.layers[:-1]):
         upper=sorted(chosen[l+1].values(),key=lambda x:-x['score'])[:targets_per_layer]
+        upper+=[chosen[l+1][k] for k in forced.get(l+1,[]) if chosen[l+1][k] not in upper]
         src=f'L{l}.features';z=values[src].detach()[0];r=reference[src][0]
         best=torch.zeros_like(z)
         for t in upper:

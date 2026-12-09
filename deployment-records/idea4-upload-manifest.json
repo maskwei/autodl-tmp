@@ -1,0 +1,26 @@
+[
+  {
+    "path": "sfc_alti/integrated_feature_path.py",
+    "sha256": "014c638275d6350cb9fe602d383499d6dc35a4059dabce3a049fc3cd6f2d2834"
+  },
+  {
+    "path": "scripts/run_idea4_ifp.py",
+    "sha256": "20f7e1f0b9a184f467a3b6c6bd0e21845fd8cd3022ec16494d8cebe983997195"
+  },
+  {
+    "path": "scripts/idea4_report.py",
+    "sha256": "e67bca22e2dda28fc81c2f699dd6cd89f6c54cc36142ceafb33944f3c53ffc9c"
+  },
+  {
+    "path": "tests/test_integrated_feature_path.py",
+    "sha256": "1afbd001a6b01735d70f4e677eb5c97af6558da955e64b4d6d69c31ceca34bb9"
+  },
+  {
+    "path": "configs/idea4_blind_sst2_test1000_1820.yaml",
+    "sha256": "a3e78180f21b0d15904a6b8dc536a1f86b738332408380a99c5f709414eaa0e3"
+  },
+  {
+    "path": "notebooks/bert_sst2_circuit/25_BERT_Integrated_Feature_Path.ipynb",
+    "sha256": "1aefcb177a88c06ea0a384f1cec1b29f00c024a69b5e11503a714b1a1f84a4a0"
+  }
+]

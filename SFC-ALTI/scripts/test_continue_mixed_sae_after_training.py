@@ -16,7 +16,7 @@ class HandoffChecks(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory(prefix=".handoff_test_", dir=Path(__file__).resolve().parent)
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        self.out = self.root / "results" / handoff.NAME
+        self.out = self.root / "results" / ('bert' if str(handoff.NAME).startswith('bert_') else '.') / handoff.NAME
         self.run = self.out / "post_training" / "test"
         self.run.mkdir(parents=True)
         handoff.write_json(self.run / "manifest.json", {"training_process": None, "source_sha256": {}})

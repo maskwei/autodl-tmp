@@ -1,0 +1,67 @@
+{
+  "target_root": "/root/autodl-tmp/SFC-ALTI",
+  "uploaded_count": 8,
+  "all_sha256_verified": true,
+  "python_and_notebook_code_ast": "passed",
+  "backup": "/root/autodl-tmp/SFC-ALTI/exports/seven_methods_upload_20261111_084251",
+  "tests": "not_run",
+  "experiments": "not_run",
+  "files": [
+    {
+      "path": "scripts/run_seven_methods.py",
+      "sha256": "b7c45414f1b005014e5f7598797ae289cb742bb18d3f46dca576d194115c0782",
+      "size": 33614,
+      "previous_sha256": null,
+      "verified": true
+    },
+    {
+      "path": "scripts/dataset_full_pipeline.py",
+      "sha256": "9242af36ab40c0f13be066366a5823ded7c0e640bc3854d13795bacbeaef3d2e",
+      "size": 38114,
+      "previous_sha256": "775aadd214f788851f4c67846491c6b1d47e30eb052712fa32941da5d84a54f1",
+      "verified": true
+    },
+    {
+      "path": "tests/test_dataset_profile.py",
+      "sha256": "95b8550b6efaef6aff2b6725b82bd0a3ea181975bd4e2c93d64e3d8685383a3c",
+      "size": 9192,
+      "previous_sha256": "3405de43b91d2518af17b8b2bebb4a7f9ffc302c4507e1c4e50a6bb269db9309",
+      "verified": true
+    },
+    {
+      "path": "notebooks/bert_imdb_circuit/24_BERT_IMDB_Full_Pipeline.ipynb",
+      "sha256": "b4ed12a34986f2ad0f71f3c9bcd25cc0212abaf5eff0222b83e8c8805403fa84",
+      "size": 33957,
+      "previous_sha256": "2a49bde1ae96966b0913de727fa632041e85a730adb8e82bc85695bc28edb832",
+      "verified": true
+    },
+    {
+      "path": "sfc_alti/dataset_profile.py",
+      "sha256": "57907bff3722f351781ab1a3d60364f75d9485a3578a9260de0a78bd4ce289c3",
+      "size": 9309,
+      "previous_sha256": "57907bff3722f351781ab1a3d60364f75d9485a3578a9260de0a78bd4ce289c3",
+      "verified": true
+    },
+    {
+      "path": "scripts/dataset_adapter.py",
+      "sha256": "398b2bfbe2f21fc553ab89b6916dddc20cfeef58db9ccf3975b13c2ab412f607",
+      "size": 14791,
+      "previous_sha256": "398b2bfbe2f21fc553ab89b6916dddc20cfeef58db9ccf3975b13c2ab412f607",
+      "verified": true
+    },
+    {
+      "path": "scripts/prepare_dataset_base.py",
+      "sha256": "b92bd532b6399d02705dca86f04a91d65dd5183c6860f775ca887ea4069a9188",
+      "size": 13619,
+      "previous_sha256": "b92bd532b6399d02705dca86f04a91d65dd5183c6860f775ca887ea4069a9188",
+      "verified": true
+    },
+    {
+      "path": "scripts/official_alti_dataset.py",
+      "sha256": "bfa841efa40de3fcf367fe2fe572497e502499c20ff87a89e42694a73fece372",
+      "size": 10295,
+      "previous_sha256": "bfa841efa40de3fcf367fe2fe572497e502499c20ff87a89e42694a73fece372",
+      "verified": true
+    }
+  ]
+}

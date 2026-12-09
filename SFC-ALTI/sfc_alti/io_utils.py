@@ -1,3 +1,14 @@
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import contextlib
 import hashlib
 import json
@@ -23,7 +34,7 @@ def write_json(path, value):
     os.replace(temp, path)
 
 def read_json(path):
-    return json.loads(Path(path).read_text())
+    return _bert_paths().loads_result_json(Path(path).read_text())
 
 def write_jsonl(path, rows):
     write_json(path, list(rows))  # JSON array, despite historical caller names.

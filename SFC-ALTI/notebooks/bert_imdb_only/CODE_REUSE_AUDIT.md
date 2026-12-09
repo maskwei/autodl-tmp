@@ -7,7 +7,7 @@
 
 `notebooks/bert_imdb_only/14_BERT_IMDB_Only_SFC_Concept_IG.ipynb`。
 命名接续已有 13 号 Notebook，但目录与旧混合 SAE 实验分开。
-新结果：`results/bert_imdb_only_sst2_protocol_20261025_v1/`。
+新结果：`results/bert/bert_imdb_only_sst2_protocol_20261025_v1/`。
 没有新建 IMDB Trainer、Faithfulness、IG 或 Comp/Suff 算法脚本。
 新增 `scripts/execute_parameterized_notebook.py` 仅为通用 nbclient 调度及逐单元输出保存器。
 

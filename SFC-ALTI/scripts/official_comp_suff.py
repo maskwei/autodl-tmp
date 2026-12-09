@@ -115,7 +115,7 @@ def main():
                         help="Consider the first N official test rows, then skip lengths >200")
     parser.add_argument("--methods",choices=["original_alti","all"],default="original_alti")
     parser.add_argument("--stage",choices=["all","attribute","evaluate"],default="all")
-    parser.add_argument("--run-dir",type=Path,default=ROOT/"results/bert_sst2")
+    parser.add_argument("--run-dir",type=Path,default=ROOT/"results/bert/bert_sst2")
     parser.add_argument("--output",type=Path)
     args=parser.parse_args()
     if args.samples<1:parser.error("--samples must be positive")

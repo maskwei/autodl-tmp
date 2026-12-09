@@ -1,0 +1,30 @@
+{
+  "deployment_id": "sae_eval_upload_20261103_203247",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "backup": "/root/autodl-tmp/SFC-ALTI/exports/sae_eval_upload_20261103_203247",
+  "files": [
+    {
+      "path": "scripts/evaluate_sae_stack.py",
+      "sha256": "5fc8a3fab21c3106fed4152da30ea07b435bd90ffd26d842ce5b193e09365d08",
+      "size": 15993,
+      "expected_remote_sha256": "a5d6739eddd384d7979845ef28b62968f4fceb36b3a80e791d87f15f78226870",
+      "previous_sha256": "a5d6739eddd384d7979845ef28b62968f4fceb36b3a80e791d87f15f78226870",
+      "verified": true,
+      "action": "updated"
+    },
+    {
+      "path": "scripts/evaluate_sae_effective_sparsity.py",
+      "sha256": "09b6ddda1bb0e8e6d787afd0b902d73a503a4dcc9fcc53844fa8b8f789db4339",
+      "size": 13826,
+      "expected_remote_sha256": null,
+      "previous_sha256": null,
+      "verified": true,
+      "action": "created"
+    }
+  ],
+  "all_hashes_match": true,
+  "python_ast": "passed",
+  "notebook_code_ast": "passed",
+  "unit_tests": "not_run",
+  "experiments": "not_run"
+}

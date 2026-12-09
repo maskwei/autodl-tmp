@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from sfc_alti.io_utils import read_json,write_json,bootstrap_ci
 from scripts.official_comp_suff import notebook_metrics
 
-def summarize(output,run_dir=ROOT/"results/bert_sst2",bootstrap_repetitions=None):
+def summarize(output,run_dir=ROOT/"results/bert/bert_sst2",bootstrap_repetitions=None):
     output=Path(output).resolve();run_dir=Path(run_dir).resolve()
     if not output.is_relative_to(ROOT.resolve()):raise ValueError("Output outside project")
     result=read_json(output/"summary.json")
@@ -86,6 +86,6 @@ def summarize(output,run_dir=ROOT/"results/bert_sst2",bootstrap_repetitions=None
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,required=True)
-    parser.add_argument("--run-dir",type=Path,default=ROOT/"results/bert_sst2")
+    parser.add_argument("--run-dir",type=Path,default=ROOT/"results/bert/bert_sst2")
     args=parser.parse_args()
     summarize(args.output,args.run_dir)

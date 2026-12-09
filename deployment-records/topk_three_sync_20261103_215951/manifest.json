@@ -1,0 +1,21 @@
+{
+  "deployment_id": "topk_three_sync_20261103_215951",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "files": [
+    {
+      "path": "sfc_alti/topk_sae.py",
+      "sha256": "da5bce84b62bcc69d4ef68cc6611488907402d8fe09b59e8315899179bb50d24",
+      "size": 5679
+    },
+    {
+      "path": "scripts/train_topk_sae.py",
+      "sha256": "db99211867d6a0f728bc26df890a6581a1a2ac3a3810de4384da2ad4dcca1990",
+      "size": 19636
+    },
+    {
+      "path": "tests/test_topk_sae.py",
+      "sha256": "d3690346c85e33c78e1b05a9b7dad8b3e731c2520fa1a53d9ade58772d1c7e4e",
+      "size": 4100
+    }
+  ]
+}

@@ -30,7 +30,7 @@ from full_workflow_notebook import first_field
 import bert_figure3_validation as figure3
 from official_comp_suff import upstream_evaluator,notebook_metrics,official_scores,working_directory,file_hash
 
-RUN=ROOT/"results/bert_sst2"
+RUN=ROOT/"results/bert/bert_sst2"
 OLD=RUN/"official_protocol/first_1000_test/all"
 DIAG=RUN/"faithfulness_diagnosis/figure3_42267c56667ab3d7_dev16_v1"
 LEGACY=("original_alti","all_feature_alti","random_feature_alti","activation_matched_alti","sfc_gated_alti","feature_conditioned_alti")

@@ -105,7 +105,7 @@
 
 ## G. 结果文件路径（运行后生成）
 
-`SFC-ALTI/results/bert_sst2/module_aware_circuit/<run_id>/`：
+`SFC-ALTI/results/circuit/bert_sst2/module_aware_circuit/<run_id>/`：
 `config.json, source_manifest.json, status.json, statistics.json, protected_integrity.json, complete.json, report.md`，以及 `nodes/<phase>/sNN.json`、`edges/<phase>/sNN.json`、`edges/<phase>/sNN_total_effects.json`、`graphs/<phase>/sNN.json`、`tensors/<phase>/sNN/{activations,gradients,reference,edge_derivatives}.pt`、`validation/<phase>/sNN/*.json`、`figures/<phase>/sNN/*.svg`、`logs/run.log`、`cache/`（断点续跑用）。其中 phase 为 `two_layer` 或 `three_layer`。
 
 ## H. 运行方法（在服务器上，从工作区根目录执行，全部使用相对路径）

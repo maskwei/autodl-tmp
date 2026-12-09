@@ -1,4 +1,15 @@
 """Full BERT-SST2 notebook control; all algorithms remain in existing modules."""
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import asyncio,json,os,re,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -8,7 +19,7 @@ CORE=("prepare","train","quality","discover","select")
 
 def read(path,default=None):
     path=Path(path)
-    return json.loads(path.read_text()) if path.is_file() else default
+    return _bert_paths().loads_result_json(path.read_text()) if path.is_file() else default
 
 def first_field(path,key):
     """Read the first small top-level field without loading GB-scale node tables."""
@@ -60,7 +71,7 @@ class FullWorkflow:
         self.wait=bool(options.get("wait_for_results",True))
         self.refresh=max(1,float(options.get("refresh_seconds",5)))
         self.log_lines=int(options.get("log_lines",16))
-        self.run_dir=ROOT/"results/bert_sst2"
+        self.run_dir=ROOT/"results/bert/bert_sst2"
         self.state_dir=ROOT/"logs/full_workflow/bert_sst2"
         self.output=self.run_dir/"official_protocol"/f"first_{self.samples}_test"/self.methods
         self._check_compatibility()
@@ -95,7 +106,7 @@ class FullWorkflow:
         if stage in ("train","quality"):
             for layer in self.config["sae_layers"]:
                 c=self._completion(layer)
-                if not c or not (ROOT/c["best_checkpoint"]).exists():return False
+                if not c or not (_bert_paths().result_path(ROOT/c["best_checkpoint"])).exists():return False
                 model=self._manifest().get("model",{})
                 if c.get("model_fingerprint")!=model.get("model_fingerprint"):
                     raise ValueError("SAE model fingerprint mismatch at layer "+str(layer))
@@ -397,7 +408,7 @@ class FullWorkflow:
         if layer is None:layer=self.config["sae_layers"][0]
         if layer not in self.config["sae_layers"]:raise ValueError("curve_layer is not a configured SAE layer")
         completion=self._completion(layer)
-        base=(ROOT/completion["best_checkpoint"]).parent if completion else self._layer_dir(layer)
+        base=(_bert_paths().result_path(ROOT/completion["best_checkpoint"])).parent if completion else self._layer_dir(layer)
         rows=read(base/"training_log.json",[])
         if not rows:
             print("该层尚无训练日志；训练开始后重跑本单元格。");return

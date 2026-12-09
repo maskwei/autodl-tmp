@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
 """Small follow-up checks; reuse existing bridge, reference builder and masks."""
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import ast
 import csv
 import json
@@ -10,7 +21,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/"scripts")]
-RUN=ROOT/"results/bert_sst2"
+RUN=ROOT/"results/bert/bert_sst2"
 OUT=RUN/"faithfulness_diagnosis/figure3_42267c56667ab3d7_dev16_v1"
 
 
@@ -26,18 +37,18 @@ def main():
     from sfc_alti.train_sae import load_sae
     from sfc_alti.sae_hooks import margin
     from full_workflow_notebook import first_field
-    assert json.loads((OUT/"gpu_complete.json").read_text())["complete"]
+    assert _bert_paths().loads_result_json((OUT/"gpu_complete.json").read_text())["complete"]
     started=time.time()
     with file_lock(OUT/"diagnosis.lock"):
-        manifest=json.loads((RUN/"manifest.json").read_text());cfg=dict(manifest["config"])
+        manifest=_bert_paths().loads_result_json((RUN/"manifest.json").read_text());cfg=dict(manifest["config"])
         cfg["activation_floor"]=float(cfg["activation_floor"]);cfg["revision"]=manifest["model"]["resolved_revision"]
         model,tokenizer,metadata=load_model(cfg)
         official=existing.official_functions(Path(cfg["sfc_root"]))
-        identities=json.loads((OUT/"development_identity.json").read_text())
+        identities=_bert_paths().loads_result_json((OUT/"development_identity.json").read_text())
         assert metadata["model_fingerprint"]==identities["model"]["model_fingerprint"]
-        completions={l:json.loads((RUN/"checkpoints"/f"layer_{l:02d}_{cfg['sae_hook']}"/"complete.json").read_text()) for l in range(12)}
+        completions={l:_bert_paths().loads_result_json((RUN/"checkpoints"/f"layer_{l:02d}_{cfg['sae_hook']}"/"complete.json").read_text()) for l in range(12)}
         saes={l:load_sae(c,metadata,cfg["device"]) for l,c in completions.items()}
-        parts=json.loads((RUN/"data_partitions.json").read_text())
+        parts=_bert_paths().loads_result_json((RUN/"data_partitions.json").read_text())
         ref_ids=identities["original_reference_ids"]
         ref_lookup={r["sample_id"]:r for r in parts["validation"]}
         ref_rows=[ref_lookup[x] for x in ref_ids]
@@ -71,7 +82,7 @@ def main():
         bridge=ns["LogitBridge"](model,tokenizer,saes,cached,cfg,official)
         fixed={l:{k:v.clone() for k,v in values.items()} for l,values in bridge.reference.items()}
         sets=first_field(RUN/"causal_selection.json","feature_sets")
-        original=torch.tensor(json.loads((OUT/"stage2_per_example_logits.json").read_text())["logits"]["A_original"])
+        original=torch.tensor(_bert_paths().loads_result_json((OUT/"stage2_per_example_logits.json").read_text())["logits"]["A_original"])
         target=original.argmax(-1);fm=margin(original,target)
         def evaluate(nodes,complement=False):
             outputs=[]
@@ -116,7 +127,7 @@ def main():
             feature_selection_error_policy="preserve clean reconstruction error on single-node intervention",
             current_joint_evaluation_reference="position-specific mean of independent reference samples",
             elapsed_seconds=time.time()-started))
-        protected=json.loads((OUT/"protected_before.json").read_text())
+        protected=_bert_paths().loads_result_json((OUT/"protected_before.json").read_text())
         changed=[p for p,h in protected.items() if existing.digest(Path(p))!=h]
         write_json(OUT/"preservation_followup.json",dict(checked_files=len(protected),changed_files=changed))
         assert not changed

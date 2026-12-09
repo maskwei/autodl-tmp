@@ -1,0 +1,17 @@
+{
+  "server": "autodl-cqa1-079",
+  "routing_validation_precision": "float64; float32 discrepancies retained in report",
+  "job_exit": 0,
+  "sanity_passed": true,
+  "backup_created": false,
+  "routing_tolerance": 1E-06,
+  "sanity_rows": 10,
+  "verified_at_utc": "2026-11-28T09:59:40.1949891Z",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "sanity_checks_passed": 12,
+  "tests_passed": 26,
+  "files": [
+    "scripts/run_qk_diagnostic.py",
+    "tests/test_gate_restoration.py"
+  ]
+}

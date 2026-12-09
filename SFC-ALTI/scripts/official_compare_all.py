@@ -55,7 +55,7 @@ def main():
     parser=argparse.ArgumentParser(add_help=False)
     parser.add_argument("--samples",type=int,required=True)
     parser.add_argument("--methods",choices=["all"],default="all")
-    parser.add_argument("--run-dir",type=Path,default=ROOT/"results/bert_sst2")
+    parser.add_argument("--run-dir",type=Path,default=ROOT/"results/bert/bert_sst2")
     parser.add_argument("--output",type=Path)
     args,_=parser.parse_known_args()
     if "--methods" not in sys.argv:sys.argv.extend(["--methods","all"])

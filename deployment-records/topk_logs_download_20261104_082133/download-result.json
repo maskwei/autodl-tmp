@@ -1,0 +1,232 @@
+{
+  "directory": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert_topk\\bert_sst2",
+  "downloaded_files": 37,
+  "total_bytes": 553739,
+  "archive_integrity": "gzip CRC and member count/size verified",
+  "remote_hash_manifest_downloaded": false,
+  "all_local_hashes_match_archive": true,
+  "files": [
+    {
+      "path": "results/bert_topk/bert_sst2/.ipynb_checkpoints/train_log-checkpoint.txt",
+      "size": 4795,
+      "sha256": "19bfca1ac558064c52186cc7684a2a140f5686aa0112dd76a27bd91c5390b28d",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/_notebook_logs/.ipynb_checkpoints/pipeline_topk_k32_x16_v1_screen-checkpoint.log",
+      "size": 3971,
+      "sha256": "fd58cf0c5ca4c5c780810dec2848b780dafc85ea727a1be6e709f679a7142572",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/_notebook_logs/pipeline_topk_k32_x16_v1_quality.log",
+      "size": 1417,
+      "sha256": "6beec59aab3e73a0d65b5982d0736fc8e91e2252c36da2677da571cc652e74ea",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/_notebook_logs/pipeline_topk_k32_x16_v1_screen.log",
+      "size": 3971,
+      "sha256": "fd58cf0c5ca4c5c780810dec2848b780dafc85ea727a1be6e709f679a7142572",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/_notebook_logs/stack_topk_k32_x16.log",
+      "size": 5811,
+      "sha256": "3bf0ba14e0d75c9d01bb64c54e721c0f916c36b7da94bede645355f0e694c620",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/_notebook_logs/stack_topk_k64_x16.log",
+      "size": 5807,
+      "sha256": "695472929049b36033fd819ec75dbfc7a1220fad6a29a3626a349f367f5eee7c",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/_notebook_logs/train_topk_full.log",
+      "size": 111024,
+      "sha256": "e858acc62d22aef4cd2b8cc01363834a4f698dcef98c69cc6523f5212781bf9d",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/_notebook_logs/train_topk_smoke.log",
+      "size": 13356,
+      "sha256": "84520a4f22ac26cc736872a7597f9e9c7ff44e704ceffe39796d3315fb8e26fa",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/_notebook_logs/unittest_topk.log",
+      "size": 14481,
+      "sha256": "ab6cda3ec3fab7252f9d99a3f769ac1df3e3e576ac378566d17681adc60008f7",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/checkpoints/layer_00_attention_output_ln/training_log.json",
+      "size": 11177,
+      "sha256": "a3c07f761456fe4a02ca3d05bb66c014024a144fa73832007cf394991da0513f",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/checkpoints/layer_01_attention_output_ln/training_log.json",
+      "size": 11126,
+      "sha256": "8be76f302994706b50dc056be902dd0ad7b332c05af2fd17104ff680598018fc",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/checkpoints/layer_02_attention_output_ln/training_log.json",
+      "size": 10924,
+      "sha256": "9df0b359ff0773a394d537e8a3997c0090c0a257e6ec342bdfac9cad9b818501",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/checkpoints/layer_03_attention_output_ln/training_log.json",
+      "size": 11355,
+      "sha256": "198bcdf9b8c67397caeadfa71374e2c2b78dc1b90a4c39f9d37597812cf9142c",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/checkpoints/layer_04_attention_output_ln/training_log.json",
+      "size": 11324,
+      "sha256": "3b11d58a5f337784d359ee0f9efc794b2c08ec26c9793a28454bfd24c7a9bd25",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/checkpoints/layer_05_attention_output_ln/training_log.json",
+      "size": 11272,
+      "sha256": "aea0da16cc9b0f328cdae70c614751eabd1fb118007a9112e3335101ac012b91",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/checkpoints/layer_06_attention_output_ln/training_log.json",
+      "size": 11193,
+      "sha256": "4c155a9033317efe21e4c3822691d27e44aeeb3ca1d6d37d41a093cb586e0086",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/checkpoints/layer_07_attention_output_ln/training_log.json",
+      "size": 11315,
+      "sha256": "ebeeb5bc2e83feba81f4264aabda1e1748d2913df84ebd9e8aaef3a3e5c5abca",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/checkpoints/layer_08_attention_output_ln/training_log.json",
+      "size": 10840,
+      "sha256": "47cddb7704066d9e5b57c7366ec1edebe8c54e44b820a519e1f5dbe344118ba1",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/checkpoints/layer_09_attention_output_ln/training_log.json",
+      "size": 11201,
+      "sha256": "650666d21becbecd955c4035d4a7cf918130c7dc1fdbaf9bacefbba94e68490f",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/checkpoints/layer_10_attention_output_ln/training_log.json",
+      "size": 11165,
+      "sha256": "0b1eec80b0132dab395f5ba6e0d2284e6f7e978e0252a3e270c12bbbcdcc19d2",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/checkpoints/layer_11_attention_output_ln/training_log.json",
+      "size": 11438,
+      "sha256": "eb1f598b66f5baf081380d457ef4d827bfcf73482176475720b7d6f846ed5b42",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/concept_pipeline/v1/logs/failure_screen_1793724470927573742.json",
+      "size": 1992,
+      "sha256": "a07861a258f9c27215bedc246671d606cf4d858fa435cddf1d3e8c0f4da9691a",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k32_x16/sae_stack_quality/stack_topk_k32_x16/logs/run.log",
+      "size": 5057,
+      "sha256": "5db1e0037d7ac98e23f395f1bfacf98b82946bb490ae634f33fa2d9641f4c68c",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/checkpoints/layer_00_attention_output_ln/training_log.json",
+      "size": 10870,
+      "sha256": "ab64f34f14f1c2decccad754fe655a2af14511231774f3a6c2b4f52127acc5a7",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/checkpoints/layer_01_attention_output_ln/training_log.json",
+      "size": 11280,
+      "sha256": "907bc1ebc80f331079809ca84ef6e280ff904621b3fb37fe7f5e26cb980ed580",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/checkpoints/layer_02_attention_output_ln/training_log.json",
+      "size": 10922,
+      "sha256": "baf78250e89852b9b14bed0ba348af9eac414b383eb379fd205865658b9659c5",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/checkpoints/layer_03_attention_output_ln/training_log.json",
+      "size": 11351,
+      "sha256": "186cd923bec753091530ef4839ba2960e1dc9847c17756cadd8559159989754b",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/checkpoints/layer_04_attention_output_ln/training_log.json",
+      "size": 11396,
+      "sha256": "a010bdd95c60872cbbdbf612d5ac2f6a9aa44171a5406519dcf9d7a33af1d56f",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/checkpoints/layer_05_attention_output_ln/training_log.json",
+      "size": 11460,
+      "sha256": "7527e310ee188fae4fc91e46fcc26c70328ce430df6cf8aeef18f1d16f1def71",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/checkpoints/layer_06_attention_output_ln/training_log.json",
+      "size": 11409,
+      "sha256": "97520b690159289cc25b00308391ac278f7c19f2f569faf64d23f07c347d3c12",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/checkpoints/layer_07_attention_output_ln/training_log.json",
+      "size": 10867,
+      "sha256": "ba9255d7064fab15617edf0f7979bb577ffc8fc7bc9e9ff3972b2943a760822d",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/checkpoints/layer_08_attention_output_ln/training_log.json",
+      "size": 11150,
+      "sha256": "d80ef52864a9edbc695107a2fb0b671fb74fee67e066478629b808ae141c6203",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/checkpoints/layer_09_attention_output_ln/training_log.json",
+      "size": 10834,
+      "sha256": "cce9b120064aef66693ead59704d214110d717099dcceb381841fc575a1a2e10",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/checkpoints/layer_10_attention_output_ln/training_log.json",
+      "size": 11229,
+      "sha256": "32bbdaaba6d3609809f8619148040d3546e49540f235913c6e9549e745e6bb74",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/checkpoints/layer_11_attention_output_ln/training_log.json",
+      "size": 11241,
+      "sha256": "5f86ce76dc793d321b2f01a5469a216998ce7930620c09d997d984e31b09901d",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/topk_k64_x16/sae_stack_quality/stack_topk_k64_x16/logs/run.log",
+      "size": 5053,
+      "sha256": "71b9706da1203181deb7a55a55e58b76a5b2446c2142cdfa1015242c6f2cc8b0",
+      "verified_against_downloaded_archive": true
+    },
+    {
+      "path": "results/bert_topk/bert_sst2/train_log.txt",
+      "size": 108665,
+      "sha256": "b8a1d2c902fa53fe94efee3aa1d64ec4cb95461689072e817229aae9b12cea75",
+      "verified_against_downloaded_archive": true
+    }
+  ]
+}

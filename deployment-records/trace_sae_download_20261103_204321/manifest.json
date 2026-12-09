@@ -1,0 +1,39 @@
+{
+  "remote_root": "/root/autodl-tmp/SFC-ALTI",
+  "requested": [
+    "results/circuit/bert_sst2/_notebook_logs/unittest_adaptive_tracing.log",
+    "results/circuit/bert_sst2/_notebook_logs/trace_smoke_v1.log",
+    "results/circuit/bert_sst2/adaptive_trace/trace_smoke_v1/summary.md",
+    "results/circuit/bert_sst2/sae_stack_quality/sae_stack_v2/summary.md",
+    "results/circuit/bert_sst2/sae_effective_sparsity/eff_sparsity_v1/summary.md"
+  ],
+  "files": [
+    {
+      "path": "results/circuit/bert_sst2/_notebook_logs/unittest_adaptive_tracing.log",
+      "size": 3058,
+      "sha256": "ac02bc096a75cb280976cc0e31d37c8f92573b9fe028083ac9d99fd58f356c1a",
+      "mtime_unix": 1793707613.4421725
+    },
+    {
+      "path": "results/circuit/bert_sst2/_notebook_logs/trace_smoke_v1.log",
+      "size": 848,
+      "sha256": "4285ebf76e9bd7cb141ae0a4c89f45da759c3815467f5c678d92c30ed5a521f8",
+      "mtime_unix": 1793707703.2434494
+    },
+    {
+      "path": "results/circuit/bert_sst2/adaptive_trace/trace_smoke_v1/summary.md",
+      "size": 1271,
+      "sha256": "1290a588e5cde50ee41b7a8abcbbb631e53450bea9607d562602f4c2e279cafb",
+      "mtime_unix": 1793707701.7274964
+    },
+    {
+      "path": "results/circuit/bert_sst2/sae_stack_quality/sae_stack_v2/summary.md",
+      "size": 4409,
+      "sha256": "ddc2069426f3240fb3cc06e2eaa286229358d952669f64da708a5df808088b94",
+      "mtime_unix": 1793709312.3109748
+    }
+  ],
+  "missing": [
+    "results/circuit/bert_sst2/sae_effective_sparsity/eff_sparsity_v1/summary.md"
+  ]
+}

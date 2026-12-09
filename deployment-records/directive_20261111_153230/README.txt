@@ -1,0 +1,1 @@
+directive_20261111_153230: Notebook 24 directive (thresholds+sources, reproduction rule, replication criteria V1/V4 Holm, numbering table, timing, balanced appendix, honest SAE record). Server backup: /root/autodl-tmp/SFC-ALTI/exports/directive_20261111_153230/before

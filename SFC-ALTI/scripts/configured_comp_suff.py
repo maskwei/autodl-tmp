@@ -8,6 +8,17 @@ inspect/report import no Torch and never load a classifier.
 """
 from __future__ import annotations
 
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
+
 import argparse
 import ast
 from contextlib import contextmanager, redirect_stdout
@@ -37,7 +48,7 @@ class InputError(ValueError):
 def read_json(path, default=None):
     if path is None or not Path(path).is_file():
         return default
-    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    return _bert_paths().loads_result_json(Path(path).read_text(encoding='utf-8-sig'))
 
 
 def digest(value):
@@ -357,7 +368,7 @@ def sae_metadata(cfg, directory, layer):
             raise InputError('Missing actual training hyperparameter ' + key)
     if not completion.get('activation_scaling') or not completion.get('loss_normalization'):
         raise InputError('Missing recorded SAE normalization/loss definition')
-    checkpoint = Path(cfg['PROJECT']) / completion['best_checkpoint']
+    checkpoint = _bert_paths().result_path(Path(cfg['PROJECT']) / completion['best_checkpoint'])
     if not checkpoint.is_file():
         raise InputError('Missing saved SAE checkpoint: ' + str(checkpoint))
     return dict(metadata_path=str(paths[0]), checkpoint_path=str(checkpoint.resolve()),

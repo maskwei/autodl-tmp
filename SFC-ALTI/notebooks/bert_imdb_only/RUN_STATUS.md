@@ -5,7 +5,7 @@
 - 服务器目录：`/root/autodl-tmp/SFC-ALTI/notebooks/bert_imdb_only/`。
 - 实验入口：`14_BERT_IMDB_Only_SFC_Concept_IG.ipynb`。
 - 只读进度：`15_BERT_IMDB_Only_Progress.ipynb`。后台训练期间使用此 Notebook 查看；不要重复启动训练。
-- 新结果：`/root/autodl-tmp/SFC-ALTI/results/bert_imdb_only_sst2_protocol_20261025_v1/`。
+- 新结果：`/root/autodl-tmp/SFC-ALTI/results/bert/bert_imdb_only_sst2_protocol_20261025_v1/`。
 - 主状态：`status.json`；训练真实步数：`checkpoints/layer_XX_attention_output_ln/resume_status.json`。
 - 后台 Notebook 执行器 PID：21741；训练 kernel PID：21743（均仅为本次快照）。
 

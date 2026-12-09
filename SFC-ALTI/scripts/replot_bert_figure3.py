@@ -3,6 +3,17 @@
 Position counts expand the actual position-shared masks over non-PAD positions.
 They do not turn the existing feature selection into a position-specific circuit.
 """
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import argparse
 import hashlib
 import json
@@ -25,9 +36,9 @@ def digest(path):
 
 def load_reviewed_data(source, official):
     source, official = Path(source), Path(official)
-    summary = json.loads((source/'summary.json').read_text())
-    identity = json.loads((source/'identity.json').read_text())
-    alignment = json.loads((official/'sample_alignment.json').read_text())
+    summary = _bert_paths().loads_result_json((source/'summary.json').read_text())
+    identity = _bert_paths().loads_result_json((source/'identity.json').read_text())
+    alignment = _bert_paths().loads_result_json((official/'sample_alignment.json').read_text())
     if not summary.get('complete'):
         raise ValueError('Figure-3 experiment is incomplete; do not label it as a full result.')
     if len(set(identity['evaluation_ids'])) != len(identity['evaluation_ids']):
@@ -40,7 +51,7 @@ def load_reviewed_data(source, official):
     # Only derived aggregate counts are exported; no texts or sample IDs.
     for sid, expected_hash in zip(identity['evaluation_ids'], identity['evaluation_hashes'], strict=True):
         row = by_id[sid]
-        saved = json.loads((official/'attributions'/f"sample_{row['dataset_index']:05d}.json").read_text())
+        saved = _bert_paths().loads_result_json((official/'attributions'/f"sample_{row['dataset_index']:05d}.json").read_text())
         if saved['sample_id'] != sid or saved['text_hash'] != expected_hash:
             raise ValueError('Figure-3/token-length sample alignment mismatch.')
         if saved['model_fingerprint'] != identity['model']:
@@ -227,8 +238,8 @@ def generate(source, official, output=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', type=Path, default=Path('/root/autodl-tmp/SFC-ALTI/results/bert_sst2/figure3_validation/42267c56667ab3d7'))
-    parser.add_argument('--official', type=Path, default=Path('/root/autodl-tmp/SFC-ALTI/results/bert_sst2/official_protocol/first_1000_test/all'))
+    parser.add_argument('--source', type=Path, default=Path('/root/autodl-tmp/SFC-ALTI/results/bert/bert_sst2/figure3_validation/42267c56667ab3d7'))
+    parser.add_argument('--official', type=Path, default=Path('/root/autodl-tmp/SFC-ALTI/results/bert/bert_sst2/official_protocol/first_1000_test/all'))
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     output, images, frame, metadata = generate(args.source, args.official, args.output)

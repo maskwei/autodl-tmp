@@ -5,6 +5,17 @@ The actual intervention function and normalization statements are extracted
 from the existing SFC files, exactly as in the completed Pythia notebook.
 No BERT/SAE training, feature discovery, or ALTI evaluation is performed.
 """
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import argparse
 import ast
 import csv
@@ -46,7 +57,7 @@ def official_functions(sfc):
         raise ValueError("Cannot uniquely locate upstream run_with_ablations")
     namespace = {"t": torch, "SparseAct": SparseAct}
     exec(compile(ast.Module(body=function, type_ignores=[]), str(sfc / "ablation.py"), "exec"), namespace)
-    nb = json.loads((sfc / "experiments/faithfulness.ipynb").read_text())
+    nb = _bert_paths().loads_result_json((sfc / "experiments/faithfulness.ipynb").read_text())
     sources = ["".join(c.get("source", [])) for c in nb["cells"] if c["cell_type"] == "code"]
     source = next(s for s in sources if "def get_fcs(" in s)
     get_fcs = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == "get_fcs")
@@ -343,9 +354,13 @@ def main():
     parser.add_argument("--error-modes", nargs="+", choices=["default", "keep", "remove"], default=["default", "keep", "remove"])
     parser.add_argument("--no-controls", action="store_true")
     parser.add_argument("--smoke-only", action="store_true")
+    parser.add_argument("--output-root", default="results/bert/bert_sst2/figure3_validation",
+                        help="output parent, relative to SFC-ALTI/ (e.g. results/circuit/bert_sst2/node_set_faithfulness)")
     args = parser.parse_args()
-    if min(args.samples, args.batch_size, args.reference_samples, *args.top_k) <= 0 or any(s not in [0, 4] for s in args.start_layers):
-        parser.error("Positive sizes required; supported start layers are 0 and 4")
+    # start_layer = first layer whose SAE nodes are ablated; earlier layers stay native.
+    # 11 = the single-layer Layer-11 node set (the historical 0.985 scope); 0 = all layers.
+    if min(args.samples, args.batch_size, args.reference_samples, *args.top_k) <= 0 or any(not 0 <= s <= 11 for s in args.start_layers):
+        parser.error("Positive sizes required; start layers must lie in 0..11")
     from sfc_alti.config import setup_environment
     setup_environment()
     os.environ["HF_HUB_OFFLINE"] = "1"; os.environ["HF_DATASETS_OFFLINE"] = "1"
@@ -358,7 +373,7 @@ def main():
     from sfc_alti.feature_ablation import validate_noop
     from sfc_alti.data_loader import text_hash
     from full_workflow_notebook import first_field
-    run = ROOT / "results/bert_sst2"
+    run = ROOT / "results/bert/bert_sst2"
     manifest = read_json(run / "manifest.json")
     cfg = dict(manifest["config"])
     cfg["activation_floor"] = float(cfg["activation_floor"])
@@ -401,7 +416,7 @@ def main():
                     evaluation_hashes=[text_hash(r["text"]) for r in evaluation],
                     reference_ids=[r["sample_id"] for r in reference_rows],
                     sources={str(p):digest(p) for p in [Path(__file__), sfc/"ablation.py", sfc/"activation_utils.py", sfc/"experiments/faithfulness.ipynb"]})
-    output = run / "figure3_validation" / canonical_hash(identity)[:16]
+    output = ROOT / args.output_root / canonical_hash(identity)[:16]
     output.mkdir(parents=True, exist_ok=True)
     log(f"OUTPUT={output}")
     with file_lock(output / "run.lock"):

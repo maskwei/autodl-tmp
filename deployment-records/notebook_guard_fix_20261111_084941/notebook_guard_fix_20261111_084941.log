@@ -1,0 +1,64 @@
+Notebook source-only guard regression and original CPU suite
+test_sst2_is_untouched (tests.test_dataset_profile.AdapterTest) ... ok
+test_text_hash_matches_data_loader (tests.test_dataset_profile.AdapterTest) ... ok
+test_deterministic_and_order_independent (tests.test_dataset_profile.DevPoolTest) ... ok
+test_split (tests.test_dataset_profile.DevPoolTest) ... ok
+test_too_small (tests.test_dataset_profile.DevPoolTest) ... ok
+test_alignment_layout (tests.test_dataset_profile.EvalRowsTest) ... ok
+test_balanced_appendix (tests.test_dataset_profile.EvalRowsTest) ... ok
+test_boundary_is_inclusive (tests.test_dataset_profile.EvalRowsTest) ... ok
+test_official_protocol (tests.test_dataset_profile.EvalRowsTest) ... ok
+test_new_files_have_no_migration_sensitive_literal (tests.test_dataset_profile.LayoutTest) ... ok
+test_notebook_guard_ignores_saved_outputs_and_metadata (tests.test_dataset_profile.LayoutTest) ... ok
+test_notebook_guard_rejects_source_literals (tests.test_dataset_profile.LayoutTest) ... ok
+test_paths (tests.test_dataset_profile.LayoutTest) ... ok
+test_result_paths_never_rewrite_dataset_outputs (tests.test_dataset_profile.LayoutTest) ... ok
+test_definitions (tests.test_dataset_profile.SevenMethodsTest) ... ok
+test_pipeline_phase (tests.test_dataset_profile.SevenMethodsTest) ... ok
+test_sst2_budget (tests.test_dataset_profile.StepBudgetTest) ... ok
+test_dynamic_output_keeps_other_models_separate (tests.test_result_paths.ResultPathsTest) ... ok
+test_migration_moves_and_verifies_without_changing_results (tests.test_result_paths.ResultPathsTest) ... ok
+test_notebook_keeps_outputs (tests.test_result_paths.ResultPathsTest) ... ok
+test_old_absolute_relative_and_windows_paths (tests.test_result_paths.ResultPathsTest) ... ok
+test_read_and_checkpoint_rewrite_is_idempotent (tests.test_result_paths.ResultPathsTest) ... ok
+test_saved_metadata_is_not_modified (tests.test_result_paths.ResultPathsTest) ... ok
+test_encode_is_traceable_like_nnsight (tests.test_topk_sae.TestTopKSAE) ... ok
+test_fold_scale_is_exact_and_raw_space (tests.test_topk_sae.TestTopKSAE) ... ok
+test_gradient_flows_through_selected (tests.test_topk_sae.TestTopKSAE) ... ok
+test_interface_and_l0 (tests.test_topk_sae.TestTopKSAE) ... ok
+test_payload_roundtrip (tests.test_topk_sae.TestTopKSAE) ... ok
+test_radial_grad_removal_records_no_graph (tests.test_topk_sae.TestTopKSAE) ... ok
+test_training_learns_sparse_data (tests.test_topk_sae.TestTopKSAE) ... ok
+test_edges_complete (tests.test_attribution_graph.TestAttributionGraph) ... ok
+test_edges_match_brute_force (tests.test_attribution_graph.TestAttributionGraph) ... ok
+test_export (tests.test_attribution_graph.TestAttributionGraph) ... ok
+test_frozen_model_is_exact (tests.test_attribution_graph.TestAttributionGraph) ... ok
+test_graph_effects_equal_linear_replacement (tests.test_attribution_graph.TestAttributionGraph) ... ok
+test_influence_conservation_and_pruning (tests.test_attribution_graph.TestAttributionGraph) ... ok
+test_interventions_run (tests.test_attribution_graph.TestAttributionGraph) ... ok
+test_masked_root (tests.test_attribution_graph.TestAttributionGraph) ... ok
+test_qk_and_inactive (tests.test_attribution_graph.TestAttributionGraph) ... ok
+test_routes_sum_to_edges (tests.test_attribution_graph.TestAttributionGraph) ... ok
+test_span_layers (tests.test_attribution_graph.TestAttributionGraph)
+Concept root: the read-out layer L-1 is never in a cross-layer span; margin root: s..L-1. ... ok
+test_a1_with_gates_frozen_is_method6 (tests.test_token_sources.TestTokenSources) ... ok
+test_baseline_and_real_effects (tests.test_token_sources.TestTokenSources) ... ok
+test_conservative_scores_are_complete (tests.test_token_sources.TestTokenSources) ... ok
+test_deletion_predictions_are_gradient_times_delta (tests.test_token_sources.TestTokenSources) ... ok
+test_error_readout (tests.test_token_sources.TestTokenSources) ... ok
+test_frozen_chains_reproduce_stage_a (tests.test_token_sources.TestTokenSources) ... ok
+test_integrated_gradients_completeness (tests.test_token_sources.TestTokenSources) ... ok
+test_live_chain_is_real_model (tests.test_token_sources.TestTokenSources) ... ok
+test_ln_detached_ig (tests.test_token_sources.TestTokenSources) ... ok
+test_ln_exact_delta_is_exact (tests.test_token_sources.TestTokenSources) ... ok
+test_secant_general_base (tests.test_token_sources.TestTokenSources) ... ok
+test_secant_limit_base_equals_input (tests.test_token_sources.TestTokenSources)
+base = x0: patterns / LN denominators = clean values (as method 6); GELU multipliers -> the GELU ... ok
+test_softmax_average_jacobian (tests.test_token_sources.TestTokenSources) ... ok
+test_spearman_content (tests.test_token_sources.TestTokenSources) ... ok
+test_trace_override_reproduces_selection (tests.test_token_sources.TestTokenSources) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 9.152s
+
+OK

@@ -1,4 +1,15 @@
 """Jupyter controller for the audited official-protocol CLI; no algorithms here."""
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import asyncio,json,os,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -19,14 +30,14 @@ def start(samples=1000,methods="original_alti",stage="all"):
     if not isinstance(samples,int) or samples<1:raise ValueError("samples must be positive")
     if methods not in ("original_alti","all"):raise ValueError("methods must be original_alti/all")
     if stage not in ("all","attribute","evaluate"):raise ValueError("stage must be all/attribute/evaluate")
-    output=ROOT/"results/bert_sst2/official_protocol"/f"first_{samples}_test"/methods
+    output=ROOT/"results/bert/bert_sst2/official_protocol"/f"first_{samples}_test"/methods
     output.mkdir(parents=True,exist_ok=True)
     import fcntl
     from scripts.notebook_training import atomic_json
     with (output/"launch.lock").open("a+") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         job_file=output/"notebook_job.json"
-        old=json.loads(job_file.read_text()) if job_file.exists() else {}
+        old=_bert_paths().loads_result_json(job_file.read_text()) if job_file.exists() else {}
         if alive(old.get("pid"),output):return dict(old,attached=True)
         log=output/"console.log"
         entry=ALL_ENTRY if methods=="all" else ENTRY
@@ -60,13 +71,13 @@ async def monitor(job,refresh_seconds=5,log_lines=20):
             # A pre-existing summary must not mask a new failed verification.
             if job.get("summary_existed_at_launch") and "Traceback (most recent call last)" in tail(job["log"],log_lines):
                 raise RuntimeError("Latest verification failed; inspect existing-output identity")
-            result=json.loads(summary.read_text())
+            result=_bert_paths().loads_result_json(summary.read_text())
             import pandas as pd
             comparison=output/"comparison_summary.json"
             if job["methods"]=="all" and not comparison.exists():
                 raise RuntimeError("Official points computed but CI table is missing; inspect log")
             if comparison.exists():
-                statistics=json.loads(comparison.read_text())
+                statistics=_bert_paths().loads_result_json(comparison.read_text())
                 table=pd.DataFrame(statistics["table"]).set_index("method")
                 result["comparison"]=statistics
             else:

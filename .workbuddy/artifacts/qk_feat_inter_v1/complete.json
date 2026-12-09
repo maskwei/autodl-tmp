@@ -1,0 +1,10 @@
+{
+  "identity": "5bad76de6d53f0546d148df0d93fa3b8555d1f1466b119bf38cf4bc43c024266",
+  "written_unix": 1796088930.099089,
+  "verdicts": {
+    "K=1": "top > rand (significant)",
+    "K=5": "top > rand (significant)",
+    "K=10": "top > rand (significant)"
+  },
+  "n_active_rows": 128
+}

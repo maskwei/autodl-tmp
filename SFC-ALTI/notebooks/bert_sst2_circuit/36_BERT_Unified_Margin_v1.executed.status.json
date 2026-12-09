@@ -1,0 +1,10 @@
+{
+  "state": "complete",
+  "pid": 5750,
+  "notebook": "/root/autodl-tmp/SFC-ALTI/notebooks/bert_sst2_circuit/36_BERT_Unified_Margin_v1.ipynb",
+  "output": "/root/autodl-tmp/SFC-ALTI/notebooks/bert_sst2_circuit/36_BERT_Unified_Margin_v1.executed.ipynb",
+  "updated": "2026-12-07 23:20:09",
+  "executed_code_cells": 3,
+  "code_cells": 3,
+  "elapsed_s": 1896.3
+}

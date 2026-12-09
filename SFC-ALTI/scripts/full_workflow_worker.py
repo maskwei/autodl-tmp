@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
 """One detached preparation/SAE/selection stage for the full Notebook."""
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import argparse,json,os,runpy,signal,sys,traceback
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
@@ -10,7 +21,7 @@ def main():
     parser.add_argument("--job",type=Path,required=True);args=parser.parse_args()
     path=args.job.resolve()
     if not path.is_relative_to(ROOT/"logs/full_workflow"):raise ValueError("Unexpected workflow job path")
-    job=json.loads(path.read_text())
+    job=_bert_paths().loads_result_json(path.read_text())
     stage=job["action"]
     if stage not in ("prepare","train","quality","discover","select"):raise ValueError("Unknown workflow stage")
     os.environ["SFC_ALTI_RESUME"]=job.get("resume","auto")

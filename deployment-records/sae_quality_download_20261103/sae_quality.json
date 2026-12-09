@@ -1,0 +1,506 @@
+[
+  {
+    "layer": 0,
+    "reused_checkpoint": true,
+    "quality": {
+      "layer": 0,
+      "tokens": 1781,
+      "samples": 128,
+      "reconstruction": {
+        "mse": 0.005265089683234692,
+        "variance_explained": 0.995631482030617,
+        "total_centered_sum_squares": 1648529.75
+      },
+      "cls_reconstruction": {
+        "mse": 0.0019736855756491423,
+        "variance_explained": 0.9447548010431588,
+        "total_centered_sum_squares": 3512.000732421875
+      },
+      "l0": 6978.98876953125,
+      "alive_features": 49009,
+      "total_features": 49152,
+      "prediction_agreement": 1.0,
+      "error_policy": "reconstruction only; no error term restored, to measure SAE distortion",
+      "original_ce": 0.08673244714736938,
+      "reconstructed_ce": 0.08455628901720047,
+      "ce_change": -0.002176158130168915,
+      "original_accuracy": 0.9765625,
+      "reconstructed_accuracy": 0.9765625,
+      "accuracy_change": 0.0,
+      "quality_gate_passed": true
+    },
+    "best_checkpoint": "checkpoints/ce2580244c8854dd/a739881b1fe3ee39c862/layer_00/attempt-1792408485154856464-297a3f/best.pt",
+    "noop": {
+      "passed": true,
+      "layer": 0,
+      "noop_delta_margin": 0.0,
+      "repeatable": true,
+      "batched_noop_max_delta_margin": 0.0,
+      "other_latent_coordinates_preserved": true,
+      "residual_preserved": true,
+      "latent_semantics": "coordinates used by decoder; re-encoding edited y need not preserve coordinates"
+    }
+  },
+  {
+    "layer": 1,
+    "reused_checkpoint": false,
+    "quality": {
+      "layer": 1,
+      "tokens": 1781,
+      "samples": 128,
+      "reconstruction": {
+        "mse": 0.005438648164272308,
+        "variance_explained": 0.9949392549528788,
+        "total_centered_sum_squares": 1469946.875
+      },
+      "cls_reconstruction": {
+        "mse": 0.0018899530405178666,
+        "variance_explained": 0.9571139020171573,
+        "total_centered_sum_squares": 4332.171875
+      },
+      "l0": 8315.267578125,
+      "alive_features": 48420,
+      "total_features": 49152,
+      "prediction_agreement": 1.0,
+      "error_policy": "reconstruction only; no error term restored, to measure SAE distortion",
+      "original_ce": 0.08673244714736938,
+      "reconstructed_ce": 0.08552991598844528,
+      "ce_change": -0.0012025311589241028,
+      "original_accuracy": 0.9765625,
+      "reconstructed_accuracy": 0.9765625,
+      "accuracy_change": 0.0,
+      "quality_gate_passed": true
+    },
+    "best_checkpoint": "results/bert_sst2/checkpoints/layer_01_attention_output_ln/best.pt",
+    "noop": {
+      "passed": true,
+      "layer": 1,
+      "noop_delta_margin": 0.0,
+      "repeatable": true,
+      "batched_noop_max_delta_margin": 0.0,
+      "other_latent_coordinates_preserved": true,
+      "residual_preserved": true,
+      "latent_semantics": "coordinates used by decoder; re-encoding edited y need not preserve coordinates"
+    }
+  },
+  {
+    "layer": 2,
+    "reused_checkpoint": false,
+    "quality": {
+      "layer": 2,
+      "tokens": 1781,
+      "samples": 128,
+      "reconstruction": {
+        "mse": 0.005534641444683075,
+        "variance_explained": 0.9933024024616035,
+        "total_centered_sum_squares": 1130304.875
+      },
+      "cls_reconstruction": {
+        "mse": 0.0019710480701178312,
+        "variance_explained": 0.9324523097150523,
+        "total_centered_sum_squares": 2868.52001953125
+      },
+      "l0": 9078.833984375,
+      "alive_features": 49032,
+      "total_features": 49152,
+      "prediction_agreement": 1.0,
+      "error_policy": "reconstruction only; no error term restored, to measure SAE distortion",
+      "original_ce": 0.08673244714736938,
+      "reconstructed_ce": 0.08352087438106537,
+      "ce_change": -0.003211572766304016,
+      "original_accuracy": 0.9765625,
+      "reconstructed_accuracy": 0.9765625,
+      "accuracy_change": 0.0,
+      "quality_gate_passed": true
+    },
+    "best_checkpoint": "results/bert_sst2/checkpoints/layer_02_attention_output_ln/best.pt",
+    "noop": {
+      "passed": true,
+      "layer": 2,
+      "noop_delta_margin": 0.0,
+      "repeatable": true,
+      "batched_noop_max_delta_margin": 0.0,
+      "other_latent_coordinates_preserved": true,
+      "residual_preserved": true,
+      "latent_semantics": "coordinates used by decoder; re-encoding edited y need not preserve coordinates"
+    }
+  },
+  {
+    "layer": 3,
+    "reused_checkpoint": false,
+    "quality": {
+      "layer": 3,
+      "tokens": 1781,
+      "samples": 128,
+      "reconstruction": {
+        "mse": 0.005766365211457014,
+        "variance_explained": 0.9959841370785534,
+        "total_centered_sum_squares": 1964031.25
+      },
+      "cls_reconstruction": {
+        "mse": 0.0031774614471942186,
+        "variance_explained": 0.9552846719022434,
+        "total_centered_sum_squares": 6985.4609375
+      },
+      "l0": 9023.44140625,
+      "alive_features": 48813,
+      "total_features": 49152,
+      "prediction_agreement": 1.0,
+      "error_policy": "reconstruction only; no error term restored, to measure SAE distortion",
+      "original_ce": 0.08673244714736938,
+      "reconstructed_ce": 0.08789096772670746,
+      "ce_change": 0.0011585205793380737,
+      "original_accuracy": 0.9765625,
+      "reconstructed_accuracy": 0.9765625,
+      "accuracy_change": 0.0,
+      "quality_gate_passed": true
+    },
+    "best_checkpoint": "results/bert_sst2/checkpoints/layer_03_attention_output_ln/best.pt",
+    "noop": {
+      "passed": true,
+      "layer": 3,
+      "noop_delta_margin": 0.0,
+      "repeatable": true,
+      "batched_noop_max_delta_margin": 0.0,
+      "other_latent_coordinates_preserved": true,
+      "residual_preserved": true,
+      "latent_semantics": "coordinates used by decoder; re-encoding edited y need not preserve coordinates"
+    }
+  },
+  {
+    "layer": 4,
+    "reused_checkpoint": false,
+    "quality": {
+      "layer": 4,
+      "tokens": 1781,
+      "samples": 128,
+      "reconstruction": {
+        "mse": 0.006151710171252489,
+        "variance_explained": 0.9959144293434621,
+        "total_centered_sum_squares": 2059530.75
+      },
+      "cls_reconstruction": {
+        "mse": 0.002805980620905757,
+        "variance_explained": 0.9655488133970417,
+        "total_centered_sum_squares": 8006.6650390625
+      },
+      "l0": 9443.9599609375,
+      "alive_features": 48985,
+      "total_features": 49152,
+      "prediction_agreement": 1.0,
+      "error_policy": "reconstruction only; no error term restored, to measure SAE distortion",
+      "original_ce": 0.08673244714736938,
+      "reconstructed_ce": 0.08795604109764099,
+      "ce_change": 0.0012235939502716064,
+      "original_accuracy": 0.9765625,
+      "reconstructed_accuracy": 0.9765625,
+      "accuracy_change": 0.0,
+      "quality_gate_passed": true
+    },
+    "best_checkpoint": "results/bert_sst2/checkpoints/layer_04_attention_output_ln/best.pt",
+    "noop": {
+      "passed": true,
+      "layer": 4,
+      "noop_delta_margin": 0.0,
+      "repeatable": true,
+      "batched_noop_max_delta_margin": 0.0,
+      "other_latent_coordinates_preserved": true,
+      "residual_preserved": true,
+      "latent_semantics": "coordinates used by decoder; re-encoding edited y need not preserve coordinates"
+    }
+  },
+  {
+    "layer": 5,
+    "reused_checkpoint": false,
+    "quality": {
+      "layer": 5,
+      "tokens": 1781,
+      "samples": 128,
+      "reconstruction": {
+        "mse": 0.006186722312122583,
+        "variance_explained": 0.9952284579872952,
+        "total_centered_sum_squares": 1773482.875
+      },
+      "cls_reconstruction": {
+        "mse": 0.002374878851696849,
+        "variance_explained": 0.966105404349329,
+        "total_centered_sum_squares": 6887.826171875
+      },
+      "l0": 9677.98046875,
+      "alive_features": 48965,
+      "total_features": 49152,
+      "prediction_agreement": 1.0,
+      "error_policy": "reconstruction only; no error term restored, to measure SAE distortion",
+      "original_ce": 0.08673244714736938,
+      "reconstructed_ce": 0.08743199706077576,
+      "ce_change": 0.0006995499134063721,
+      "original_accuracy": 0.9765625,
+      "reconstructed_accuracy": 0.9765625,
+      "accuracy_change": 0.0,
+      "quality_gate_passed": true
+    },
+    "best_checkpoint": "results/bert_sst2/checkpoints/layer_05_attention_output_ln/best.pt",
+    "noop": {
+      "passed": true,
+      "layer": 5,
+      "noop_delta_margin": 0.0,
+      "repeatable": true,
+      "batched_noop_max_delta_margin": 0.0,
+      "other_latent_coordinates_preserved": true,
+      "residual_preserved": true,
+      "latent_semantics": "coordinates used by decoder; re-encoding edited y need not preserve coordinates"
+    }
+  },
+  {
+    "layer": 6,
+    "reused_checkpoint": false,
+    "quality": {
+      "layer": 6,
+      "tokens": 1781,
+      "samples": 128,
+      "reconstruction": {
+        "mse": 0.006118458695709705,
+        "variance_explained": 0.9948132383034101,
+        "total_centered_sum_squares": 1613507.125
+      },
+      "cls_reconstruction": {
+        "mse": 0.003028497099876404,
+        "variance_explained": 0.9743341265945169,
+        "total_centered_sum_squares": 11599.5810546875
+      },
+      "l0": 9674.81640625,
+      "alive_features": 49040,
+      "total_features": 49152,
+      "prediction_agreement": 1.0,
+      "error_policy": "reconstruction only; no error term restored, to measure SAE distortion",
+      "original_ce": 0.08673244714736938,
+      "reconstructed_ce": 0.08841370791196823,
+      "ce_change": 0.0016812607645988464,
+      "original_accuracy": 0.9765625,
+      "reconstructed_accuracy": 0.9765625,
+      "accuracy_change": 0.0,
+      "quality_gate_passed": true
+    },
+    "best_checkpoint": "results/bert_sst2/checkpoints/layer_06_attention_output_ln/best.pt",
+    "noop": {
+      "passed": true,
+      "layer": 6,
+      "noop_delta_margin": 0.0,
+      "repeatable": true,
+      "batched_noop_max_delta_margin": 0.0,
+      "other_latent_coordinates_preserved": true,
+      "residual_preserved": true,
+      "latent_semantics": "coordinates used by decoder; re-encoding edited y need not preserve coordinates"
+    }
+  },
+  {
+    "layer": 7,
+    "reused_checkpoint": false,
+    "quality": {
+      "layer": 7,
+      "tokens": 1781,
+      "samples": 128,
+      "reconstruction": {
+        "mse": 0.006576210260391235,
+        "variance_explained": 0.9938017800418802,
+        "total_centered_sum_squares": 1451222.0
+      },
+      "cls_reconstruction": {
+        "mse": 0.0033228180836886168,
+        "variance_explained": 0.9770367286158937,
+        "total_centered_sum_squares": 14224.728515625
+      },
+      "l0": 9676.8486328125,
+      "alive_features": 49046,
+      "total_features": 49152,
+      "prediction_agreement": 1.0,
+      "error_policy": "reconstruction only; no error term restored, to measure SAE distortion",
+      "original_ce": 0.08673244714736938,
+      "reconstructed_ce": 0.08599831908941269,
+      "ce_change": -0.0007341280579566956,
+      "original_accuracy": 0.9765625,
+      "reconstructed_accuracy": 0.9765625,
+      "accuracy_change": 0.0,
+      "quality_gate_passed": true
+    },
+    "best_checkpoint": "results/bert_sst2/checkpoints/layer_07_attention_output_ln/best.pt",
+    "noop": {
+      "passed": true,
+      "layer": 7,
+      "noop_delta_margin": 0.0,
+      "repeatable": true,
+      "batched_noop_max_delta_margin": 0.0,
+      "other_latent_coordinates_preserved": true,
+      "residual_preserved": true,
+      "latent_semantics": "coordinates used by decoder; re-encoding edited y need not preserve coordinates"
+    }
+  },
+  {
+    "layer": 8,
+    "reused_checkpoint": false,
+    "quality": {
+      "layer": 8,
+      "tokens": 1781,
+      "samples": 128,
+      "reconstruction": {
+        "mse": 0.00673877727240324,
+        "variance_explained": 0.992935392290277,
+        "total_centered_sum_squares": 1304722.625
+      },
+      "cls_reconstruction": {
+        "mse": 0.003878155490383506,
+        "variance_explained": 0.9807373298501886,
+        "total_centered_sum_squares": 19791.5546875
+      },
+      "l0": 9404.5888671875,
+      "alive_features": 48686,
+      "total_features": 49152,
+      "prediction_agreement": 1.0,
+      "error_policy": "reconstruction only; no error term restored, to measure SAE distortion",
+      "original_ce": 0.08673244714736938,
+      "reconstructed_ce": 0.08557526767253876,
+      "ce_change": -0.0011571794748306274,
+      "original_accuracy": 0.9765625,
+      "reconstructed_accuracy": 0.9765625,
+      "accuracy_change": 0.0,
+      "quality_gate_passed": true
+    },
+    "best_checkpoint": "results/bert_sst2/checkpoints/layer_08_attention_output_ln/best.pt",
+    "noop": {
+      "passed": true,
+      "layer": 8,
+      "noop_delta_margin": 0.0,
+      "repeatable": true,
+      "batched_noop_max_delta_margin": 0.0,
+      "other_latent_coordinates_preserved": true,
+      "residual_preserved": true,
+      "latent_semantics": "coordinates used by decoder; re-encoding edited y need not preserve coordinates"
+    }
+  },
+  {
+    "layer": 9,
+    "reused_checkpoint": false,
+    "quality": {
+      "layer": 9,
+      "tokens": 1781,
+      "samples": 128,
+      "reconstruction": {
+        "mse": 0.006030289456248283,
+        "variance_explained": 0.991002388197019,
+        "total_centered_sum_squares": 916718.625
+      },
+      "cls_reconstruction": {
+        "mse": 0.004106167238205671,
+        "variance_explained": 0.9861094231264655,
+        "total_centered_sum_squares": 29059.458984375
+      },
+      "l0": 9583.447265625,
+      "alive_features": 48446,
+      "total_features": 49152,
+      "prediction_agreement": 1.0,
+      "error_policy": "reconstruction only; no error term restored, to measure SAE distortion",
+      "original_ce": 0.08673244714736938,
+      "reconstructed_ce": 0.08762624859809875,
+      "ce_change": 0.0008938014507293701,
+      "original_accuracy": 0.9765625,
+      "reconstructed_accuracy": 0.9765625,
+      "accuracy_change": 0.0,
+      "quality_gate_passed": true
+    },
+    "best_checkpoint": "results/bert_sst2/checkpoints/layer_09_attention_output_ln/best.pt",
+    "noop": {
+      "passed": true,
+      "layer": 9,
+      "noop_delta_margin": 0.0,
+      "repeatable": true,
+      "batched_noop_max_delta_margin": 0.0,
+      "other_latent_coordinates_preserved": true,
+      "residual_preserved": true,
+      "latent_semantics": "coordinates used by decoder; re-encoding edited y need not preserve coordinates"
+    }
+  },
+  {
+    "layer": 10,
+    "reused_checkpoint": false,
+    "quality": {
+      "layer": 10,
+      "tokens": 1781,
+      "samples": 128,
+      "reconstruction": {
+        "mse": 0.006025685463100672,
+        "variance_explained": 0.9921215885248017,
+        "total_centered_sum_squares": 1046147.5
+      },
+      "cls_reconstruction": {
+        "mse": 0.004675958305597305,
+        "variance_explained": 0.9889981965309369,
+        "total_centered_sum_squares": 41780.9140625
+      },
+      "l0": 9159.03125,
+      "alive_features": 46367,
+      "total_features": 49152,
+      "prediction_agreement": 1.0,
+      "error_policy": "reconstruction only; no error term restored, to measure SAE distortion",
+      "original_ce": 0.08673244714736938,
+      "reconstructed_ce": 0.08583282679319382,
+      "ce_change": -0.0008996203541755676,
+      "original_accuracy": 0.9765625,
+      "reconstructed_accuracy": 0.9765625,
+      "accuracy_change": 0.0,
+      "quality_gate_passed": true
+    },
+    "best_checkpoint": "results/bert_sst2/checkpoints/layer_10_attention_output_ln/best.pt",
+    "noop": {
+      "passed": true,
+      "layer": 10,
+      "noop_delta_margin": 0.0,
+      "repeatable": true,
+      "batched_noop_max_delta_margin": 0.0,
+      "other_latent_coordinates_preserved": true,
+      "residual_preserved": true,
+      "latent_semantics": "coordinates used by decoder; re-encoding edited y need not preserve coordinates"
+    }
+  },
+  {
+    "layer": 11,
+    "reused_checkpoint": false,
+    "quality": {
+      "layer": 11,
+      "tokens": 1781,
+      "samples": 128,
+      "reconstruction": {
+        "mse": 0.005852823611348867,
+        "variance_explained": 0.9912844034668428,
+        "total_centered_sum_squares": 918530.25
+      },
+      "cls_reconstruction": {
+        "mse": 0.004746513906866312,
+        "variance_explained": 0.9914621522263674,
+        "total_centered_sum_squares": 54650.9296875
+      },
+      "l0": 8828.02734375,
+      "alive_features": 45752,
+      "total_features": 49152,
+      "prediction_agreement": 1.0,
+      "error_policy": "reconstruction only; no error term restored, to measure SAE distortion",
+      "original_ce": 0.08673244714736938,
+      "reconstructed_ce": 0.08623246848583221,
+      "ce_change": -0.0004999786615371704,
+      "original_accuracy": 0.9765625,
+      "reconstructed_accuracy": 0.9765625,
+      "accuracy_change": 0.0,
+      "quality_gate_passed": true
+    },
+    "best_checkpoint": "results/bert_sst2/checkpoints/layer_11_attention_output_ln/best.pt",
+    "noop": {
+      "passed": true,
+      "layer": 11,
+      "noop_delta_margin": 0.0,
+      "repeatable": true,
+      "batched_noop_max_delta_margin": 0.0,
+      "other_latent_coordinates_preserved": true,
+      "residual_preserved": true,
+      "latent_semantics": "coordinates used by decoder; re-encoding edited y need not preserve coordinates"
+    }
+  }
+]

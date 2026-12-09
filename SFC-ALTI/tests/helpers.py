@@ -7,7 +7,8 @@ from dictionary_learning.dictionary import AutoEncoder
 
 def fixture():
     torch.set_num_threads(2)
-    config=load_config()
+    # Synthetic software tests keep the model, inputs, and random SAEs on CPU.
+    config=load_config(overrides={"device": "cpu"})
     model,tokenizer,metadata=load_model(config)
     row=fixture_data(config)['validation'][0]
     batch=encode(tokenizer,row['text'],config,'cpu')

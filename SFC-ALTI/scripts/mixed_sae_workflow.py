@@ -28,8 +28,8 @@ from sfc_alti.io_utils import read_json,write_json,canonical_hash,bootstrap_ci
 from scripts.sae_state import sha256,execution_identity
 from sfc_alti.mixed_sae_data import NAME,DOMAINS,TRAIN_DOMAINS,prepare_partitions
 
-OUT=ROOT/'results'/NAME
-OLD=ROOT/'results/bert_sst2'
+OUT=ROOT/'results'/('bert' if str(NAME).startswith('bert_') else '.') / NAME
+OLD=ROOT/'results/bert/bert_sst2'
 HIST=OLD/'concept_ig/bert_sst2_layer11_cls_top32_369e1520d7d541dc'
 OLD_OFFICIAL=OLD/'official_protocol/first_1000_test/all'
 NOTEBOOK=ROOT/'notebooks/bert_sst2/07_BERT_Mixed_SAE_SFC_Concept_IG.ipynb'

@@ -1,0 +1,13 @@
+{
+  "server_connection": "authenticated_with_ed25519",
+  "migration": "complete",
+  "directories_moved": 8,
+  "files_moved": 46518,
+  "edited_files": 68,
+  "notebooks_preserved": 27,
+  "sae_checkpoint_paths_verified": 12,
+  "path_and_config_tests_passed": 17,
+  "tests_skipped": 1,
+  "experiments_started": false,
+  "backup": "/root/autodl-tmp/SFC-ALTI/exports/bert_layout_20261103_174351"
+}

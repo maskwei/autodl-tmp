@@ -5,6 +5,17 @@ Run inside the EXISTING SFC-ALTI integration project. Never trains anything.
 Full sparse candidate tensors are saved; readable graphs select top incoming
 edges per target plus all source error positions, then apply explicit thresholds.
 """
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import argparse
 import json
 import subprocess
@@ -24,7 +35,7 @@ def log(text):
 
 
 def read(path):
-    return json.loads(Path(path).read_text())
+    return _bert_paths().loads_result_json(Path(path).read_text())
 
 
 def coordinates(effects, selected, count, features):
@@ -105,7 +116,7 @@ def run(args):
     from sfc_alti.model_loader import load_model, encode
     from sfc_alti.train_sae import load_sae
     from sfc_alti.sae_hooks import capture
-    original=ROOT/'results/bert_sst2'
+    original=ROOT/'results/bert/bert_sst2'
     manifest=read(original/'manifest.json')
     cfg=manifest['config'].copy()
     cfg.update(device=args.device,sae_layers=[9,10,11])
@@ -127,7 +138,7 @@ def run(args):
     saemeta={}
     for l in [9,10,11]:
         q=next(x for x in quality if x['layer']==l)
-        checkpoint=ROOT/q['best_checkpoint']
+        checkpoint=_bert_paths().result_path(ROOT/q['best_checkpoint'])
         completion=read(checkpoint.parent/'complete.json') if (checkpoint.parent/'complete.json').exists() else read(checkpoint.parent/'metadata.json')
         assert completion['layer']==l and completion['best_checkpoint']==q['best_checkpoint']
         assert completion['checkpoint_sha256']==digest(checkpoint)
@@ -151,7 +162,7 @@ def run(args):
     if not out.is_absolute():out=ROOT/out
     out=out.resolve()
     if not out.is_relative_to(original/'hierarchical_circuit'):
-        raise ValueError('Output must be a fresh child of results/bert_sst2/hierarchical_circuit')
+        raise ValueError('Output must be a fresh child of results/bert/bert_sst2/hierarchical_circuit')
     if (out/'config.json').exists():
         assert read(out/'config.json')['identity']==key,'Incompatible cache; choose a fresh directory'
     else:
@@ -299,7 +310,7 @@ def run(args):
                 'edge_level_faithfulness':'not evaluated','unexplained_paths':'omitted candidates and layers 0-8 are not explained'})
             protected={str(p):digest(p) for p in reuse+upstream}
             assert all(protected[str(p)]==code_identity[str(p)] for p in reuse+upstream)
-            for m in saemeta.values():assert digest(ROOT/m['best_checkpoint'])==m['checkpoint_sha256']
+            for m in saemeta.values():assert digest(_bert_paths().result_path(ROOT/m['best_checkpoint']))==m['checkpoint_sha256']
             write_json(directory/'protected_integrity.json',{'passed':True,'source_hashes':protected,'sae_hashes_unchanged':True})
             hashes={str(p.relative_to(directory)):digest(p) for p in directory.iterdir() if p.is_file() and p.name!='complete.json'}
             write_json(directory/'complete.json',{'passed':True,'identity':key,'statistics':stats,'sha256':hashes})

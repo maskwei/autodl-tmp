@@ -1,0 +1,46 @@
+{
+  "deployment_id": "imdb_dataset_upload_20261110_220118",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "files": [
+    {
+      "path": "sfc_alti/dataset_profile.py",
+      "sha256": "57907bff3722f351781ab1a3d60364f75d9485a3578a9260de0a78bd4ce289c3",
+      "size": 9309
+    },
+    {
+      "path": "scripts/dataset_adapter.py",
+      "sha256": "398b2bfbe2f21fc553ab89b6916dddc20cfeef58db9ccf3975b13c2ab412f607",
+      "size": 14791
+    },
+    {
+      "path": "scripts/prepare_dataset_base.py",
+      "sha256": "b92bd532b6399d02705dca86f04a91d65dd5183c6860f775ca887ea4069a9188",
+      "size": 13619
+    },
+    {
+      "path": "scripts/official_alti_dataset.py",
+      "sha256": "bfa841efa40de3fcf367fe2fe572497e502499c20ff87a89e42694a73fece372",
+      "size": 10295
+    },
+    {
+      "path": "scripts/run_dataset_eval.py",
+      "sha256": "eec43bbb42eb506376e42fc0429f17ff500276529f82aafdf51cb2506a85e099",
+      "size": 28567
+    },
+    {
+      "path": "scripts/dataset_full_pipeline.py",
+      "sha256": "8e985068472eda33801a7333da2e6ed32cd93777486aab2c75bda995d4f16293",
+      "size": 20757
+    },
+    {
+      "path": "tests/test_dataset_profile.py",
+      "sha256": "3405de43b91d2518af17b8b2bebb4a7f9ffc302c4507e1c4e50a6bb269db9309",
+      "size": 7296
+    },
+    {
+      "path": "notebooks/bert_imdb/24_BERT_IMDB_Full_Pipeline.ipynb",
+      "sha256": "8837bed8411eae91913aaf443b88bda57a11f61a075ca153b29494459ec17336",
+      "size": 35234
+    }
+  ]
+}

@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 def main():
     p=argparse.ArgumentParser();p.add_argument("--experiment",default="bert_sst2");args=p.parse_args()
     if Path(args.experiment).name!=args.experiment:raise ValueError("Use a fixed experiment name")
-    run=ROOT/"results"/args.experiment
+    run=ROOT/"results"/('bert' if str(args.experiment).startswith('bert_') else '.') / args.experiment
     rows=[]
     for path in sorted((run/"checkpoints").glob("layer_*")):
         marker=path/"complete.json";status=path/"resume_status.json"

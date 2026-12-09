@@ -1,0 +1,364 @@
+{
+  "remote_root": "/root/autodl-tmp/SFC-ALTI",
+  "stage": "/root/autodl-tmp/deployment-records/concept_v2_download_20261103_192148",
+  "eval_complete_files": 50,
+  "failure_files": [],
+  "missing": [],
+  "latest_test_log": "logs/notebook_commands/unittest_concept_circuit.log",
+  "files": [
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_dev_v2/report.md",
+      "size": 8656,
+      "sha256": "6e58f9b266cac9ce37469662434e1acf9c4f42fd59cc9f8aec8e7f9f38bb9974",
+      "mtime_unix": 1793694893.9279544
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_dev_v2/summary.json",
+      "size": 27985,
+      "sha256": "82ef0c2d0699acaa829631289fe52035c9b971cf5c94e62f3a3aac0df933e6ff",
+      "mtime_unix": 1793694890.8401089
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_dev_v2/frozen_config.json",
+      "size": 745,
+      "sha256": "0c93d84b150329546db84bba91926228f61d6f69f3b352917fc114b0575a175f",
+      "mtime_unix": 1793694890.8401089
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_dev_v2/status.json",
+      "size": 95,
+      "sha256": "0acf3534cddb531fc0c17cf3e62b6bb9c232555ade80077b42044f1fb5d1f3aa",
+      "mtime_unix": 1793694893.9279544
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/report.md",
+      "size": 7594,
+      "sha256": "29c32622eca9ce28283909c5de334068325c7ac8bfef86ffcad582cc3741c85e",
+      "mtime_unix": 1793697640.9782875
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/summary.json",
+      "size": 28379,
+      "sha256": "2e75093a474cc821fa62b271c4f46cad3f6b0b9b53a4689f061ba0aa395440ed",
+      "mtime_unix": 1793697638.3023963
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/status.json",
+      "size": 95,
+      "sha256": "ded3ee07d22b763fde5a37e2b0ba3d953a9fc5bb88a65e8e6042986a815076d1",
+      "mtime_unix": 1793697640.9782875
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/target_coverage/s00.json",
+      "size": 21369,
+      "sha256": "6ad279a34d684e1759da9e662690fccc73ab9073c29c08bc1ec0d7c13b95e086",
+      "mtime_unix": 1793694975.1759033
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s00.complete.json",
+      "size": 38002,
+      "sha256": "99d9e04ee0e3fb5347ce282d79742bf5c6954a3d343ea2fd19414210e63ce36b",
+      "mtime_unix": 1793695016.1458697
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s01.complete.json",
+      "size": 36252,
+      "sha256": "1c95010992de7b0a2199aa5933646f66680d358ed9fb01235c85df0f32b6f08f",
+      "mtime_unix": 1793695062.2115896
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s02.complete.json",
+      "size": 37344,
+      "sha256": "8ec48291fa97b256d433638466593903c0c37c16dee93c95e4b0366e366cccff",
+      "mtime_unix": 1793695116.992886
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s03.complete.json",
+      "size": 38013,
+      "sha256": "f55c8c1ba0b4fc3c6ddbacb546e6e7dd84ea5977c126b296159cce589943e925",
+      "mtime_unix": 1793695162.9666235
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s04.complete.json",
+      "size": 38336,
+      "sha256": "6a399169724f1f33879d4e51dea4b2a46b6762ca6345bbd7f1d43955d9ff0a44",
+      "mtime_unix": 1793695214.3720999
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s05.complete.json",
+      "size": 37126,
+      "sha256": "21b0c3b82cc89bc805468d5e3680e9707d6460b3a5ee4bc13169852aced463e4",
+      "mtime_unix": 1793695300.2918944
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s06.complete.json",
+      "size": 37405,
+      "sha256": "7b533ed9ff671b4f24b88cce414a0bed290f609fe0494a8798a95d732990774d",
+      "mtime_unix": 1793695359.1970196
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s07.complete.json",
+      "size": 35322,
+      "sha256": "58f52f504aba715c055f6ed3c870a75f568864a688c6d62a56eb0d3197a2d00d",
+      "mtime_unix": 1793695446.1927838
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s08.complete.json",
+      "size": 36493,
+      "sha256": "faf591e05fe36f91b1b384a2f36670f6f3e91388d3bfa797e82a62e949726c60",
+      "mtime_unix": 1793695510.6496525
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s09.complete.json",
+      "size": 37654,
+      "sha256": "1ad1239de8e42a051db079a2924817b02c960b0f777d021e2704f2206f1ea557",
+      "mtime_unix": 1793695573.3226128
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s10.complete.json",
+      "size": 36168,
+      "sha256": "28c6efe40ddfbeadf542e222a53437ca20a3a2ee671a7836a32f54814768c8c1",
+      "mtime_unix": 1793695606.3530123
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s11.complete.json",
+      "size": 35351,
+      "sha256": "e6af5efb28051f8228b717bef962f3b49e33fb4533888cca38b6eac82a8a009a",
+      "mtime_unix": 1793695653.6627223
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s12.complete.json",
+      "size": 36520,
+      "sha256": "cf9f01748b6bb0a982f688ed54155ec33a046104ec1a0cd16894e57cf73c5ce7",
+      "mtime_unix": 1793695689.7409773
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s13.complete.json",
+      "size": 37370,
+      "sha256": "d68364b5936bff48a9ec55efe8b5ec55126e6f93d0f1fdc403ff69371986da41",
+      "mtime_unix": 1793695747.2261992
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s14.complete.json",
+      "size": 37338,
+      "sha256": "b9dec523a923f0d552cacfcd0aa68e460f5b75987bdde1437d081b052764dc1a",
+      "mtime_unix": 1793695811.249839
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s15.complete.json",
+      "size": 36421,
+      "sha256": "59b208b66e2af3e14f14c3871464b7339cd7aaaa180c001e8417d67cc295c10c",
+      "mtime_unix": 1793695844.073848
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s16.complete.json",
+      "size": 38068,
+      "sha256": "6333093a1dd4835e317e33a8bafb6c4de035970ac8e972029137fa4b402c44c0",
+      "mtime_unix": 1793695879.9617593
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s17.complete.json",
+      "size": 37815,
+      "sha256": "424f2cc03ad82180208803746c31938131de3cda3eabc199c517243af9bd0f8f",
+      "mtime_unix": 1793695971.6851127
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s18.complete.json",
+      "size": 38075,
+      "sha256": "db78d6fba879b3d9a3009a6fa8416924bee5e99dc0deb66b3556e6ef662b129e",
+      "mtime_unix": 1793696013.8006346
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s19.complete.json",
+      "size": 35338,
+      "sha256": "f44e9c28382da3f70158876548e4a7ed4c9b4135f1085a2ffa2135fe2a3504ed",
+      "mtime_unix": 1793696067.5518777
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s20.complete.json",
+      "size": 37763,
+      "sha256": "583bc7b866f7e7409193354a4614be318e8a237b68cc3b262ad18e926641307f",
+      "mtime_unix": 1793696114.407096
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s21.complete.json",
+      "size": 37696,
+      "sha256": "82fb6f8eb97643de5dbeb17a01fa4a17a1b11211e799dd268a54be740f9cf868",
+      "mtime_unix": 1793696165.0021358
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s22.complete.json",
+      "size": 37593,
+      "sha256": "4d86c8250bb5e992503285860136b8efc2dc50f0f1a342f83dd77570916a1b27",
+      "mtime_unix": 1793696250.8442626
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s23.complete.json",
+      "size": 37674,
+      "sha256": "fe6fce84049ec2b116bd38d2f14716561fb665ce6012699d7c10f14ddd28fd1b",
+      "mtime_unix": 1793696301.2310364
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s24.complete.json",
+      "size": 37360,
+      "sha256": "77f2f2e9c0637e77c17a03d37f12ac9c129989423c4ee74ca8b9366e344b77e2",
+      "mtime_unix": 1793696342.3539739
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s25.complete.json",
+      "size": 37522,
+      "sha256": "706f50500591bdbc15cf6eed192247cada73be31dccede6e6ab0efc8d2779ba1",
+      "mtime_unix": 1793696381.9409027
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s26.complete.json",
+      "size": 37654,
+      "sha256": "83730b5ba61aa8e4feff099d6bbffee49fee7fd391cf8cb46b1ea0e42cfb0ebc",
+      "mtime_unix": 1793696440.4994814
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s27.complete.json",
+      "size": 35964,
+      "sha256": "160849e50c05e94efbeebb0460a1413380e5ba44999655669fd03fe3b3a737d5",
+      "mtime_unix": 1793696492.6720018
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s28.complete.json",
+      "size": 37117,
+      "sha256": "a0be74c7028c7aa0d6708e26e60639147eafce024fc7a081736dfc8695586cd8",
+      "mtime_unix": 1793696534.851781
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s29.complete.json",
+      "size": 37469,
+      "sha256": "f6f0ad3fe694a50f382c10df5c1f3b9f40fe077a2cb1c6e949945e5d281a6563",
+      "mtime_unix": 1793696600.4217353
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s30.complete.json",
+      "size": 37164,
+      "sha256": "d6081de0ebf2454c91a6ab1af224d31ee3a00d169f3c14c5e5cd623d69357239",
+      "mtime_unix": 1793696639.8604364
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s31.complete.json",
+      "size": 36966,
+      "sha256": "2741bec5b7dbe0d3d2c56b5fc82ff13938a527992a1c0b5a25d857df1f3d7333",
+      "mtime_unix": 1793696723.3056045
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s32.complete.json",
+      "size": 36521,
+      "sha256": "d9ca64415e3692964c07bebd345553534e7950da20594af5ff1cbe340c43999d",
+      "mtime_unix": 1793696797.563
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s33.complete.json",
+      "size": 37591,
+      "sha256": "14f42f54fd8480e1b2c16c51a7af709b0b22d164172218dc6d2e7ff77f09c122",
+      "mtime_unix": 1793696856.8168721
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s34.complete.json",
+      "size": 36570,
+      "sha256": "9b694352782513f20de7462b93617ee8a22b3413da6863b160a7d92d0e9e8a87",
+      "mtime_unix": 1793696892.6235673
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s35.complete.json",
+      "size": 36828,
+      "sha256": "42be782ac59aace604c5377724b1f149e7ca63edafa21d1751a9acd4a9689b39",
+      "mtime_unix": 1793696948.7534957
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s36.complete.json",
+      "size": 36267,
+      "sha256": "d860b76c1df3e3dd96786e169ae46ff3b92d87a7fa3379ebc642ce27ea7b4e69",
+      "mtime_unix": 1793697008.7992473
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s37.complete.json",
+      "size": 37553,
+      "sha256": "c933d5660f2fdf44c5e23e49b96b9804a5b3f45d7d05be90987fdfffda053a6b",
+      "mtime_unix": 1793697053.3895586
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s38.complete.json",
+      "size": 37048,
+      "sha256": "cc69355fb33aa70b40e41a3f56d17fadb946d79547de49947a63e37466960058",
+      "mtime_unix": 1793697092.860051
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s39.complete.json",
+      "size": 36311,
+      "sha256": "99bec87ac8ecc8db468b2b12061a3974e506cacaa2c503cb236694ca5c3a277a",
+      "mtime_unix": 1793697157.869545
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s40.complete.json",
+      "size": 37776,
+      "sha256": "ebb440ab6f1f86dbd9e4034923d9de88fbafb9af31e84df08de306f3ac08a6a7",
+      "mtime_unix": 1793697197.7279954
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s41.complete.json",
+      "size": 37137,
+      "sha256": "c76cfc24c58f581e73b7ca1d7a2afec5f8339c6d4167c11993bf49bdc17d8164",
+      "mtime_unix": 1793697238.882386
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s42.complete.json",
+      "size": 37399,
+      "sha256": "a084b95a665b4269705f782fe6313c7fbe2528a3d8f741d973438030ddaa2dd7",
+      "mtime_unix": 1793697270.6851363
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s43.complete.json",
+      "size": 36608,
+      "sha256": "1deab1a14c98a20322e1d3c47ba6245f73b25f0d02549bd3550a748b4ca856d4",
+      "mtime_unix": 1793697301.9399033
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s44.complete.json",
+      "size": 35671,
+      "sha256": "85c58690ddb5aa130b027dfc89f392d4c52f435a1909478de420dd864168b62d",
+      "mtime_unix": 1793697334.2506237
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s45.complete.json",
+      "size": 37177,
+      "sha256": "eadea8f841214256cb636db7cee3da8b015564812a8b42597d186d02998fce34",
+      "mtime_unix": 1793697393.476267
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s46.complete.json",
+      "size": 37670,
+      "sha256": "03d87d08f4503a90d905f2f8c2706413be4aef522d2ee445a40e0b5870f70089",
+      "mtime_unix": 1793697461.2215548
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s47.complete.json",
+      "size": 37590,
+      "sha256": "a27441ef3157653ccfcdbb36fb53ba56475bc18ed358f4cf4607e406db1c4f55",
+      "mtime_unix": 1793697512.8874755
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s48.complete.json",
+      "size": 36621,
+      "sha256": "64513b27c15619b006b9f2dd99828a419278efc39aa0af47a140783697832857",
+      "mtime_unix": 1793697563.1334457
+    },
+    {
+      "path": "results/circuit/bert_sst2/concept_specific_circuit/concept_eval_v2/faithfulness/s49.complete.json",
+      "size": 37078,
+      "sha256": "4815bd9f9d64993b74dfd951b5ca68ffb98de503d06e31edbaf7c4e702e4860f",
+      "mtime_unix": 1793697637.3624346
+    },
+    {
+      "path": "logs/notebook_commands/unittest_concept_circuit.log",
+      "size": 2007,
+      "sha256": "ba8967249d8ffcb9fa8ffb23415fe99f7d073dddd7d5f6cc37b85497c1362b57",
+      "mtime_unix": 1793274255.7096167
+    }
+  ]
+}

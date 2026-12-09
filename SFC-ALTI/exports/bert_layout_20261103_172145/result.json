@@ -1,0 +1,43 @@
+{
+  "moved": [
+    {
+      "source": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert_imdb_final_comp_suff_archive_20261027",
+      "destination": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert\\bert_imdb_final_comp_suff_archive_20261027",
+      "files": 1
+    },
+    {
+      "source": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert_imdb_only_first1000_max512_four_methods_20261029_v1",
+      "destination": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert\\bert_imdb_only_first1000_max512_four_methods_20261029_v1",
+      "files": 4
+    },
+    {
+      "source": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert_imdb_only_post_sae_20261025_v2",
+      "destination": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert\\bert_imdb_only_post_sae_20261025_v2",
+      "files": 6
+    },
+    {
+      "source": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert_imdb_only_sst2_protocol_20261025_v1",
+      "destination": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert\\bert_imdb_only_sst2_protocol_20261025_v1",
+      "files": 2
+    },
+    {
+      "source": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert_sst2",
+      "destination": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert\\bert_sst2",
+      "files": 1
+    },
+    {
+      "source": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert_sst2_mixed_sst2_imdb_yelp",
+      "destination": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert\\bert_sst2_mixed_sst2_imdb_yelp",
+      "files": 1
+    },
+    {
+      "source": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert_sst2_mixed_sst2_imdb_yelp_wikitext2",
+      "destination": "F:\\Code\\autodl-tmp\\SFC-ALTI\\results\\bert\\bert_sst2_mixed_sst2_imdb_yelp_wikitext2",
+      "files": 1
+    }
+  ],
+  "edited_files": 53,
+  "backup": "F:\\Code\\autodl-tmp\\SFC-ALTI\\exports\\bert_layout_20261103_172145",
+  "inventory_verified": true,
+  "experiments_started": false
+}

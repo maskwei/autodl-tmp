@@ -1,0 +1,12 @@
+{
+  "files": [
+    "sfc_alti/deletion_split.py",
+    "scripts/run_deletion_split.py",
+    "tests/test_deletion_split.py",
+    "notebooks/bert_sst2_circuit/28_BERT_Deletion_Split.ipynb"
+  ],
+  "server": "autodl-cqa1-079",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "verified_at_utc": "2026-11-28T13:16:00.4196276Z",
+  "backup_created": false
+}

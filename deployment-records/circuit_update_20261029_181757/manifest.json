@@ -1,0 +1,11 @@
+{
+  "deployment_id": "circuit_update_20261029_181757",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "files": [
+    {
+      "path": "tests/test_concept_circuit.py",
+      "sha256": "e73cf7e61e77c90c763daec869c845b07e908f08e685d67640d4f7ee0bd2c6d0",
+      "size": 6302
+    }
+  ]
+}

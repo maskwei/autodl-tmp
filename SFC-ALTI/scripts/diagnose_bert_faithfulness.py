@@ -3,6 +3,17 @@
 
 No training, discovery, final-test rerun, or modification of existing results.
 """
+
+def _bert_paths():
+    """Load the shared relocation helper without requiring a package install."""
+    import importlib
+    import sys
+    from pathlib import Path
+    project = next(p for p in Path(__file__).resolve().parents if (p / 'sfc_alti').is_dir())
+    if str(project) not in sys.path:
+        sys.path.insert(0, str(project))
+    return importlib.import_module('sfc_alti.result_paths')
+
 import argparse
 import ast
 import csv
@@ -17,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
-RUN = ROOT / "results/bert_sst2"
+RUN = ROOT / "results/bert/bert_sst2"
 
 
 def say(message):
@@ -49,10 +60,10 @@ def audit_existing(output, old, official, bridge_module, write_json):
     from bert_figure3_validation import aggregate
     all_rows, audits = [], []
     for summary in sorted((RUN / "figure3_validation").glob("*/summary.json")):
-        saved = json.loads(summary.read_text())
+        saved = _bert_paths().loads_result_json(summary.read_text())
         if not saved.get("rows"):
             continue
-        identity = json.loads((summary.parent / "identity.json").read_text())
+        identity = _bert_paths().loads_result_json((summary.parent / "identity.json").read_text())
         cache, differences = {}, []
         failures = []
         for row in saved["rows"]:
@@ -61,10 +72,10 @@ def audit_existing(output, old, official, bridge_module, write_json):
             if case not in cache:
                 records = []
                 for batch in sorted((summary.parent / "cases" / case).glob("batch_*.json")):
-                    records.extend(json.loads(batch.read_text()))
+                    records.extend(_bert_paths().loads_result_json(batch.read_text()))
                 baseline = []
                 for batch in sorted((summary.parent / "cases" / f"baseline_start_{row['start_layer']:02d}").glob("batch_*.json")):
-                    baseline.extend(json.loads(batch.read_text()))
+                    baseline.extend(_bert_paths().loads_result_json(batch.read_text()))
                 base = {r["sample_id"]: r for r in baseline}
                 if len(records) != len(identity["evaluation_ids"]) or [r["sample_id"] for r in records] != identity["evaluation_ids"]:
                     failures.append(case + ": sample identity/order mismatch")
@@ -95,7 +106,7 @@ def audit_existing(output, old, official, bridge_module, write_json):
             failures=failures, current_sources_match_recorded=source_checks,
             model=identity["model"], sae_hashes=identity["sae_hashes"], reference_ids=identity["reference_ids"],
             samples=len(identity["evaluation_ids"]),
-            reference_cache=json.loads((summary.parent / "reference_info.json").read_text())["cache"]))
+            reference_cache=_bert_paths().loads_result_json((summary.parent / "reference_info.json").read_text())["cache"]))
     dump_csv(output / "stage1_all_existing_values.csv", all_rows)
     write_json(output / "stage1_audit.json", audits)
     say("STAGE1 " + json.dumps(dict(rows=len(all_rows), audits=[{k:v for k,v in a.items() if k in ['experiment','rows','conditions','maximum_recomputed_numeric_difference','failures']} for a in audits])))
@@ -174,9 +185,9 @@ def gpu_diagnosis(output, figure, options, bridge_module, official, cfg, manifes
     from sfc_alti.sae_hooks import margin, capture, attention_module, output_hook
     from full_workflow_notebook import first_field
     from bert_figure3_validation import aggregate, roles_for
-    parts=json.loads((RUN / "data_partitions.json").read_text())
-    old_identity=json.loads((figure / "identity.json").read_text())
-    ref_info=json.loads((figure / "reference_info.json").read_text())
+    parts=_bert_paths().loads_result_json((RUN / "data_partitions.json").read_text())
+    old_identity=_bert_paths().loads_result_json((figure / "identity.json").read_text())
+    ref_info=_bert_paths().loads_result_json((figure / "reference_info.json").read_text())
     model,tokenizer,metadata=load_model(cfg)
     assert metadata["model_fingerprint"] == old_identity["model"] == manifest["model"]["model_fingerprint"]
     reference_ids=set(old_identity["reference_ids"])
@@ -192,7 +203,7 @@ def gpu_diagnosis(output, figure, options, bridge_module, official, cfg, manifes
         source="first eligible unused tail of existing training-side validation partition",reference_overlap=0,
         original_final_test_overlap=0,discovery_overlap=0,causal_selection_overlap=0,labels_used=False,model=metadata,
         reference_cache=ref_info["cache"],original_reference_ids=old_identity["reference_ids"]))
-    completions={l:json.loads((RUN/"checkpoints"/f"layer_{l:02d}_{cfg['sae_hook']}"/"complete.json").read_text()) for l in range(12)}
+    completions={l:_bert_paths().loads_result_json((RUN/"checkpoints"/f"layer_{l:02d}_{cfg['sae_hook']}"/"complete.json").read_text()) for l in range(12)}
     assert all(c["checkpoint_sha256"]==old_identity["sae_hashes"][str(l)] for l,c in completions.items())
     saes={l:load_sae(c,metadata,cfg["device"]) for l,c in completions.items()}
     sets=first_field(RUN/"causal_selection.json","feature_sets")
@@ -400,7 +411,7 @@ def main():
     setup_environment()
     import bert_figure3_validation as existing
     from sfc_alti.io_utils import write_json, file_lock
-    manifest=json.loads((RUN/"manifest.json").read_text())
+    manifest=_bert_paths().loads_result_json((RUN/"manifest.json").read_text())
     cfg=dict(manifest["config"]);cfg["activation_floor"]=float(cfg["activation_floor"])
     cfg["revision"]=manifest["model"]["resolved_revision"]
     figure=RUN/"figure3_validation"/options.figure
@@ -412,7 +423,7 @@ def main():
     with file_lock(output/"diagnosis.lock"):
         protected_path=output/"protected_before.json"
         if not protected_path.exists(): write_json(protected_path,protection(figure,existing.digest))
-        protected=json.loads(protected_path.read_text())
+        protected=_bert_paths().loads_result_json(protected_path.read_text())
         official=existing.official_functions(Path(cfg["sfc_root"]))
         write_json(output/f"execution_{options.phase}.json",dict(options=vars(options),
             diagnostic_script_sha256=existing.digest(Path(__file__)),existing_bridge_sha256=existing.digest(Path(existing.__file__))))

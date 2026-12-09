@@ -1,0 +1,12 @@
+{
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "verified_at_utc": "2026-11-28T13:54:17.6056840Z",
+  "files": [
+    "sfc_alti/attention_edge.py",
+    "scripts/run_attention_edge.py",
+    "tests/test_attention_edge.py",
+    "notebooks/bert_sst2_circuit/29_BERT_Attention_Edge.ipynb"
+  ],
+  "server": "autodl-cqa1-079",
+  "backup_created": false
+}

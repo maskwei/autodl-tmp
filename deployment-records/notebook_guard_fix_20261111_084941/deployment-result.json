@@ -1,0 +1,8 @@
+{
+  "path": "/root/autodl-tmp/SFC-ALTI/tests/test_dataset_profile.py",
+  "sha256": "d704f75c4f51f34f134aeeb60109d1c45d55a25b47e4bf3c55f0b6f7f686e564",
+  "verified": true,
+  "backup": "/root/autodl-tmp/SFC-ALTI/exports/notebook_guard_fix_20261111_084941/before/tests/test_dataset_profile.py",
+  "unit_test_exit": 0,
+  "unit_test_log": "/root/autodl-tmp/SFC-ALTI/results/bert_topk/bert_imdb/_notebook_logs/notebook_guard_fix_20261111_084941.log"
+}

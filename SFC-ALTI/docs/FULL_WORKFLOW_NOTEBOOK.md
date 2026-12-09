@@ -53,7 +53,7 @@ SFC阶段是节点级特征筛选，没有声称已验证完整跨层边电路�
 Comp高更好，Suff低更好。所有方法重新计算同批test；不混入旧200条内部validation/GLUE validation结果。完整1000条六方法任务仍在运行时，表格明确显示未完成，不填入旧数值。
 
 输出目录：
-/root/autodl-tmp/SFC-ALTI/results/bert_sst2/official_protocol/first_1000_test/all/
+/root/autodl-tmp/SFC-ALTI/results/bert/bert_sst2/official_protocol/first_1000_test/all/
 
 - console.log：后台实时日志
 - attributions/：逐样本Token分数；node_effects.json.gz为无损干预明细

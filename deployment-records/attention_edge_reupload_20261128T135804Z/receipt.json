@@ -1,0 +1,10 @@
+{
+  "server": "autodl-cqa1-079",
+  "backup_created": false,
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "files": [
+    "sfc_alti/attention_edge.py",
+    "scripts/run_attention_edge.py"
+  ],
+  "verified_at_utc": "2026-11-28T13:58:27.4312802Z"
+}

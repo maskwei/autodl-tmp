@@ -1,0 +1,61 @@
+{
+  "deployment_id": "recent_code_upload_20261105_214721",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "files": [
+    {
+      "path": "scripts/run_adaptive_circuit.py",
+      "sha256": "66647add1f180e066202a92634750624d520930f732180a4d191f9d2e0841089",
+      "size": 48258,
+      "expected_remote_sha256": null
+    },
+    {
+      "path": "scripts/run_circuit_graph.py",
+      "sha256": "63b6e1067058e7fec3bb7dfef00734aae738f36c5080f82217d5ed4e3617bc85",
+      "size": 43896,
+      "expected_remote_sha256": null
+    },
+    {
+      "path": "sfc_alti/adaptive_circuit.py",
+      "sha256": "9d5d7bb782c24a47f47b947adc191e151ef6b9b1634ec807b37ae17cf6d70322",
+      "size": 61157,
+      "expected_remote_sha256": null
+    },
+    {
+      "path": "sfc_alti/attribution_graph.py",
+      "sha256": "9ac7aeb6576060693ba03c5f681fa7d6a774ee6fdd27aa4569cdc6f3be4ed790",
+      "size": 53289,
+      "expected_remote_sha256": null
+    },
+    {
+      "path": "tests/test_adaptive_circuit.py",
+      "sha256": "24d550c70830d23d01852d8dd3e0c9c5359e935e6a6ec8134a355816a2ea26ef",
+      "size": 19139,
+      "expected_remote_sha256": null
+    },
+    {
+      "path": "tests/test_attribution_graph.py",
+      "sha256": "97f8aea3e9cf156e9f7cbf394f9025cb604661f8c80f3ff4b848bda6900774ba",
+      "size": 9496,
+      "expected_remote_sha256": null
+    },
+    {
+      "path": "notebooks/bert_sst2_circuit/21_BERT_Concept_Attribution_Graph.ipynb",
+      "sha256": "dc32c98e53ae2a40059b21aea369b82790d3349abc8d74bdeb0a43a0b4879165",
+      "size": 18950,
+      "expected_remote_sha256": null
+    },
+    {
+      "path": "notebooks/bert_sst2_circuit/22_BERT_Module_Adaptive_Circuit.ipynb",
+      "sha256": "748ed544ce85f7cc1edade1c72ee9f2003977b655b482e7738ce878ccba11973",
+      "size": 19090,
+      "expected_remote_sha256": null
+    }
+  ],
+  "scope": "local changes on 2026-11-04 and 2026-11-05",
+  "already_equal": [
+    "sfc_alti/topk_sae.py"
+  ],
+  "preserved_remote_superset": [
+    "tests/test_topk_sae.py"
+  ]
+}
