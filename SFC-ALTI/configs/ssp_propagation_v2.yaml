@@ -1,0 +1,133 @@
+# Sparse Shapley Propagation (SSP) Phase 2 — Two-Layer Propagation (SSP-2: L10 -> L11 -> Output)
+# Independent configuration; preserves all Phase 1 (v1) configs and results untouched.
+
+experiment_family: ssp_propagation_v2
+schema_version: "2.1"
+algorithm_version: "ssp2_scalarized_v1"
+
+model:
+  sae_run_base: results/bert/bert_sst2
+  sae_set: topk_k64_x16
+  sae_sets:
+    k64: topk_k64_x16
+  sae_hook: attention_output_ln
+  source_layer: 10
+  intermediate_layer: 11
+  expected_num_layers: 12
+  expected_hidden_size: 768
+  dict_size: 12288
+  k: 64
+  dtype: float32
+  eval_mode: true
+  use_cls_query_opt: false
+
+reference:
+  strategy: mask
+  preserve_special_tokens: true
+  preserve_attention_mask: true
+  preserve_token_type_ids: true
+  fix_target_class_to_original_prediction: true
+  target_type: fixed_class_logit_margin
+
+data:
+  dataset: sst2
+  split: validation
+  max_length: 200
+  length_policy: skip
+  seed: 42
+  smoke_sample_count: 1
+  pilot_sample_count: 8
+  splits:
+    sanity:
+      role: validation
+      num_rows: 10
+    dev:
+      role: validation
+      num_rows: 128
+  # Frozen Phase 1 8-sample manifest (strictly verified on P2/P3 HF runs)
+  phase1_frozen_manifest: results/ssp_feasibility_v1/research/ssp_v1_s0s1_k64_r3/sample_ids.json
+
+methods:
+  top_layer:
+    - A_Dense_Full
+    - A_SAE_Full
+  direct:
+    - B1_Dense_Full
+    - B1_SAE_Full
+  propagated:
+    - B2_Dense_Full
+    - B2_SAE_Full
+  diagnostics:
+    - B2_Identity_Dense
+    - B2_Identity_SAE
+  optional_ablations:
+    - B2_Dense_to_SAE
+
+shapley:
+  M_A: 64
+  M_inner: 32
+  smoke_M_A: 16
+  smoke_M_inner: 4
+  M_grid: [16, 32, 64]
+  seed_A: 1043
+  seed_inner: 42
+  seed_grid: [42, 43, 44]
+  stability_modes:
+    mode_A_fixed_top:
+      seed_A: 1043
+      seed_inner_grid: [42, 43, 44]
+    mode_B_fixed_inner:
+      seed_inner: 42
+      seed_A_grid: [1043, 1044, 1045]
+    mode_C_independent_pairs:
+      - [1043, 42]
+      - [1044, 43]
+      - [1045, 44]
+  antithetic: false
+  exact_max_players: 12
+  exact_calibration_M_grid: [4, 8, 16, 32, 64]
+  exact_calibration_seeds: [42, 43, 44]
+  exact_small_game_n: 10
+  near_zero_denominator_threshold: 1.0e-5
+  dummy_player_tol: 1.0e-6
+  zero_delta_approx_threshold: null  # null => exact != 0 only (default strictly lossless)
+
+interventions:
+  seed: 1042
+  max_subsets_per_sample: 32
+  max_singletons: 8
+  joint_target_ratios: [0.10, 0.25, 0.50]
+
+runtime:
+  device: auto
+  strict_fp32: true
+  deterministic_algorithms: true
+  disable_tf32: true
+  batch_size: 128
+  oom_fallback_batch_sizes: [128, 64, 32, 16, 8, 4, 2, 1]
+  timeout_per_method_sample_sec: 60.0
+  budget_mode: post_hoc_cold_classification  # or "hard_cold_budget"
+  first_perm_hard_abort_multiplier: 3.0
+  global_budget_gpu_hours: 2.0
+  warmup_batches: 3
+  balance_method_order: true
+  collect_full_diagnostics: true
+  results_root: results/ssp_propagation_v2
+
+tolerances:
+  synthetic_fp64_atol: 1.0e-8
+  synthetic_fp64_rtol: 1.0e-8
+  real_fp32_atol: 1.0e-4
+  real_fp32_rtol: 1.0e-4
+
+statistics:
+  bootstrap_repetitions: 20000
+  bootstrap_seed: 42
+  relative_l1_eps: 1.0e-8
+  topk_overlap_k: 10
+
+decision:
+  h1_min_speedup: 2.0
+  h1_max_stability_gap: 0.05
+  delta_effect_ratio: 0.05
+  h4_max_unassigned_abs_share_median: 0.01

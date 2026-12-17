@@ -1,0 +1,10 @@
+{
+  "state": "complete",
+  "pid": 2082,
+  "notebook": "/root/autodl-tmp/SFC-ALTI/notebooks/bert_sst2_circuit/37_BERT_Bilinear_Shapley_Orth.ipynb",
+  "output": "/root/autodl-tmp/SFC-ALTI/notebooks/bert_sst2_circuit/37_BERT_Bilinear_Shapley_Orth.executed.ipynb",
+  "updated": "2026-12-09 18:05:16",
+  "executed_code_cells": 4,
+  "code_cells": 4,
+  "elapsed_s": 1028.1
+}

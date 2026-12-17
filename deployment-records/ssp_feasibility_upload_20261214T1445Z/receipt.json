@@ -1,0 +1,18 @@
+{
+  "server": "autodl-cqa1-116",
+  "host": "connect.cqa1.seetacloud.com:28891",
+  "container": "autodl-container-54ed41a6ad-af2584a0",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "files": [
+    "configs/ssp_feasibility_v1.yaml",
+    "sfc_alti/ssp_feasibility/ (9 个 .py)",
+    "scripts/run_ssp_feasibility.py",
+    "tests/test_ssp_feasibility.py",
+    "notebooks/bert_sst2_circuit/39_BERT_SSP_Feasibility.ipynb",
+    "docs/SSP_FEASIBILITY_README.md"
+  ],
+  "counts": {"files": 14, "bytes": 430297},
+  "aggregate_sha256": "c64b83467f1a1c0066c32c599121b80f217283dc5a124eb4aea1454e04adab89",
+  "note": "远端原本全部不存在；排除 __pycache__；docs 可选文件一并上传",
+  "verified_at_utc": "2026-12-14T06:46:00Z"
+}

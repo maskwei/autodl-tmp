@@ -1,0 +1,105 @@
+# Configuration for Sparse Shapley Propagation (SSP) Feasibility Study (v1: S0 & S1)
+# Strictly reuses existing BERT-base SST-2 weights and pre-trained TopK SAEs.
+# Never retrains SAEs, never retrains BERT, never touches test-1000 or held-out test sets.
+
+experiment_family: ssp_feasibility_v1
+schema_version: "2.0"
+output_root: results/ssp_feasibility_v1
+
+model:
+  sae_run_base: results/bert/bert_sst2
+  sae_hook: attention_output_ln
+  sae_sets:
+    k64: topk_k64_x16
+    k32: topk_k32_x16
+  default_sae_set: topk_k64_x16
+  expected_num_layers: 12
+  expected_hidden_size: 768
+  dict_size: 12288
+  dtype: float32
+
+reference:
+  kind: mask
+  preserve_cls_sep: true
+  preserve_padding: true
+  fixed_predicted_class_margin: true
+
+data:
+  dataset: sst2
+  splits:
+    sanity:
+      name: sanity-10
+      num_rows: 10
+      role: validation
+    dev:
+      name: dev-128
+      num_rows: 128
+      role: validation
+  max_length: 200
+  length_policy: skip
+  seed: 42
+  stratification:
+    num_quartiles: 4
+    dev_pool_per_quartile: 8       # 4 * 8 = 32 frozen dev pool for future S3
+    s1_timing_per_quartile: 2      # first 2 per quartile -> 8 frozen S1 timing rows
+
+slices:
+  A:
+    name: A_L11_CLS_to_margin
+    upstream_layer: 11             # uses model.config.num_hidden_layers - 1 on tiny fixtures
+    cls_only: true
+    enable_position_interventions: false
+  B1:
+    name: B1_L10_seq_to_margin
+    upstream_layer: 10             # uses model.config.num_hidden_layers - 2 on tiny fixtures
+    cls_only: false
+    enable_position_interventions: true
+
+methods:
+  s1_active:
+    - Dense_Full
+    - SAE_Full
+    - Dense_Top32
+    - SAE_Top32
+  top_m_default: 32
+  top_m_supported: [16, 32, 64]
+  ranking_rule: abs_grad_dot_increment
+  tie_break: position_then_feature_id
+
+shapley:
+  default_permutations: 4
+  supported_permutations: [4, 8, 16, 32, 64]
+  seed: 42
+  extra_seeds: [42, 43, 44]
+  antithetic: false
+  exact_max_players: 14
+  telescoping_atol_fp64: 1.0e-8
+  telescoping_atol_fp32: 1.0e-4
+
+runtime:
+  default_batch_size: 128
+  supported_batch_sizes: [16, 32, 64, 128, 256]
+  oom_fallback_batch_sizes: [256, 128, 64, 32, 16, 8, 4, 2, 1]
+  warmup_batches: 3
+  per_method_sample_timeout_sec: 60.0
+  first_perm_hard_abort_multiplier: 3.0
+  s1_total_budget_gpu_hours: 2.0
+
+s0_tolerances:
+  synthetic_fp64_atol: 1.0e-8
+  synthetic_fp64_rtol: 1.0e-8
+  model_fp32_atol: 1.0e-4
+  model_fp32_rtol: 1.0e-4
+  sanity_check_rows: 3
+
+interventions:
+  seed: 1042
+  max_subsets_per_sample: 32
+  max_singletons: 8
+  joint_target_ratios: [0.10, 0.25, 0.50]
+
+decision_reference:
+  # Engineering decision presets from SSP_FEASIBILITY_PLAN_v1 Section 7 (frozen prior to run)
+  min_sae_full_speedup: 2.0
+  relative_error_delta_ratio: 0.05
+  residual_warning_share: 0.40

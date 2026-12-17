@@ -1,0 +1,18 @@
+{
+  "server": "autodl-cqa1-116",
+  "host": "connect.cqa1.seetacloud.com:28891",
+  "container": "autodl-container-54ed41a6ad-af2584a0",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "files": [
+    "sfc_alti/ssp_propagation/ (12 个 .py)",
+    "configs/ssp_propagation_v2.yaml",
+    "scripts/run_ssp_propagation.py",
+    "scripts/summarize_ssp_propagation.py",
+    "tests/test_ssp_propagation.py",
+    "notebooks/bert_sst2_circuit/40_BERT_SSP_Propagation.ipynb"
+  ],
+  "counts": {"files": 17, "bytes": 612071},
+  "aggregate_sha256": "e1e0cf7a90f5df07916673536a713922298a8d1ca8afeb52d9d67c5459b00c7a",
+  "note": "远端原本全部不存在；排除 __pycache__",
+  "verified_at_utc": "2026-12-14T11:13:00Z"
+}

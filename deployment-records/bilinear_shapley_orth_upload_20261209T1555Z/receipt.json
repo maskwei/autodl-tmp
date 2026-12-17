@@ -1,0 +1,15 @@
+{
+  "server": "autodl-cqa1-116",
+  "host": "connect.cqa1.seetacloud.com:28891",
+  "container": "autodl-container-54ed41a6ad-af2584a0",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "files": [
+    "sfc_alti/bilinear_shapley_orth.py",
+    "scripts/run_bilinear_shapley_orth.py",
+    "tests/test_bilinear_shapley_orth.py",
+    "notebooks/bert_sst2_circuit/37_BERT_Bilinear_Shapley_Orth.ipynb"
+  ],
+  "backup_created": false,
+  "note": "remote files absent before upload; sha256 verified equal on both sides",
+  "verified_at_utc": "2026-12-09T07:56:00Z"
+}

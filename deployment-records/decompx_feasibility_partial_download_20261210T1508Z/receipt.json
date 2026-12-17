@@ -1,0 +1,16 @@
+{
+  "server": "autodl-cqa1-116",
+  "host": "connect.cqa1.seetacloud.com:28891",
+  "container": "autodl-container-54ed41a6ad-af2584a0",
+  "note": "notebook 38 dev 运行中（cell 11 = exp3 orth_diagnosis 未完成），下载已完成部分",
+  "downloaded": [
+    "results/decompx_feasibility/research/ (21 files, 3,915,629 bytes)",
+    "notebooks/bert_sst2_circuit/38_BERT_DecompX_OP_SAE_Feasibility.dev.executed.ipynb (partial)",
+    "logs/decompx_feasibility/nb38_dev.log",
+    "logs/decompx_feasibility/nb38_dev.executed.status.json"
+  ],
+  "aggregate_sha256_research": "0e9363dfff1e457b960b867b9f9e965da6a03f0dbce44cee7f0a280be28bb12e",
+  "completed_experiments": ["exp0_baseline(dev)", "exp1_sae_projection(dev)", "exp2_lowrank_efficiency(dev)", "exp3_orth_diagnosis(sanity)"],
+  "running": "exp3_orth_diagnosis(dev), pid 462070, started 2026-12-10 14:33:41",
+  "verified_at_utc": "2026-12-10T07:10:00Z"
+}

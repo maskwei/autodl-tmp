@@ -1,0 +1,18 @@
+{
+  "server": "autodl-cqa1-116",
+  "host": "connect.cqa1.seetacloud.com:28891",
+  "container": "autodl-container-54ed41a6ad-af2584a0",
+  "target": "/root/autodl-tmp/SFC-ALTI",
+  "files": [
+    "sfc_alti/decompx_feasibility/ (8 个 .py)",
+    "scripts/decompx_feasibility/ (5 个 .py)",
+    "configs/decompx_feasibility_v1.yaml",
+    "tests/test_decompx_feasibility.py",
+    "docs/DECOMPX_FEASIBILITY_README.md",
+    "notebooks/bert_sst2_circuit/38_BERT_DecompX_OP_SAE_Feasibility.ipynb"
+  ],
+  "counts": {"files": 17, "bytes": 186524},
+  "aggregate_sha256": "a3c22d55f4dab1a7418585ed642f3bd77df8c141fc3d3f818094e3822ba95b71",
+  "note": "远端原本均不存在；排除 __pycache__；本地 results/decompx_feasibility/fixture 冒烟结果未上传",
+  "verified_at_utc": "2026-12-10T04:12:00Z"
+}

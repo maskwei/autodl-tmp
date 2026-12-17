@@ -1,0 +1,111 @@
+# Configuration for OP-SAE + DecompX Feasibility Study (v1)
+# Strictly reuses existing BERT-base SST-2 weights and pre-trained TopK SAEs.
+# Never retrains SAEs, never trains Transcoders, never modifies existing results.
+
+experiment_family: decompx_feasibility_v1
+output_root: results/decompx_feasibility
+
+# Model & existing SAE assets (aligned with SFC-ALTI bert_sst2_full_run)
+model:
+  sae_run_base: results/bert/bert_sst2
+  sae_hook: attention_output_ln
+  sae_sets:
+    k64: topk_k64_x16
+    k32: topk_k32_x16
+  default_sae_set: topk_k64_x16
+  dict_size: 12288
+  op_sae_lambda: 1.0e-6
+
+# Data protocol (do NOT use test-1000 or held-out test during feasibility stage)
+data:
+  dataset: sst2
+  splits:
+    sanity:
+      name: sanity-10
+      num_rows: 10
+      role: validation
+    dev:
+      name: dev-128
+      num_rows: 128
+      role: validation
+  pca_train_rows: 128
+  max_length: 200
+  length_policy: skip
+  seed: 42
+
+# Experiment 0: decompx_baseline_v1
+exp0_baseline:
+  experiment_id: decompx_baseline_v1
+  equivalence_atol: 1.0e-4
+  comp_suff_ratios: [0.01, 0.05, 0.10, 0.20, 0.50]
+  comp_suff_aggregation: official_legacy_bins
+  bootstrap_repetitions: 2000
+  ig_steps: 32
+
+# Experiment 1: decompx_sae_projection_v1
+exp1_projection:
+  experiment_id: decompx_sae_projection_v1
+  initial_layers: [1, 6, 10]
+  sae_configs:
+    - {sae_set: topk_k64_x16, rank: 64}
+    - {sae_set: topk_k32_x16, rank: 32}
+  methods:
+    - Dense
+    - SAE-Vanilla
+    - SAE-SpecNorm
+    - PCA
+    - RandomOrth
+    - TopK-Neuron
+    - SAE-Orth
+    - OP-SAE
+    - Oracle-SVD
+  bias_decomp_type: absdot
+
+# Experiment 2: decompx_lowrank_efficiency_v1
+exp2_efficiency:
+  experiment_id: decompx_lowrank_efficiency_v1
+  layer_idx: 6
+  seq_lengths: [16, 32, 64, 128, 256, 512]
+  sae_configs:
+    - {sae_set: topk_k64_x16, rank: 64}
+    - {sae_set: topk_k32_x16, rank: 32}
+  methods:
+    - OP-SAE
+    - SAE-Orth
+    - SAE-Vanilla
+    - PCA
+    - RandomOrth
+  bias_decomp_types:
+    - none
+    - absdot
+  warmup: 10
+  repeats: 30
+  batch_size: 1
+  dtype: float32
+  dense_source_chunk: 16
+  end_to_end_rows: 4
+
+# Experiment 3: decompx_orth_diagnosis_v1
+exp3_orth_diagnosis:
+  experiment_id: decompx_orth_diagnosis_v1
+  depths: [1, 3, 6, 9, 12]
+  methods:
+    - Dense-DecompX
+    - SAE-DecompX
+    - SAE-SpecNorm-DecompX
+    - PCA-DecompX
+    - RandomOrth-DecompX
+    - TopK-Neuron-DecompX
+    - SAE-Orth-DecompX
+    - OP-SAE-DecompX
+  power_iters: 25
+  spectral_tolerance: 0.001
+  bias_decomp_type: none
+
+# Provisional engineering acceptance criteria (Section 8)
+# Never tune post-hoc on test sets.
+acceptance_thresholds:
+  target_speedup_min: 1.5
+  target_vram_reduction_min: 0.30
+  comp_noninferiority_margin: 0.01
+  suff_noninferiority_margin: 0.005

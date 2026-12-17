@@ -1,0 +1,30 @@
+{
+  "server": "autodl-cqa1-116",
+  "host": "connect.cqa1.seetacloud.com:28891",
+  "container": "autodl-container-54ed41a6ad-af2584a0",
+  "remote_target": "/root/autodl-tmp/SFC-ALTI",
+  "local_target": "F:/Code/autodl-tmp/SFC-ALTI",
+  "downloaded": [
+    "results/bert_topk/bert_sst2/topk_k64_x16/token_sources/bilinear_shapley_orth_v1/",
+    "notebooks/bert_sst2_circuit/37_BERT_Bilinear_Shapley_Orth.executed.ipynb",
+    "notebooks/bert_sst2_circuit/37_BERT_Bilinear_Shapley_Orth.executed.status.json"
+  ],
+  "files": 699,
+  "bytes": 6206937,
+  "aggregate_sha256": "6c8dbdbe72700048588fe4cfe33fd1c9e57a65b7ac9d1d28e774ef499ac5d3e3",
+  "integrity": "aggregate sha256 of sorted (sha256, path) listing matches local and remote",
+  "run": {
+    "state": "complete",
+    "elapsed_s": 1028.1,
+    "executed_code_cells": 4,
+    "rows": 128,
+    "verdicts": {
+      "H1": "no difference",
+      "H2": "no difference",
+      "H3": "no difference",
+      "H4": "no difference",
+      "H5": "worse (Comp)",
+      "H6": "no difference"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+[
+  {"path": "sfc_alti/bilinear_shapley_orth.py", "sha256": "618a363e32ea662d1fd39a10ee33a06df52590d4a9baaff5d7d382a9d8b900ce", "size": 17456},
+  {"path": "scripts/run_bilinear_shapley_orth.py", "sha256": "62e9e78b256cf5e5091976f2223d5cc6036fc1db192dc81a386ab5adbf38b4d5", "size": 20310},
+  {"path": "tests/test_bilinear_shapley_orth.py", "sha256": "2bbced655b22e7e8afcbb44d17014f2fecb30492fc38aec426fd080ce486f445", "size": 7475},
+  {"path": "notebooks/bert_sst2_circuit/37_BERT_Bilinear_Shapley_Orth.ipynb", "sha256": "a136ac36f2add749eec76fca611dff01e47c22b5e992b989365d9d6d6da39b90", "size": 7114}
+]
